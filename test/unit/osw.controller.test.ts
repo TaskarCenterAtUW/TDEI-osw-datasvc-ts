@@ -681,6 +681,7 @@ describe("OSW Controller Test", () => {
 
         it('should create the sanitization job and return job_id', async () => {
             const mockJobId = 'mock-job-id';
+            jest.spyOn(Utility, "calculateTotalSize").mockReturnValue(101);
             jest.spyOn(oswService, "createDataSanitizationJob").mockResolvedValueOnce(mockJobId);
 
             await oswController.createDataSanitizationJob(mockRequest, mockResponse, mockNext);
@@ -702,6 +703,7 @@ describe("OSW Controller Test", () => {
         });
 
         it('should handle sanitization request with missing user_id', async () => {
+            jest.spyOn(Utility, "calculateTotalSize").mockReturnValue(101);
             mockRequest.body.user_id = '';
 
             await oswController.createDataSanitizationJob(mockRequest, mockResponse, mockNext);
@@ -711,8 +713,19 @@ describe("OSW Controller Test", () => {
             expect(mockNext).toHaveBeenCalledWith(expect.any(InputException));
         });
 
+        it('should handle file size restriction error', async () => {
+            jest.spyOn(Utility, "calculateTotalSize").mockReturnValue(getDatasetUploadLimitBytes(DataType.osw) + 1);
+
+            await oswController.createDataSanitizationJob(mockRequest, mockResponse, mockNext);
+
+            expect(mockResponse.status).toHaveBeenCalledWith(400);
+            expect(mockResponse.send).toHaveBeenCalledWith(getDatasetUploadLimitErrorMessage(DataType.osw));
+            expect(mockNext).toHaveBeenCalledWith(expect.any(HttpException));
+        });
+
         it('should handle internal server error', async () => {
             const mockError = new Error('Internal Server Error');
+            jest.spyOn(Utility, "calculateTotalSize").mockReturnValue(101);
             jest.spyOn(oswService, "createDataSanitizationJob").mockRejectedValueOnce(mockError);
 
             await oswController.createDataSanitizationJob(mockRequest, mockResponse, mockNext);

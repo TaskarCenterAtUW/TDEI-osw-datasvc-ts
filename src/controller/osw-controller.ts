@@ -194,6 +194,12 @@ class OSWController implements IController {
             if (!datasetFile) {
                 throw new InputException("Missing dataset file input");
             }
+
+            const file_size_in_bytes = Utility.calculateTotalSize([datasetFile] as any);
+            if (file_size_in_bytes > getDatasetUploadLimitBytes(DataType.osw)) {
+                throw new HttpException(400, getDatasetUploadLimitErrorMessage(DataType.osw));
+            }
+
             const user_id = request.body.user_id;
             if (!user_id || user_id.trim() === "") {
                 throw new InputException("user_id is required");
