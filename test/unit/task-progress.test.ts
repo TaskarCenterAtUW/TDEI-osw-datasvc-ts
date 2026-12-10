@@ -9,6 +9,10 @@ import {
     TaskProgress
 } from "../../src/orchestrator_v2/task/task-progress";
 import { WorkflowConfig } from "../../src/orchestrator_v2/workflow/workflow-config-model";
+import { WorkflowContext } from "../../src/orchestrator_v2/workflow/workflow-context.model";
+// The samples in README.md ("Reporting a task's progress").
+import sampleMessage from "../fixtures/quality-report-progress-message.json";
+import sampleContext from "../fixtures/quality-report-workflow-context.json";
 
 // A quality report's running progress, relayed by its Function app (AZDO 4711).
 const data = (overrides: any = {}) => ({
@@ -195,6 +199,47 @@ describe("Task progress", () => {
             expect(workflowStages({ task_progress: null })).toEqual(expected);
             // the task failed: its last progress no longer shows
             expect(jobProgressFromRow(row({ current_task_status: "FAILED" })).total_stages).toBe(2);
+        });
+    });
+
+    // README.md's samples: a quality report's progress message, and its job's workflow_context
+    // once the message is stored.
+    describe("the README samples", () => {
+        const context: any = sampleContext;
+
+        it("store the message's progress once per workflow, at the context's root, naming its task", async () => {
+            const save = jest.spyOn(WorkflowDetailsEntity, "saveTaskProgress").mockResolvedValue(true);
+            await expect(recordTaskProgress(workflow, "osw_quality_report", QueueMessage.from(sampleMessage))).resolves.toBe(true);
+            expect(save).toHaveBeenCalledWith(context.execution_id, context.task_progress);
+        });
+
+        it("show the stored progress on the jobs list in place of the workflow's stages", () => {
+            // The jobs query's columns: generated from the context's root fields, plus task_progress.
+            const row = {
+                total_workflow_tasks: context.total_workflow_tasks,
+                current_task_description: context.current_task_description,
+                tasks_track_number: context.tasks_track_number,
+                current_task: context.current_task,
+                current_task_status: context.current_task_status,
+                last_updated_at: context.last_updated_at,
+                task_progress: context.task_progress
+            };
+            expect(jobProgressFromRow(row)).toEqual({
+                total_stages: 15,
+                current_stage: "Generate walksheds: 1,240 of 4,000 walkshed requests (31%)",
+                completed_stages: 6,
+                current_state: "RUNNING",
+                current_stage_percent_done: 31,
+                last_updated_at: "2026-12-08T20:41:16.000Z"
+            });
+        });
+
+        it("lose the progress, and nothing else, when the orchestrator next saves the context", () => {
+            // getWorkflowContext loads it with WorkflowContext.from, which keeps only declared
+            // properties, and saveWorkflowContext writes the whole context back (on the task's result).
+            const withoutProgress = { ...context };
+            delete withoutProgress.task_progress;
+            expect(JSON.parse(JSON.stringify(WorkflowContext.from(context)))).toEqual(withoutProgress);
         });
     });
 });
