@@ -1,0 +1,54 @@
+{
+    "execution_id": "0d4c8a52-6f1e-4b37-9a2d-5e8b1c7f3a90",
+    "workflow_input": {
+        "jobId": "12345",
+        "tdei_dataset_ids": "5a1e0c37-2b8d-4f96-8c41-9d7e3b2a6f05",
+        "tdei_api_key": "<api key>",
+        "tdei_auth_token": "<access token>",
+        "poi_types": "",
+        "pois_file_url": ""
+    },
+    "start_time": "2026-12-08T20:33:21.000Z",
+    "end_time": null,
+    "is_terminated": null,
+    "terminated_reason": null,
+    "terminated_at": null,
+    "status": "RUNNING",
+    "current_task": "osw_quality_report",
+    "current_task_status": "RUNNING",
+    "current_task_description": "Request quality report generation",
+    "current_task_error": "",
+    "total_workflow_tasks": 2,
+    "tasks": {
+        "osw_quality_report": {
+            "name": "osw_quality_report",
+            "description": "Request quality report generation",
+            "start_time": "2026-12-08T20:33:21.000Z",
+            "end_time": null,
+            "status": "RUNNING",
+            "message": null,
+            "error": null,
+            "input": {
+                "jobId": "12345",
+                "tdei_dataset_ids": "5a1e0c37-2b8d-4f96-8c41-9d7e3b2a6f05",
+                "tdei_api_key": "<api key>",
+                "tdei_auth_token": "<access token>",
+                "poi_types": "",
+                "pois_file_url": ""
+            },
+            "output": null
+        }
+    },
+    "exception_task": {},
+    "tasks_track_number": 1,
+    "last_updated_at": "2026-12-08T20:41:16.000Z",
+    "task_progress": {
+        "task": "osw_quality_report",
+        "total_steps": 15,
+        "completed_steps": 6,
+        "current_step": "Generate walksheds",
+        "current_step_detail": "1,240 of 4,000 walkshed requests (31%)",
+        "current_step_percent_done": 31,
+        "observed_at": "2026-12-08T20:41:15.000Z"
+    }
+}
