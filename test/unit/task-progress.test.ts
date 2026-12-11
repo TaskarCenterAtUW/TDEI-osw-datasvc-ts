@@ -179,26 +179,66 @@ describe("Task progress", () => {
             expect(progress.current_stage_percent_done).toBe(0);
         });
 
-        it("shows the workflow's stages once the task has finished, or without task progress", () => {
-            const workflowStages = (overrides: any) => jobProgressFromRow(row({
-                current_task: "update_quality_report_job_db",
-                current_task_description: "Persist PDF download URL and response to job",
-                current_task_status: "COMPLETED",
-                tasks_track_number: 2,
-                ...overrides
-            }));
-            const expected = {
-                total_stages: 2,
-                current_stage: "Persist PDF download URL and response to job",
-                completed_stages: 2,
+        it("shows the step the task stopped at once it has failed or been abandoned", () => {
+            for (const status of ["FAILED", "ABANDONED"]) {
+                expect(jobProgressFromRow(row({ current_task_status: status }))).toEqual({
+                    total_stages: 15,
+                    current_stage: "Generate walksheds: 1,240 of 4,000 walkshed requests (31%)",
+                    completed_stages: 6,
+                    current_state: status,
+                    current_stage_percent_done: 31,
+                    last_updated_at: "2026-12-07T10:00:05.000Z"
+                });
+            }
+        });
+
+        it("shows every step completed once the task has completed, through the workflow's later tasks", () => {
+            // The orchestrator marks the task completed, then makes the next task current.
+            expect(jobProgressFromRow(row({ current_task_status: "COMPLETED" }))).toEqual({
+                total_stages: 15,
+                current_stage: "Request quality report generation",
+                completed_stages: 15,
                 current_state: "COMPLETED",
                 current_stage_percent_done: 0,
                 last_updated_at: "2026-12-07T10:00:05.000Z"
-            };
-            expect(workflowStages({})).toEqual(expected);
-            expect(workflowStages({ task_progress: null })).toEqual(expected);
-            // the task failed: its last progress no longer shows
-            expect(jobProgressFromRow(row({ current_task_status: "FAILED" })).total_stages).toBe(2);
+            });
+            for (const status of ["RUNNING", "COMPLETED", "FAILED"]) {
+                expect(jobProgressFromRow(row({
+                    current_task: "update_quality_report_job_db",
+                    current_task_description: "Persist PDF download URL and response to job",
+                    current_task_status: status,
+                    tasks_track_number: 2
+                }))).toEqual({
+                    total_stages: 15,
+                    current_stage: "Persist PDF download URL and response to job",
+                    completed_stages: 15,
+                    current_state: status,
+                    current_stage_percent_done: 0,
+                    last_updated_at: "2026-12-07T10:00:05.000Z"
+                });
+            }
+        });
+
+        it("shows the workflow's stages when no task reported progress", () => {
+            const expected = (state: string, completed: number, stage: string) => ({
+                total_stages: 2,
+                current_stage: stage,
+                completed_stages: completed,
+                current_state: state,
+                current_stage_percent_done: 0,
+                last_updated_at: "2026-12-07T10:00:05.000Z"
+            });
+            expect(jobProgressFromRow(row({ task_progress: null })))
+                .toEqual(expected("RUNNING", 1, "Request quality report generation"));
+            expect(jobProgressFromRow(row({ task_progress: undefined, current_task_status: "FAILED" })))
+                .toEqual(expected("FAILED", 1, "Request quality report generation"));
+            expect(jobProgressFromRow(row({
+                task_progress: null,
+                current_task: "update_quality_report_job_db",
+                current_task_description: "Persist PDF download URL and response to job",
+                current_task_status: "COMPLETED",
+                tasks_track_number: 2
+            }))).toEqual(expected("COMPLETED", 2, "Persist PDF download URL and response to job"));
         });
     });
 
@@ -234,12 +274,18 @@ describe("Task progress", () => {
             });
         });
 
-        it("lose the progress, and nothing else, when the orchestrator next saves the context", () => {
+        it("keep the progress, and everything else, when the orchestrator next saves the context", () => {
             // getWorkflowContext loads it with WorkflowContext.from, which keeps only declared
-            // properties, and saveWorkflowContext writes the whole context back (on the task's result).
+            // properties, and saveWorkflowContext writes the whole context back (on the task's
+            // result), so the jobs list can go on showing the task's steps after it ends.
+            expect(JSON.parse(JSON.stringify(WorkflowContext.from(context)))).toEqual(context);
+        });
+
+        it("save a context with no progress as null", () => {
             const withoutProgress = { ...context };
             delete withoutProgress.task_progress;
-            expect(JSON.parse(JSON.stringify(WorkflowContext.from(context)))).toEqual(withoutProgress);
+            expect(JSON.parse(JSON.stringify(WorkflowContext.from(withoutProgress))))
+                .toEqual({ ...withoutProgress, task_progress: null });
         });
     });
 });

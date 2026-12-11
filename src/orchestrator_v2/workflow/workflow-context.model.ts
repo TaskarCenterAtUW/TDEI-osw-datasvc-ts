@@ -1,6 +1,7 @@
 import { Prop } from "nodets-ms-core/lib/models";
 import { BaseDto } from "../../model/base-dto";
 import { TdeiDate } from "../../utility/tdei-date";
+import type { TaskProgress } from "../task/task-progress";
 
 export enum WorkflowStatus {
     RUNNING = 'RUNNING',
@@ -91,6 +92,14 @@ export class WorkflowContext extends BaseDto {
     }
     @Prop()
     last_updated_at: string = TdeiDate.UTC();
+    /**
+     * The last progress an Event task reported (task-progress.ts). Declared so that saving the
+     * context on the task's result keeps it: the jobs list shows it after the task ends too, e.g.
+     * the step a failed quality report stopped at. Only WorkflowDetailsEntity.saveTaskProgress
+     * changes it.
+     */
+    @Prop()
+    task_progress: TaskProgress | null = null;
 
     public static failed(context: WorkflowContext, error: string): void {
         context.status = WorkflowStatus.FAILED;
