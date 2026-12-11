@@ -190,7 +190,12 @@ The whole context is in [test/fixtures/quality-report-workflow-context.json](tes
 }
 ```
 
-When the task's reply arrives, the orchestrator saves the context without `task_progress`, and the job shows the workflow's own stages again.
+**After the task ends** the job is still counted in the task's steps, since the orchestrator keeps `task_progress` when it saves the task's reply:
+
+- If the task failed or was abandoned, the job shows the last progress the task reported, with `current_state` `FAILED` or `ABANDONED`. That is the step it stopped at, e.g. "6/15 stages completed · Current Stage: Generate walksheds: failed".
+- Once the task completes, and on through the workflow's later tasks, every step shows as completed and the stage is the workflow's current task, e.g. "15/15 stages completed · Current Stage: Persist PDF download URL and response to job".
+
+A job whose task never reported progress shows the workflow's own stages throughout.
 
 ## System flow
 ---
