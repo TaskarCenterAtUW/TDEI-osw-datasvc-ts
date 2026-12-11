@@ -116,6 +116,82 @@ node generate-test-enumeration.js
 
 To add a new job type (a worker, its Azure resources, and the workflow, endpoint and gateway route that start it), see [docs/adding-a-job.md](docs/adding-a-job.md).
 
+## Reporting a task's progress
+
+While an Event task's worker runs, it can report how far it has got. The jobs list then shows that progress in place of the workflow's own stages, for example "7/15 stages completed · Current Stage: Generate walksheds: 1,240 of 4,000 walkshed requests (31%)" in place of "1/2 Request quality report generation". The quality report is the first job to send it. The code is in [src/orchestrator_v2/task/task-progress.ts](src/orchestrator_v2/task/task-progress.ts).
+
+**The message.** Publish it on the task's response topic before the task's reply, as often as the progress changes:
+
+```json
+{
+    "messageId": "0d4c8a52-6f1e-4b37-9a2d-5e8b1c7f3a90",
+    "messageType": "osw_quality_report|osw_quality_report|progress",
+    "data": {
+        "jobId": "12345",
+        "observed_at": "2026-12-08T20:41:15.000Z",
+        "progress": {
+            "total_steps": 15,
+            "completed_steps": 6,
+            "current_step": {
+                "number": 7,
+                "label": "Generate walksheds",
+                "detail": "1,240 of 4,000 walkshed requests (31%)",
+                "percent_done": 31
+            }
+        }
+    }
+}
+```
+
+- `messageId` is the request's, the workflow execution ID. `messageType` is the request's `<workflow name>|<task reference name>` with `|progress` added.
+- `observed_at` is when the worker read the progress (ISO 8601). A message observed before the one already stored is ignored, so messages that arrive out of order are fine.
+- `total_steps` (at least 1), `completed_steps` (0 to `total_steps`) and `current_step.label` are required. `detail` and `percent_done` are optional. Text is cut to 300 characters.
+- Other fields (`jobId`, `current_step.number` here) are ignored.
+- Progress never completes or fails the task. It is stored only while the workflow and that task are running, and a message that can't be used is logged and dropped. The task still finishes with its usual reply.
+
+**Where it's stored.** At the root of the job's `workflow_context`, as one `task_progress` object that names its task. It is not kept per task under `tasks`: only the running task can report progress, and each message replaces the last. While the quality report above is running, its context looks like this (other fields omitted):
+
+```json
+{
+    "status": "RUNNING",
+    "current_task": "osw_quality_report",
+    "current_task_status": "RUNNING",
+    "current_task_description": "Request quality report generation",
+    "total_workflow_tasks": 2,
+    "tasks_track_number": 1,
+    "tasks": {
+        "osw_quality_report": { "name": "osw_quality_report", "status": "RUNNING", "...": "..." }
+    },
+    "last_updated_at": "2026-12-08T20:41:16.000Z",
+    "task_progress": {
+        "task": "osw_quality_report",
+        "total_steps": 15,
+        "completed_steps": 6,
+        "current_step": "Generate walksheds",
+        "current_step_detail": "1,240 of 4,000 walkshed requests (31%)",
+        "current_step_percent_done": 31,
+        "observed_at": "2026-12-08T20:41:15.000Z"
+    }
+}
+```
+
+The whole context is in [test/fixtures/quality-report-workflow-context.json](test/fixtures/quality-report-workflow-context.json), and [test/unit/task-progress.test.ts](test/unit/task-progress.test.ts) checks both samples.
+
+**What the jobs list shows.** While that task is running, `GET /api/v1/jobs` gives the job this `progress`:
+
+```json
+{
+    "total_stages": 15,
+    "current_stage": "Generate walksheds: 1,240 of 4,000 walkshed requests (31%)",
+    "completed_stages": 6,
+    "current_state": "RUNNING",
+    "current_stage_percent_done": 31,
+    "last_updated_at": "2026-12-08T20:41:16.000Z"
+}
+```
+
+When the task's reply arrives, the orchestrator saves the context without `task_progress`, and the job shows the workflow's own stages again.
+
 ## System flow
 ---
 

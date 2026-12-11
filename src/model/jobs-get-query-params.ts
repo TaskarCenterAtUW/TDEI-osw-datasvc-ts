@@ -89,7 +89,7 @@ export class JobsQueryParams {
             wfd.created_at,
             content.job.status, wfd.current_task, wfd.current_task_status, wfd.current_task_description,
 		    wfd.start_time, wfd.end_time,wfd.current_task_error,wfd.total_workflow_tasks,wfd.tasks_track_number,
-            wfd.last_updated_at,
+            wfd.last_updated_at, wfd.workflow_context->'task_progress' AS task_progress,
             ue.username as requested_by,pg.name as tdei_project_group_name`];
         const sortField = 'wfd.last_updated_at';
         const sortOrder = SqlORder.DESC;
