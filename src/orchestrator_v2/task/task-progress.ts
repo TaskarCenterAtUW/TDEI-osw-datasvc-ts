@@ -13,15 +13,15 @@ import { WorkflowStatus } from "../workflow/workflow-context.model";
  * `{ observed_at, progress: { total_steps, completed_steps, current_step: { label, detail, percent_done } } }`.
  * handleMessage acts only on two-part types otherwise, so an orchestrator without this code
  * ignores these messages. Progress never completes or fails the task: it is kept in
- * workflow_context.task_progress, and the jobs list shows it in place of the workflow's own
- * stages while that task is running.
+ * workflow_context.task_progress, and from then on the jobs list counts the job in the task's
+ * steps in place of the workflow's own tasks (jobProgressFromRow).
  */
 export const PROGRESS_MESSAGE_SUFFIX = "progress";
 
 const MAX_TEXT_LENGTH = 300;
 
 export interface TaskProgress {
-    /** The task (its config name) the progress belongs to; shown only while it's the current task. */
+    /** The task (its config name) the progress belongs to. */
     task: string;
     total_steps: number;
     completed_steps: number;
@@ -112,22 +112,41 @@ export async function recordTaskProgress(workflow: WorkflowConfig | undefined, t
 }
 
 /**
- * A job's progress for the jobs list, from its workflow_details row: the task's own progress
- * while the task that reported it is running, otherwise the workflow's stages.
+ * A job's progress for the jobs list, from its workflow_details row.
+ *
+ * With progress from an Event task (task_progress), the job is counted in that task's steps
+ * rather than the workflow's own tasks, from the first progress message to the end:
+ * - while that task is running: its latest progress;
+ * - once it has failed or been abandoned: the step it stopped at, with the completed steps it
+ *   reported (the orchestrator leaves the failed task as current_task);
+ * - once it has completed, and on through the workflow's later tasks: every step completed,
+ *   with the workflow's current task as the stage. A later task is current only after the task
+ *   that reported progress completed, as progress is stored only while that task is running.
+ * Without task_progress, the workflow's own tasks.
  */
 export function jobProgressFromRow(row: any): JobProgress {
     const taskProgress: TaskProgress | null = row['task_progress'] ?? null;
-    if (taskProgress
-        && row['current_task_status'] == WorkflowStatus.RUNNING
-        && row['current_task'] == taskProgress.task) {
+    const status = row['current_task_status'];
+    if (taskProgress) {
+        const stillCurrent = row['current_task'] == taskProgress.task;
+        if (stillCurrent && status != WorkflowStatus.COMPLETED) {
+            return {
+                total_stages: taskProgress.total_steps,
+                current_stage: taskProgress.current_step_detail
+                    ? `${taskProgress.current_step}: ${taskProgress.current_step_detail}`
+                    : taskProgress.current_step,
+                completed_stages: taskProgress.completed_steps,
+                current_state: status,
+                current_stage_percent_done: taskProgress.current_step_percent_done ?? 0,
+                last_updated_at: row['last_updated_at']
+            };
+        }
         return {
             total_stages: taskProgress.total_steps,
-            current_stage: taskProgress.current_step_detail
-                ? `${taskProgress.current_step}: ${taskProgress.current_step_detail}`
-                : taskProgress.current_step,
-            completed_stages: taskProgress.completed_steps,
-            current_state: row['current_task_status'],
-            current_stage_percent_done: taskProgress.current_step_percent_done ?? 0,
+            current_stage: row['current_task_description'],
+            completed_stages: taskProgress.total_steps,
+            current_state: status,
+            current_stage_percent_done: 0,
             last_updated_at: row['last_updated_at']
         };
     }
@@ -135,7 +154,7 @@ export function jobProgressFromRow(row: any): JobProgress {
         total_stages: row['total_workflow_tasks'],
         current_stage: row['current_task_description'],
         completed_stages: row['tasks_track_number'],
-        current_state: row['current_task_status'],
+        current_state: status,
         current_stage_percent_done: 0,
         last_updated_at: row['last_updated_at']
     };
