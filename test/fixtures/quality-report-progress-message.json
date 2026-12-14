@@ -1,0 +1,18 @@
+{
+    "messageId": "0d4c8a52-6f1e-4b37-9a2d-5e8b1c7f3a90",
+    "messageType": "osw_quality_report|osw_quality_report|progress",
+    "data": {
+        "jobId": "12345",
+        "observed_at": "2026-12-08T20:41:15.000Z",
+        "progress": {
+            "total_steps": 15,
+            "completed_steps": 6,
+            "current_step": {
+                "number": 7,
+                "label": "Generate walksheds",
+                "detail": "1,240 of 4,000 walkshed requests (31%)",
+                "percent_done": 31
+            }
+        }
+    }
+}
