@@ -9,6 +9,7 @@ import { CreateJobDTO, JobDTO, UpdateJobDTO } from "../model/job-dto";
 import { JobEntity } from "../database/entity/job-entity";
 import { Utility } from "../utility/utility";
 import { InputException } from "../exceptions/http/http-exceptions";
+import { jobProgressFromRow } from "../orchestrator_v2/task/task-progress";
 
 class JobService implements IJobService {
     /**
@@ -68,14 +69,7 @@ class JobService implements IJobService {
         listResult.rows.map(x => {
             const job = JobDTO.from(x);
             job.download_url = job.download_url ? `/job/download/${job.job_id}` : ''; // do not share internal upload URL
-            job.progress = {
-                total_stages: x['total_workflow_tasks'],
-                current_stage: x['current_task_description'],
-                completed_stages: x['tasks_track_number'],
-                current_state: x['current_task_status'],
-                current_stage_percent_done: 0,
-                last_updated_at: x['last_updated_at']
-            }
+            job.progress = jobProgressFromRow(x);
             if (job.status === 'FAILED') {
                 job.message = x['current_task_error'];
             }

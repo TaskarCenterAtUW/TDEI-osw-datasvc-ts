@@ -7,6 +7,7 @@ import _ from 'lodash';
 import { Task, WorkflowContext, WorkflowStatus } from "./workflow/workflow-context.model";
 import { WorkflowDetailsEntity } from "../database/entity/workflow-details-entity";
 import { OrchestratorUtility } from "./orchestrator-utility";
+import { parseProgressMessageType, recordTaskProgress } from "./task/task-progress";
 
 export type ApplicationProperties = Record<string, number | boolean | string | Date | null>;
 
@@ -413,6 +414,13 @@ export class OrchestratorService_v2 implements IOrchestratorService_v2 {
     private handleMessage = async (message: QueueMessage) => {
         try {
             console.log("Received message", message.messageType);
+
+            // A running task's progress (task-progress.ts): never the task's result.
+            const progressFor = parseProgressMessageType(message.messageType);
+            if (progressFor) {
+                await recordTaskProgress(this.orchestratorConfigContext.getWorkflowByName(progressFor.workflow), progressFor.task, message);
+                return Promise.resolve();
+            }
 
             const messageType = message.messageType.split("|");
             if (messageType.length == 2) {

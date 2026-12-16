@@ -3,7 +3,8 @@ import { Prop } from 'nodets-ms-core/lib/models';
 import { BaseDto } from '../../model/base-dto';
 import { TdeiDate } from '../../utility/tdei-date';
 import dbClient from '../data-source';
-import { WorkflowContext } from '../../orchestrator_v2/workflow/workflow-context.model';
+import { WorkflowContext, WorkflowStatus } from '../../orchestrator_v2/workflow/workflow-context.model';
+import type { TaskProgress } from '../../orchestrator_v2/task/task-progress';
 
 export class WorkflowDetailsEntity extends BaseDto {
     [key: string]: any;//This is to allow dynamic properties
@@ -80,6 +81,47 @@ export class WorkflowDetailsEntity extends BaseDto {
         }
 
         await dbClient.query(queryObject);
+    }
+
+    /**
+     * Stores a running Event task's progress (see task-progress.ts) as workflow_context.task_progress
+     * and moves last_updated_at, changing nothing else, in one statement. Returns false, storing
+     * nothing, unless the workflow is running with that task as its current, running task and the
+     * progress was observed after any already stored for it.
+     *
+     * The conditions are what keep a late or repeated progress message from reopening a job: the
+     * task's result is written by saveWorkflowContext, which replaces the whole context, and if it
+     * commits first Postgres re-checks these conditions against it before updating. For the same
+     * reason this must not read the context, change it and write it back.
+     */
+    static async saveTaskProgress(workflow_execution_id: string, progress: TaskProgress): Promise<boolean> {
+        const queryObject = {
+            text: `UPDATE content.workflow_details
+                SET workflow_context = jsonb_set(
+                    jsonb_set(workflow_context::jsonb, '{task_progress}', $2::jsonb),
+                    '{last_updated_at}', to_jsonb($3::text)
+                )::json
+                WHERE execution_id = $1
+                AND workflow_context->>'status' = $4
+                AND workflow_context->>'current_task' = $5
+                AND workflow_context->>'current_task_status' = $4
+                AND (
+                    workflow_context->'task_progress'->>'observed_at' IS NULL
+                    OR workflow_context->'task_progress'->>'task' IS DISTINCT FROM $5
+                    OR (workflow_context->'task_progress'->>'observed_at')::timestamptz < $6::timestamptz
+                )`,
+            values: [
+                workflow_execution_id,
+                JSON.stringify(progress),
+                TdeiDate.UTC(),
+                WorkflowStatus.RUNNING,
+                progress.task,
+                progress.observed_at
+            ]
+        }
+
+        const result = await dbClient.query(queryObject);
+        return (result.rowCount ?? 0) > 0;
     }
 
     /**
