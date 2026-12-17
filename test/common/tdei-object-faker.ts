@@ -73,7 +73,7 @@ export class TdeiObjectFaker {
                         }
                     ]
                 },
-                "schema_version": "v0.3"
+                "schema_version": "v0.4"
             },
             "dataset_summary": {
                 "collection_name": "tacoma",

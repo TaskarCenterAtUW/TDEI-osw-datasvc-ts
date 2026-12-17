@@ -250,5 +250,46 @@
         "tags": [
             "length"
         ]
+    },
+    {
+        "entity_type": "Tree",
+        "tags": [
+            "leaf_cycle",
+            "leaf_type"
+        ]
+    },
+    {
+        "entity_type": "TreeRow",
+        "tags": [
+            "leaf_cycle",
+            "leaf_type",
+            "length"
+        ]
+    },
+    {
+        "entity_type": "Wood",
+        "tags": [
+            "leaf_cycle",
+            "leaf_type",
+            "name"
+        ]
+    },
+    {
+        "entity_type": "CyclePath",
+        "tags": [
+            "surface",
+            "width",
+            "incline",
+            "length"
+        ]
+    },
+    {
+        "entity_type": "Track",
+        "tags": [
+            "surface",
+            "width",
+            "incline",
+            "length"
+        ]
     }
 ]
