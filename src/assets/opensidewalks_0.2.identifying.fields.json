@@ -12,6 +12,12 @@
       "amenity": "bench"
     }
   },
+  "BicycleParking": {
+    "entity_type": "extension_point",
+    "identifying_key_val": {
+      "amenity": "bicycle_parking"
+    }
+  },
   "Bollard": {
     "entity_type": "extension_point",
     "identifying_key_val": {
@@ -30,6 +36,12 @@
     "identifying_key_val": {
       "barrier": "kerb",
       "kerb": "lowered"
+    }
+  },
+  "CyclePath": {
+    "entity_type": "edge",
+    "identifying_key_val": {
+      "highway": "cycleway"
     }
   },
   "Driveway": {
@@ -113,6 +125,26 @@
       "highway": "primary"
     }
   },
+  "PublicTransportPlatformPoint": {
+    "entity_type": "extension_point",
+    "identifying_key_val": {
+      "public_transport": "platform"
+    }
+  },
+  "PublicTransportShelterPoint": {
+    "entity_type": "extension_point",
+    "identifying_key_val": {
+      "amenity": "shelter",
+      "shelter_type": "public_transport"
+    }
+  },
+  "PublicTransportShelterPolygon": {
+    "entity_type": "extension_polygon",
+    "identifying_key_val": {
+      "amenity": "shelter",
+      "shelter_type": "public_transport"
+    }
+  },
   "RaisedCurb": {
     "entity_type": "node",
     "identifying_key_val": {
@@ -158,6 +190,12 @@
       "highway": "steps"
     }
   },
+  "StreetCabinet": {
+    "entity_type": "extension_point",
+    "identifying_key_val": {
+      "man_made": "street_cabinet"
+    }
+  },
   "StreetLamp": {
     "entity_type": "extension_point",
     "identifying_key_val": {
@@ -170,11 +208,29 @@
       "highway": "tertiary"
     }
   },
+  "Track": {
+    "entity_type": "edge",
+    "identifying_key_val": {
+      "highway": "track"
+    }
+  },
   "TrafficIsland": {
     "entity_type": "edge",
     "identifying_key_val": {
       "footway": "traffic_island",
       "highway": "footway"
+    }
+  },
+  "Tree": {
+    "entity_type": "extension_point",
+    "identifying_key_val": {
+      "natural": "tree"
+    }
+  },
+  "TreeRow": {
+    "entity_type": "extension_line",
+    "identifying_key_val": {
+      "natural": "tree_row"
     }
   },
   "TrunkRoad": {
@@ -193,6 +249,12 @@
     "entity_type": "extension_point",
     "identifying_key_val": {
       "amenity": "waste_basket"
+    }
+  },
+  "Wood": {
+    "entity_type": "extension_polygon",
+    "identifying_key_val": {
+      "natural": "wood"
     }
   }
 }

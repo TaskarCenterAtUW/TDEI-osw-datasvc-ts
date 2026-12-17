@@ -1,7 +1,7 @@
 const fs = require('fs');
 
 // Read the JSON file
-fs.readFile('src/assets/opensidewalks_0.2.schema.json', 'utf8', (err, data) => {
+fs.readFile('src/assets/opensidewalks_0.4.schema.json', 'utf8', (err, data) => {
     if (err) {
         console.error(err);
         return;
@@ -100,6 +100,36 @@ fs.readFile('src/assets/opensidewalks_0.2.schema.json', 'utf8', (err, data) => {
         },
         "Fence": {
             "entity_type": "extension_line"
+        },
+        "Tree": {
+            "entity_type": "extension_point"
+        },
+        "TreeRow": {
+            "entity_type": "extension_line"
+        },
+        "Wood": {
+            "entity_type": "extension_polygon"
+        },
+        "BicycleParking": {
+            "entity_type": "extension_point"
+        },
+        "CyclePath": {
+            "entity_type": "edge"
+        },
+        "PublicTransportPlatformPoint": {
+            "entity_type": "extension_point"
+        },
+        "PublicTransportShelterPoint": {
+            "entity_type": "extension_point"
+        },
+        "PublicTransportShelterPolygon": {
+            "entity_type": "extension_polygon"
+        },
+        "StreetCabinet": {
+            "entity_type": "extension_point"
+        },
+        "Track": {
+            "entity_type": "edge"
         }
     };
     // Parse the JSON data
@@ -112,9 +142,13 @@ fs.readFile('src/assets/opensidewalks_0.2.schema.json', 'utf8', (err, data) => {
     for (let key in schema.definitions) {
         // Check if the key starts with an underscore
         if (key.includes('Fields') && !ignore_keys.includes(key)) {
-            // if (!key.startsWith('_')) {
+            let prop_key = key.replace("Fields", "");
+            // Custom* entities and any type without a table mapping are not scored.
+            if (!entity_types[prop_key]) {
+                continue;
+            }
             // Get the required properties
-            let required = schema.definitions[key].required;
+            let required = schema.definitions[key].required || [];
 
             // Initialize an empty object for the identifying_key_val
             let identifying_key_val = {};
@@ -130,12 +164,15 @@ fs.readFile('src/assets/opensidewalks_0.2.schema.json', 'utf8', (err, data) => {
                 }
             }
 
-            let prop_key = key.replace("Fields", "");
             // Add the identifying_key_val object to the result object
             result[prop_key] = { entity_type: entity_types[prop_key].entity_type, identifying_key_val };
         }
     }
-    let resultJson = JSON.stringify(result, null, 2);
+    const sorted = {};
+    for (const key of Object.keys(result).sort()) {
+        sorted[key] = result[key];
+    }
+    let resultJson = JSON.stringify(sorted, null, 2);
 
     // Write the JSON string to a file
     fs.writeFile('src/assets/opensidewalks_0.2.identifying.fields.json', resultJson, 'utf8', (err) => {

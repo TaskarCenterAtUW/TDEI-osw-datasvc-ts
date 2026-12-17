@@ -541,10 +541,28 @@ describe("TDEI core Service Test", () => {
             // Arrange
             let metadata = MetadataModel.from({});
             metadata = JSON.parse(JSON.stringify(TdeiObjectFaker.getMetadataSampleMultiPolygon()));
-            metadata.dataset_detail.schema_version = "v0.3"; // Valid schema version
+            metadata.dataset_detail.schema_version = "v0.4";
             jest.spyOn(tdeiCoreService, "checkMetaNameAndVersionUnique").mockResolvedValue(false);
 
             // Act & Assert
+            await expect(tdeiCoreService.validateMetadata(metadata, TDEIDataType.osw, 'tdei_dataset_id')).resolves.toBeTruthy();
+        });
+
+        it('should accept OSW schema version v0.3', async () => {
+            let metadata = MetadataModel.from({});
+            metadata = JSON.parse(JSON.stringify(TdeiObjectFaker.getMetadataSample()));
+            metadata.dataset_detail.schema_version = "v0.3";
+            jest.spyOn(tdeiCoreService, "checkMetaNameAndVersionUnique").mockResolvedValue(false);
+
+            await expect(tdeiCoreService.validateMetadata(metadata, TDEIDataType.osw, 'tdei_dataset_id')).resolves.toBeTruthy();
+        });
+
+        it('should accept OSW schema version v0.4', async () => {
+            let metadata = MetadataModel.from({});
+            metadata = JSON.parse(JSON.stringify(TdeiObjectFaker.getMetadataSample()));
+            metadata.dataset_detail.schema_version = "v0.4";
+            jest.spyOn(tdeiCoreService, "checkMetaNameAndVersionUnique").mockResolvedValue(false);
+
             await expect(tdeiCoreService.validateMetadata(metadata, TDEIDataType.osw, 'tdei_dataset_id')).resolves.toBeTruthy();
         });
     });

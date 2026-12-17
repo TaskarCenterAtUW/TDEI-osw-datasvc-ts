@@ -631,11 +631,18 @@ class OSWController implements IController {
      * @param next - The next middleware function.
      */
     getVersions = async (request: Request, response: express.Response, next: NextFunction) => {
-        const versionsList = new Versions([{
-            documentation: environment.schemaDocumentationUrl as string ?? '',
-            specification: environment.schemaUrl as string ?? '',
-            version: "0.3"
-        }]);
+        const versionsList = new Versions([
+            {
+                documentation: environment.schemaDocumentationUrl as string ?? '',
+                specification: environment.schemaUrl as string ?? '',
+                version: "0.3"
+            },
+            {
+                documentation: environment.schemaDocumentationUrl as string ?? '',
+                specification: environment.schemaUrl as string ?? '',
+                version: "0.4"
+            }
+        ]);
 
         response.status(200).send(versionsList);
     }

@@ -158,6 +158,88 @@ describe("OSW Service Test", () => {
             expect(dbSpy).not.toHaveBeenCalled();
         });
 
+        test("When called with an OSW 0.3 tree, Expect to score leaf tags on extension points", async () => {
+            const tdei_dataset_id = "mock-dataset-id";
+            const tagFile = {
+                buffer: JSON.stringify([
+                    {
+                        entity_type: "Tree",
+                        tags: ["leaf_cycle", "leaf_type"],
+                    },
+                ]),
+            };
+            jest.spyOn(tdeiCoreService, "getDatasetDetailsById")
+                .mockResolvedValue(Promise.resolve(<any>{ data_type: 'osw' }));
+            const dbSpy = jest.spyOn(dbClient, "query")
+                .mockResolvedValue(<any>{
+                    rows: [{
+                        entity_type: "Tree",
+                        overall_quality_metric: 0,
+                        metric_details: { leaf_cycle_percentage: 0, leaf_type_percentage: 0 },
+                        total_entity_count: 0,
+                    }],
+                });
+
+            dbSpy.mockClear();
+            await oswService.calculateTagQualityMetric(tdei_dataset_id, tagFile, "mock-user-id");
+
+            const sql = dbSpy.mock.calls[0][0] as string;
+            expect(sql).toContain("content.extension_point");
+            expect(sql).toContain("natural = 'tree'");
+            expect(sql).toContain('"leaf_cycle"');
+            expect(sql).toContain('"leaf_type"');
+        });
+
+        test("When called with an OSW 0.4 cycle path, Expect to score edge tags", async () => {
+            const tagFile = {
+                buffer: JSON.stringify([
+                    {
+                        entity_type: "CyclePath",
+                        tags: ["surface", "width"],
+                    },
+                ]),
+            };
+            jest.spyOn(tdeiCoreService, "getDatasetDetailsById")
+                .mockResolvedValue(Promise.resolve(<any>{ data_type: 'osw' }));
+            const dbSpy = jest.spyOn(dbClient, "query")
+                .mockResolvedValue(<any>{
+                    rows: [{
+                        entity_type: "CyclePath",
+                        overall_quality_metric: 0,
+                        metric_details: { surface_percentage: 0, width_percentage: 0 },
+                        total_entity_count: 0,
+                    }],
+                });
+
+            dbSpy.mockClear();
+            await oswService.calculateTagQualityMetric("mock-dataset-id", tagFile, "mock-user-id");
+
+            const sql = dbSpy.mock.calls[0][0] as string;
+            expect(sql).toContain("content.edge");
+            expect(sql).toContain("highway = 'cycleway'");
+            expect(sql).toContain('"surface"');
+            expect(sql).toContain('"width"');
+        });
+
+        test("When called with a custom entity that has no identifying fields, Expect to throw an InputException", async () => {
+            const tagFile = {
+                buffer: JSON.stringify([
+                    {
+                        entity_type: "CustomPoint",
+                        tags: ["ext:marker"],
+                    },
+                ]),
+            };
+            jest.spyOn(tdeiCoreService, "getDatasetDetailsById")
+                .mockResolvedValue(Promise.resolve(<any>{ data_type: 'osw' }));
+            const dbSpy = jest.spyOn(dbClient, "query").mockResolvedValue(<any>{ rows: [] });
+
+            await expect(
+                oswService.calculateTagQualityMetric("mock-dataset-id", tagFile, "mock-user-id")
+            ).rejects.toThrow(/no identifying fields/);
+            expect(dbSpy).not.toHaveBeenCalled();
+        });
+
         test("When called with empty tag list, Expect to throw an InputException", async () => {
             // Arrange
             const tdei_dataset_id = "mock-dataset-id";
