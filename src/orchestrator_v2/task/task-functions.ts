@@ -3,6 +3,8 @@ import { Readable } from "stream";
 import dbClient from "../../database/data-source";
 import { QueryCriteria } from "../../database/dynamic-update-query";
 import { DatasetEntity } from "../../database/entity/dataset-entity";
+import { RecordStatus } from "../../model/dataset-get-query-params";
+import { TDEIDataType } from "../../model/jobs-get-query-params";
 import storageService from "../../service/storage-service";
 import path from "path";
 
@@ -421,6 +423,114 @@ export class OrchestratorFunctions {
             }
         }
         return [];
+    }
+
+    /**
+     * Refuses a result that did not produce a file. The caller names the field
+     * that holds the upload path, so the same check works for any job output.
+     * The plain response check marks an empty path completed, which would hide
+     * a missing file.
+     */
+    public static async require_output_file(input: any): Promise<any> {
+        const fileUploadVariable = typeof input?.file_upload_variable === "string" && input.file_upload_variable.trim() !== ""
+            ? input.file_upload_variable.trim()
+            : "file_upload_path";
+        const succeeded = input?.success === true || input?.success === "true";
+        const rawPath = input?.[fileUploadVariable];
+        const filePath = typeof rawPath === "string" ? rawPath : "";
+        if (!succeeded || filePath.length === 0) {
+            return {
+                success: false,
+                message: input?.message || "Job did not return an output file",
+            };
+        }
+        try {
+            return {
+                success: true,
+                message: input?.message || "Output file is ready",
+                [fileUploadVariable]: decodeURIComponent(filePath),
+            };
+        } catch (error) {
+            return {
+                success: false,
+                message: `Job returned an unreadable output path: ${error}`,
+            };
+        }
+    }
+
+    /**
+     * Uncompressed dataset size in bytes and megabytes, matching upload.
+     * Reads the ZIP directory instead of downloading the archive.
+     * Validation workers route on this value, so a missing size must fail here
+     * rather than publish a request they will never pick up.
+     */
+    private static async uploadFileSizeFromUrl(fileUrl: string): Promise<{ bytes: number; mb: number }> {
+        const bytes = await storageService.getFileSizeBytes(fileUrl);
+        return {
+            bytes,
+            mb: Math.round((bytes / (1024 * 1024)) * 100) / 100,
+        };
+    }
+
+    /**
+     * Inserts the draft dataset row for a spatial result, pointing at the
+     * operation's output file and the metadata uploaded when the job started.
+     */
+    public static async create_registered_dataset(input: any): Promise<any> {
+        try {
+            const filePath = typeof input?.file_upload_path === "string" ? input.file_upload_path : "";
+            if (filePath.length === 0) {
+                return { success: false, message: "Spatial operation did not return an output file" };
+            }
+            let metadata = input.metadata_json;
+            if (typeof metadata === "string") {
+                metadata = JSON.parse(metadata);
+            }
+            const datasetUrl = decodeURIComponent(filePath);
+            const uploadFileSize = await OrchestratorFunctions.uploadFileSizeFromUrl(datasetUrl);
+            const dataset = new DatasetEntity();
+            dataset.tdei_dataset_id = input.tdei_dataset_id;
+            dataset.data_type = TDEIDataType.osw;
+            dataset.status = RecordStatus.Draft;
+            dataset.tdei_service_id = input.tdei_service_id;
+            dataset.tdei_project_group_id = input.tdei_project_group_id;
+            dataset.changeset_url = "";
+            dataset.metadata_url = decodeURIComponent(input.metadata_url);
+            dataset.dataset_url = datasetUrl;
+            dataset.uploaded_by = input.user_id;
+            dataset.updated_by = input.user_id;
+            dataset.metadata_json = metadata;
+            dataset.upload_file_size_bytes = uploadFileSize.bytes;
+            await dbClient.query(dataset.getInsertQuery());
+            return {
+                success: true,
+                message: "Registered dataset draft created",
+                tdei_dataset_id: input.tdei_dataset_id,
+                dataset_url: datasetUrl,
+                upload_file_size_mb: uploadFileSize.mb,
+            };
+        } catch (error) {
+            console.error("Error creating the registered dataset", error);
+            return {
+                success: false,
+                message: `Error creating the registered dataset: ${error}`,
+            };
+        }
+    }
+
+    /**
+     * Deletes the registered draft when one was created. Download-only jobs
+     * leave registered_tdei_dataset_id empty, so this is a no-op for them.
+     */
+    public static async delete_registered_draft_if_any(input: any): Promise<any> {
+        const datasetId = typeof input?.tdei_dataset_id === "string" ? input.tdei_dataset_id.trim() : "";
+        if (!datasetId) {
+            return Promise.resolve({
+                success: true,
+                message: "No registered draft dataset to delete"
+            });
+        }
+        return OrchestratorFunctions.delete_draft_dataset({ tdei_dataset_id: datasetId });
     }
 
     /**

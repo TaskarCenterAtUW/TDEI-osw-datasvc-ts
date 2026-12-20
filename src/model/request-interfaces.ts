@@ -1,6 +1,7 @@
 import { ArrayNotEmpty, IsArray, IsIn, IsNotEmpty, IsNumber, IsOptional, IsString, Matches, ValidationError, validate } from "class-validator";
 import { AbstractDomainEntity, Prop } from "nodets-ms-core/lib/models";
 import { InputException } from "../exceptions/http/http-exceptions";
+import { assertRegisterTarget, parseRegisterDataset } from "../utility/job-dataset-register";
 import { parseUnionConfig } from "../utility/union-config";
 
 export interface IDatasetCloneRequest {
@@ -41,6 +42,19 @@ export class SpatialJoinRequest extends AbstractDomainEntity {
     @IsIn(['default', 'exclusive', 'shared'])
     assignment_method: string = 'default';
 
+    /** When "yes", the join output is registered as a new OSW dataset. Omitted or "no" keeps the download-only job. */
+    @Prop()
+    @IsOptional()
+    register_dataset?: string;
+
+    @Prop()
+    @IsOptional()
+    project_group_id?: string;
+
+    @Prop()
+    @IsOptional()
+    service_id?: string;
+
     async validateRequestInput() {
         const errors = await validate(this);
         if (errors.length > 0) {
@@ -48,6 +62,7 @@ export class SpatialJoinRequest extends AbstractDomainEntity {
             const message = errors.map((error: ValidationError) => Object.values(<any>error.constraints)).join(', ');
             throw new InputException(`Required fields are missing or invalid: ${message}`);
         }
+        assertCanRegisterDataset(this.register_dataset, this.project_group_id, this.service_id);
         return true;
     }
 }
@@ -72,6 +87,19 @@ export class UnionRequest extends AbstractDomainEntity {
     @IsOptional()
     config?: Record<string, unknown> | string;
 
+    /** When "yes", the union output is registered as a new OSW dataset. Omitted or "no" keeps the download-only job. */
+    @Prop()
+    @IsOptional()
+    register_dataset?: string;
+
+    @Prop()
+    @IsOptional()
+    project_group_id?: string;
+
+    @Prop()
+    @IsOptional()
+    service_id?: string;
+
     /**
      * Validates the request and normalises `config` to an object (`{}` when omitted).
      * @throws InputException when a field is missing or the config envelope is invalid
@@ -87,7 +115,14 @@ export class UnionRequest extends AbstractDomainEntity {
             throw new InputException("tdei_dataset_id_one and tdei_dataset_id_two must be different datasets");
         }
         this.config = parseUnionConfig(this.config);
+        assertCanRegisterDataset(this.register_dataset, this.project_group_id, this.service_id);
         return true;
+    }
+}
+
+function assertCanRegisterDataset(registerDataset: unknown, projectGroupId?: string, serviceId?: string): void {
+    if (parseRegisterDataset(registerDataset) === "yes") {
+        assertRegisterTarget(projectGroupId, serviceId);
     }
 }
 
@@ -101,6 +136,19 @@ export class SelfMergeRequest extends AbstractDomainEntity {
     @IsNumber()
     proximity: number = 0.5;
 
+    /** When "yes", the merge output is registered as a new OSW dataset. Omitted or "no" keeps the download-only job. */
+    @Prop()
+    @IsOptional()
+    register_dataset?: string;
+
+    @Prop()
+    @IsOptional()
+    project_group_id?: string;
+
+    @Prop()
+    @IsOptional()
+    service_id?: string;
+
     async validateRequestInput() {
         const errors = await validate(this);
         if (errors.length > 0) {
@@ -108,6 +156,7 @@ export class SelfMergeRequest extends AbstractDomainEntity {
             const message = errors.map((error: ValidationError) => Object.values(<any>error.constraints)).join(', ');
             throw new InputException(`Required fields are missing or invalid: ${message}`);
         }
+        assertCanRegisterDataset(this.register_dataset, this.project_group_id, this.service_id);
         return true;
     }
 }

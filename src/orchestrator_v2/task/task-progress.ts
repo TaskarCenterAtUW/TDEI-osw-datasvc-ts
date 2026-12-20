@@ -2,6 +2,7 @@ import { QueueMessage } from "nodets-ms-core/lib/core/queue";
 import { WorkflowDetailsEntity } from "../../database/entity/workflow-details-entity";
 import { TaskConfig, WorkflowConfig } from "../workflow/workflow-config-model";
 import { WorkflowStatus } from "../workflow/workflow-context.model";
+import { findTask } from "../workflow/workflow-navigation";
 
 /**
  * A running Event task's progress, reported by the service doing the work before it sends the
@@ -93,8 +94,8 @@ export function parseTaskProgress(task: string, data: any): TaskProgress | null 
  * newer progress (see WorkflowDetailsEntity.saveTaskProgress). It never completes or fails the
  * task, and the caller must not treat false as an error in the workflow.
  */
-export async function recordTaskProgress(workflow: WorkflowConfig | undefined, taskName: string, message: QueueMessage): Promise<boolean> {
-    const task: TaskConfig | undefined = workflow?.tasks.find(x => x.task_reference_name.toLowerCase() == taskName.toLowerCase());
+export async function recordTaskProgress(workflow: WorkflowConfig | undefined, taskName: string, message: QueueMessage, getWorkflow?: (name: string) => WorkflowConfig | undefined): Promise<boolean> {
+    const task: TaskConfig | undefined = findTask(workflow, taskName, getWorkflow);
     if (!task || task.type != "Event") {
         console.error("Progress for an unknown or non-Event task", message.messageType);
         return false;

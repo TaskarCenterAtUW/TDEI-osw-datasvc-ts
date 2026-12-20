@@ -1421,7 +1421,9 @@ describe("OSW Service Test", () => {
                     parameters: parameters,
                     user_id: user_id,
                     tdei_dataset_id_one: "mock-source-dataset-id",
-                    tdei_dataset_id_two: "mock-target-dataset-id"
+                    tdei_dataset_id_two: "mock-target-dataset-id",
+                    register_dataset: "no",
+                    registered_tdei_dataset_id: "",
                 },
                 user_id
             );
@@ -1522,6 +1524,50 @@ describe("OSW Service Test", () => {
             // Act & Assert
             await expect(oswService.processUnionRequest(user_id, requestService)).rejects.toBe(dbError);
             expect(createJobSpy).not.toHaveBeenCalled();
+        });
+
+        test("When register_dataset is yes, Expect the existing union workflow to start with registration fields", async () => {
+            mockAppContext();
+            const user_id = "mock-user-id";
+            const requestService = UnionRequest.from({
+                tdei_dataset_id_one: "mock-source-dataset-id",
+                tdei_dataset_id_two: "mock-target-dataset-id",
+                register_dataset: "yes",
+                project_group_id: "pg-1",
+                service_id: "svc-1",
+            });
+
+            jest.spyOn(oswService.tdeiCoreServiceInstance, "getDatasetDetailsById")
+                .mockResolvedValueOnce({ data_type: TDEIDataType.osw, name: "Alpha" } as any)
+                .mockResolvedValueOnce({ data_type: TDEIDataType.osw, name: "Beta" } as any);
+            jest.spyOn(oswService.tdeiCoreServiceInstance, "getProjectGroupById")
+                .mockResolvedValueOnce({ project_group_id: "pg-1", name: "Seattle" });
+            jest.spyOn(oswService.tdeiCoreServiceInstance, "getServiceById")
+                .mockResolvedValueOnce({ service_type: TDEIDataType.osw, owner_project_group: "pg-1" } as any);
+            jest.spyOn(Utility, "authorizeRoles").mockResolvedValueOnce(true);
+            jest.spyOn(oswService.tdeiCoreServiceInstance, "validateMetadata").mockResolvedValueOnce(true);
+            jest.spyOn(storageService, "generateRandomUUID").mockReturnValueOnce("registered-id");
+            jest.spyOn(storageService, "getFolderPath").mockReturnValueOnce("pg-1/registered-id");
+            jest.spyOn(storageService, "uploadFile").mockResolvedValueOnce("https://blob/metadata.json");
+            jest.spyOn(dbClient, "query").mockResolvedValueOnce({ rows: [{}] } as any);
+            jest.spyOn(jobService, "createJob").mockResolvedValueOnce(707);
+            jest.spyOn(appContext.orchestratorService_v2_Instance!, "startWorkflow").mockResolvedValueOnce();
+
+            const result = await oswService.processUnionRequest(user_id, requestService);
+
+            expect(result).toBe("707");
+            expect(appContext.orchestratorService_v2_Instance!.startWorkflow).toHaveBeenCalledWith(
+                "707",
+                WorkflowName.osw_union_dataset,
+                expect.objectContaining({
+                    register_dataset: "yes",
+                    registered_tdei_dataset_id: "registered-id",
+                    tdei_project_group_id: "pg-1",
+                    tdei_service_id: "svc-1",
+                    metadata_url: "https://blob/metadata.json",
+                }),
+                user_id
+            );
         });
     });
 

@@ -39,6 +39,15 @@ import { FeedbackStatusRequestDto, FeedbackStatusUpdateResponseDto } from "../mo
 import UniqueKeyDbException from "../exceptions/db/database-exceptions";
 import { PostgresError } from "../constants/pg-error-constants";
 import { parseUnionConfig } from "../utility/union-config";
+import {
+    buildRegisteredDatasetMetadata,
+    datasetDetailName,
+    OSW_DATASET_WRITE_ROLES,
+    parseRegisterDataset,
+    REGISTER_DATASET_BBOX_OSW_MESSAGE,
+    REGISTER_DATASET_FORBIDDEN_MESSAGE,
+    JobDatasetRegister,
+} from "../utility/job-dataset-register";
 
 // How long a quality report's link to its uploaded pois_file works. The report reads the file once,
 // at its first step, but a job can wait in the report queue first.
@@ -420,6 +429,7 @@ class OswService implements IOswService {
     * @returns The job_id of the union join request.
     */
     async processUnionRequest(user_id: string, requestService: UnionRequest): Promise<string> {
+        const registerChoice = parseRegisterDataset(requestService.register_dataset);
         const sourceDataset = await this.tdeiCoreServiceInstance.getDatasetDetailsById(requestService.tdei_dataset_id_one);
         const targetDataset = await this.tdeiCoreServiceInstance.getDatasetDetailsById(requestService.tdei_dataset_id_two);
 
@@ -427,6 +437,10 @@ class OswService implements IOswService {
             throw new InputException(`${requestService.tdei_dataset_id_one} is not a osw dataset.`);
         if (targetDataset.data_type !== TDEIDataType.osw)
             throw new InputException(`${requestService.tdei_dataset_id_two} is not a osw dataset.`);
+
+        const registration = registerChoice === "yes"
+            ? await this.resolveDatasetRegistration(user_id, requestService.project_group_id!, requestService.service_id!, sourceDataset, targetDataset, "union")
+            : undefined;
 
         const parameters = {
             tdei_dataset_id_one: requestService.tdei_dataset_id_one,
@@ -440,26 +454,35 @@ class OswService implements IOswService {
             job_type: JobType["Dataset-Union"],
             status: JobStatus["IN-PROGRESS"],
             message: 'Job started',
-            request_input: parameters,
-            tdei_project_group_id: '',
+            request_input: registration
+                ? { ...parameters, register_dataset: "yes", project_group_id: registration.projectGroupId, service_id: registration.serviceId }
+                : parameters,
+            tdei_project_group_id: registration ? registration.projectGroupId : '',
             user_id: user_id,
         });
 
         const job_id = await this.jobServiceInstance.createJob(job);
 
-        const workflow_start = WorkflowName.osw_union_dataset;
-        const workflow_input = {
-            job_id: job_id.toString(),
-            service: "union_dataset",
-            parameters: parameters,
-            user_id: user_id,
-            tdei_dataset_id_one: requestService.tdei_dataset_id_one,
-            tdei_dataset_id_two: requestService.tdei_dataset_id_two
+        try {
+            const workflow_input: any = {
+                job_id: job_id.toString(),
+                service: "union_dataset",
+                parameters: parameters,
+                user_id: user_id,
+                tdei_dataset_id_one: requestService.tdei_dataset_id_one,
+                tdei_dataset_id_two: requestService.tdei_dataset_id_two,
+                register_dataset: registration ? "yes" : "no",
+                registered_tdei_dataset_id: "",
+            };
+            if (registration) {
+                Object.assign(workflow_input, await this.registrationWorkflowInput(user_id, job_id.toString(), registration));
+            }
+            await appContext.orchestratorService_v2_Instance!.startWorkflow(job_id.toString(), WorkflowName.osw_union_dataset, workflow_input, user_id);
+            return job_id.toString();
+        } catch (error) {
+            await this.failStartedJob(job_id, error);
+            throw error;
         }
-        //Trigger the workflow
-        await appContext.orchestratorService_v2_Instance!.startWorkflow(job_id.toString(), workflow_start, workflow_input, user_id);
-
-        return job_id.toString();
     }
 
     /**
@@ -491,43 +514,54 @@ class OswService implements IOswService {
      * @returns The job_id of the self merge request.
      */
     async processSelfMergeRequest(user_id: string, requestService: SelfMergeRequest): Promise<string> {
+        const registerChoice = parseRegisterDataset(requestService.register_dataset);
         const dataset = await this.tdeiCoreServiceInstance.getDatasetDetailsById(requestService.tdei_dataset_id);
 
         if (dataset.data_type !== TDEIDataType.osw)
             throw new InputException(`${requestService.tdei_dataset_id} is not a osw dataset.`);
+
+        const registration = registerChoice === "yes"
+            ? await this.resolveDatasetRegistration(user_id, requestService.project_group_id!, requestService.service_id!, dataset, undefined, "self-merge")
+            : undefined;
+
+        const parameters = {
+            tdei_dataset_id: requestService.tdei_dataset_id,
+            proximity: requestService.proximity,
+        };
 
         const job = CreateJobDTO.from({
             data_type: TDEIDataType.osw,
             job_type: JobType["Dataset-Self-Merge"],
             status: JobStatus["IN-PROGRESS"],
             message: 'Job started',
-            request_input: {
-                tdei_dataset_id: requestService.tdei_dataset_id,
-                proximity: requestService.proximity,
-            },
-            tdei_project_group_id: '',
+            request_input: registration
+                ? { ...parameters, register_dataset: "yes", project_group_id: registration.projectGroupId, service_id: registration.serviceId }
+                : parameters,
+            tdei_project_group_id: registration ? registration.projectGroupId : '',
             user_id: user_id,
         });
 
         const job_id = await this.jobServiceInstance.createJob(job);
 
-        const workflowParameters = {
-            tdei_dataset_id: requestService.tdei_dataset_id,
-            proximity: requestService.proximity,
-        };
-
-        const workflow_start = WorkflowName.osw_self_merge_dataset;
-        const workflow_input = {
-            job_id: job_id.toString(),
-            service: "self_merge_dataset",
-            parameters: workflowParameters,
-            user_id: user_id,
-            tdei_dataset_id: requestService.tdei_dataset_id
-        };
-
-        await appContext.orchestratorService_v2_Instance!.startWorkflow(job_id.toString(), workflow_start, workflow_input, user_id);
-
-        return job_id.toString();
+        try {
+            const workflow_input: any = {
+                job_id: job_id.toString(),
+                service: "self_merge_dataset",
+                parameters: parameters,
+                user_id: user_id,
+                tdei_dataset_id: requestService.tdei_dataset_id,
+                register_dataset: registration ? "yes" : "no",
+                registered_tdei_dataset_id: "",
+            };
+            if (registration) {
+                Object.assign(workflow_input, await this.registrationWorkflowInput(user_id, job_id.toString(), registration));
+            }
+            await appContext.orchestratorService_v2_Instance!.startWorkflow(job_id.toString(), WorkflowName.osw_self_merge_dataset, workflow_input, user_id);
+            return job_id.toString();
+        } catch (error) {
+            await this.failStartedJob(job_id, error);
+            throw error;
+        }
     }
     /*
         REFERENCE SCRIPT
@@ -706,6 +740,7 @@ class OswService implements IOswService {
     * @returns The result of the spatial join request.
     */
     async processSpatialQueryRequest(user_id: string, requestService: SpatialJoinRequest): Promise<string> {
+        const registerChoice = parseRegisterDataset(requestService.register_dataset);
         const sourceDataset = await this.tdeiCoreServiceInstance.getDatasetDetailsById(requestService.source_dataset_id);
         const targetDataset = await this.tdeiCoreServiceInstance.getDatasetDetailsById(requestService.target_dataset_id);
 
@@ -714,41 +749,171 @@ class OswService implements IOswService {
         if (targetDataset.data_type !== TDEIDataType.osw)
             throw new InputException(`${requestService.target_dataset_id} is not a osw dataset.`);
 
+        const registration = registerChoice === "yes"
+            ? await this.resolveDatasetRegistration(user_id, requestService.project_group_id!, requestService.service_id!, targetDataset, sourceDataset, "spatial-join")
+            : undefined;
+
+        const backendParameters = this.spatialJoinBackendParameters(requestService);
+        const jobRequest = {
+            source_dataset_id: requestService.source_dataset_id,
+            source_dimension: requestService.source_dimension,
+            target_dataset_id: requestService.target_dataset_id,
+            target_dimension: requestService.target_dimension,
+            join_condition: requestService.join_condition,
+            filter_target: requestService.join_filter_target,
+            filter_source: requestService.join_filter_source,
+            aggregate: requestService.aggregate,
+            assignment_method: requestService.assignment_method
+        };
+
         const job = CreateJobDTO.from({
             data_type: TDEIDataType.osw,
             job_type: JobType["Dataset-Spatial-Join"],
             status: JobStatus["IN-PROGRESS"],
             message: 'Job started',
-            request_input: {
-                source_dataset_id: requestService.source_dataset_id,
-                source_dimension: requestService.source_dimension,
-                target_dataset_id: requestService.target_dataset_id,
-                target_dimension: requestService.target_dimension,
-                join_condition: requestService.join_condition,
-                filter_target: requestService.join_filter_target,
-                filter_source: requestService.join_filter_source,
-                aggregate: requestService.aggregate,
-                assignment_method: requestService.assignment_method
-            },
-            tdei_project_group_id: '',
+            request_input: registration
+                ? { ...jobRequest, register_dataset: "yes", project_group_id: registration.projectGroupId, service_id: registration.serviceId }
+                : requestService,
+            tdei_project_group_id: registration ? registration.projectGroupId : '',
             user_id: user_id,
         });
 
         const job_id = await this.jobServiceInstance.createJob(job);
 
-        const workflow_start = WorkflowName.osw_spatial_join;
-        const workflow_input = {
-            job_id: job_id.toString(),
-            service: "spatial_join",
-            parameters: requestService,
-            user_id: user_id,
-            source_dataset_id: requestService.source_dataset_id,
-            target_dataset_id: requestService.target_dataset_id
+        try {
+            const workflow_input: any = {
+                job_id: job_id.toString(),
+                service: "spatial_join",
+                parameters: registration ? backendParameters : requestService,
+                user_id: user_id,
+                source_dataset_id: requestService.source_dataset_id,
+                target_dataset_id: requestService.target_dataset_id,
+                register_dataset: registration ? "yes" : "no",
+                registered_tdei_dataset_id: "",
+            };
+            if (registration) {
+                Object.assign(workflow_input, await this.registrationWorkflowInput(user_id, job_id.toString(), registration));
+            }
+            await appContext.orchestratorService_v2_Instance!.startWorkflow(job_id.toString(), WorkflowName.osw_spatial_join, workflow_input, user_id);
+            return job_id.toString();
+        } catch (error) {
+            await this.failStartedJob(job_id, error);
+            throw error;
         }
-        //Trigger the workflow
-        await appContext.orchestratorService_v2_Instance!.startWorkflow(job_id.toString(), workflow_start, workflow_input, user_id);
+    }
 
-        return job_id.toString();
+    /**
+     * The spatial-join fields the backend worker understands. Registration
+     * fields stay off this object so the worker is not sent new keys.
+     */
+    private spatialJoinBackendParameters(requestService: SpatialJoinRequest) {
+        return {
+            target_dataset_id: requestService.target_dataset_id,
+            target_dimension: requestService.target_dimension,
+            source_dataset_id: requestService.source_dataset_id,
+            source_dimension: requestService.source_dimension,
+            join_condition: requestService.join_condition,
+            join_filter_target: requestService.join_filter_target,
+            join_filter_source: requestService.join_filter_source,
+            aggregate: requestService.aggregate,
+            assignment_method: requestService.assignment_method,
+        };
+    }
+
+    /**
+     * Checks the project group and service a registered result will be written to.
+     * dataset A then dataset B is the order used in the generated dataset name.
+     */
+    private async resolveDatasetRegistration(
+        userId: string,
+        projectGroupId: string,
+        serviceId: string,
+        datasetA: DatasetEntity,
+        datasetB: DatasetEntity | undefined,
+        api: JobDatasetRegister,
+    ): Promise<{ projectGroupId: string; serviceId: string; projectGroupName: string; datasetNameA: string; datasetNameB?: string; api: JobDatasetRegister }> {
+        if (!projectGroupId?.trim() || !serviceId?.trim()) {
+            throw new InputException("project_group_id and service_id needed to register the dataset");
+        }
+        const projectGroup = await this.tdeiCoreServiceInstance.getProjectGroupById(projectGroupId);
+        const service = await this.tdeiCoreServiceInstance.getServiceById(serviceId);
+        if (!service) {
+            throw new ServiceNotFoundException(serviceId);
+        }
+        if (service.service_type !== TDEIDataType.osw) {
+            throw new InputException(`service_id ${serviceId} is not an OSW service`);
+        }
+        if (service.owner_project_group !== projectGroupId) {
+            throw new InputException(`${projectGroupId} id not associated with the service_id`);
+        }
+        const authorized = await Utility.authorizeRoles(userId, projectGroupId, OSW_DATASET_WRITE_ROLES);
+        if (!authorized) {
+            throw new ForbiddenRequest(REGISTER_DATASET_FORBIDDEN_MESSAGE);
+        }
+        if (!projectGroup.name || projectGroup.name.trim() === "") {
+            throw new InputException(`Project group ${projectGroupId} has no name`);
+        }
+        return {
+            projectGroupId,
+            serviceId,
+            projectGroupName: projectGroup.name,
+            datasetNameA: datasetDetailName(datasetA),
+            datasetNameB: datasetB ? datasetDetailName(datasetB) : undefined,
+            api,
+        };
+    }
+
+    /**
+     * Uploads the generated metadata and returns the workflow fields the
+     * register path needs. The dataset row itself is created only after
+     * the spatial operation returns a file.
+     */
+    private async registrationWorkflowInput(
+        userId: string,
+        jobId: string,
+        registration: { projectGroupId: string; serviceId: string; projectGroupName: string; datasetNameA: string; datasetNameB?: string; api: JobDatasetRegister },
+    ) {
+        const metadata = buildRegisteredDatasetMetadata({
+            datasetNameA: registration.datasetNameA,
+            datasetNameB: registration.datasetNameB,
+            api: registration.api,
+            jobId,
+            projectGroupName: registration.projectGroupName,
+        });
+        const model = MetadataModel.from(metadata);
+        await this.tdeiCoreServiceInstance.validateMetadata(model, TDEIDataType.osw);
+        const registeredDatasetId = storageService.generateRandomUUID();
+        const flat = MetadataModel.flatten(model);
+        flat.collection_date = TdeiDate.UTC(flat.collection_date);
+        flat.valid_from = null;
+        flat.valid_to = null;
+        const metadataPath = path.join(storageService.getFolderPath(registration.projectGroupId, registeredDatasetId), "metadata.json");
+        const metadataUrl = await storageService.uploadFile(metadataPath, "text/json", Readable.from(Buffer.from(JSON.stringify(metadata))));
+        if (!metadataUrl) {
+            throw new Error("Failed to upload metadata for the registered dataset");
+        }
+        return {
+            tdei_project_group_id: registration.projectGroupId,
+            tdei_service_id: registration.serviceId,
+            registered_tdei_dataset_id: registeredDatasetId,
+            metadata_url: decodeURIComponent(metadataUrl),
+            metadata_json: flat,
+            changeset_url: "",
+            dataset_file_upload_name: `${metadata.dataset_detail.name}.zip`,
+        };
+    }
+
+    /** Marks a job failed when registration setup fails after the job row exists. */
+    private async failStartedJob(jobId: string | number, error: unknown): Promise<void> {
+        const message = error instanceof Error ? error.message : "Failed to start the spatial operation";
+        try {
+            await dbClient.query({
+                text: `UPDATE content.job SET status = 'FAILED', message = $2, updated_at = CURRENT_TIMESTAMP WHERE job_id = $1`,
+                values: [jobId, message],
+            });
+        } catch (updateError) {
+            console.error(`Failed to mark job ${jobId} as FAILED`, updateError);
+        }
     }
     /**
     * Processes a backend request and returns a Promise that resolves to a string representing the job ID.
@@ -1076,10 +1241,17 @@ class OswService implements IOswService {
      * @returns A Promise that resolves to a string representing the job ID.
      * @throws Throws an error if an error occurs during processing.
      */
-    async processBboxRequest(backendRequest: BboxServiceRequest, file_type: string): Promise<string> {
+    async processBboxRequest(backendRequest: BboxServiceRequest, file_type: string, register?: { register_dataset?: string; project_group_id?: string; service_id?: string }): Promise<string> {
+        const registerChoice = parseRegisterDataset(register?.register_dataset);
+        if (registerChoice === "yes" && file_type !== "osw") {
+            throw new InputException(REGISTER_DATASET_BBOX_OSW_MESSAGE);
+        }
         const dataset = await this.tdeiCoreServiceInstance.getDatasetDetailsById(backendRequest.parameters.tdei_dataset_id);
         if (dataset.data_type !== TDEIDataType.osw)
             throw new InputException(`${backendRequest.parameters.tdei_dataset_id} is not a osw dataset.`);
+        const registration = registerChoice === "yes"
+            ? await this.resolveDatasetRegistration(backendRequest.user_id, register!.project_group_id!, register!.service_id!, dataset, undefined, "bbox")
+            : undefined;
         const upload_file_size_bytes = dataset.upload_file_size_bytes ?? 0;
         const upload_file_size_mb = Math.round((upload_file_size_bytes / (1024 * 1024)) * 100) / 100;
 
@@ -1092,9 +1264,10 @@ class OswService implements IOswService {
                 service: backendRequest.service,
                 user_id: backendRequest.user_id,
                 parameters: backendRequest.parameters,
-                file_type: file_type
+                file_type: file_type,
+                ...(registration ? { register_dataset: "yes", project_group_id: registration.projectGroupId, service_id: registration.serviceId } : {}),
             },
-            tdei_project_group_id: '',
+            tdei_project_group_id: registration ? registration.projectGroupId : '',
             user_id: backendRequest.user_id,
         });
 
@@ -1134,13 +1307,23 @@ class OswService implements IOswService {
                 service: backendRequest.service,
                 parameters: backendRequest.parameters,
                 user_id: backendRequest.user_id,// Required field for message authorization
-                tdei_dataset_id: backendRequest.parameters.tdei_dataset_id
+                tdei_dataset_id: backendRequest.parameters.tdei_dataset_id,
+                register_dataset: registration ? "yes" : "no",
+                registered_tdei_dataset_id: "",
             };
         }
-        //Trigger the workflow
-        await appContext.orchestratorService_v2_Instance!.startWorkflow(job_id.toString(), workflow_start, workflow_input, backendRequest.user_id);
-
-        return Promise.resolve(job_id.toString());
+        try {
+            if (registration) {
+                Object.assign(workflow_input, await this.registrationWorkflowInput(backendRequest.user_id, job_id.toString(), registration));
+            }
+            await appContext.orchestratorService_v2_Instance!.startWorkflow(job_id.toString(), workflow_start, workflow_input, backendRequest.user_id);
+            return Promise.resolve(job_id.toString());
+        } catch (error) {
+            if (registration) {
+                await this.failStartedJob(job_id, error);
+            }
+            throw error;
+        }
     }
 
     /**

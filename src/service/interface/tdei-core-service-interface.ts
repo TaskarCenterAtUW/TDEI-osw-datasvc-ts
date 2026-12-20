@@ -195,4 +195,10 @@ export interface ITdeiCoreService {
    * @returns A promise that resolves to a boolean indicating whether the project group exists.
    */
   checkProjectGroupExistsById(id: string): Promise<boolean>
+
+  /**
+   * Loads a project group by id.
+   * @throws HttpException 404 when the project group does not exist.
+   */
+  getProjectGroupById(id: string): Promise<{ project_group_id: string; name: string }>;
 }

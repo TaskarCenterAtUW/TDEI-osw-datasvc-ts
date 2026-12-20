@@ -98,6 +98,7 @@ export function mockAppContext() {
         publishMessage: jest.fn(),
         executeExceptionTasks : jest.fn(),
         executeNextExceptionTask: jest.fn(),
+        getWorkflowByName: jest.fn(),
     }
 }
 

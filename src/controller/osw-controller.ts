@@ -27,6 +27,7 @@ import { FeedbackDownloadRequestParams } from "../model/feedback-download-reques
 import { listRequestValidation } from "../middleware/list-request-validation-middleware";
 import { FeedbackStatusRequestDto } from "../model/feedback-status-dto";
 import { assertNoRemovedUnionParameters } from "../utility/union-config";
+import { assertRegisterTarget, parseRegisterDataset, REGISTER_DATASET_BBOX_OSW_MESSAGE } from "../utility/job-dataset-register";
 import { sendErrorText } from "../exceptions/http/send-error-text";
 /**
   * Multer for multiple uploads
@@ -768,6 +769,14 @@ class OSWController implements IController {
                 }
             }
 
+            const registerChoice = parseRegisterDataset(requestService.register_dataset);
+            if (registerChoice === "yes") {
+                assertRegisterTarget(requestService.project_group_id, requestService.service_id);
+                if (requestService.file_type !== "osw") {
+                    throw new InputException(REGISTER_DATASET_BBOX_OSW_MESSAGE);
+                }
+            }
+
             const backendRequest: BboxServiceRequest = {
                 user_id: request.body.user_id,
                 service: "bbox_intersect",
@@ -777,7 +786,11 @@ class OSWController implements IController {
                 }
             }
 
-            const job_id = await oswService.processBboxRequest(backendRequest, requestService.file_type);
+            const job_id = await oswService.processBboxRequest(backendRequest, requestService.file_type, {
+                register_dataset: requestService.register_dataset,
+                project_group_id: requestService.project_group_id,
+                service_id: requestService.service_id,
+            });
             response.setHeader('Location', `${JOBS_API_PATH}?job_id=${job_id}`);
             return response.status(202).send(job_id);
         } catch (error) {

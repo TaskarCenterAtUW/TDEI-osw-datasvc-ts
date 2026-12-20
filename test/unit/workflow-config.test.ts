@@ -223,7 +223,8 @@ describe("Workflow config", () => {
             }
         };
         const workflow_input = OrchestratorUtility.map_props(workflow.workflow_input, {
-            job_id: "77", service: "union_dataset", parameters, user_id: "u1", tdei_dataset_id_one: "ds-1", tdei_dataset_id_two: "ds-2"
+            job_id: "77", service: "union_dataset", parameters, user_id: "u1", tdei_dataset_id_one: "ds-1", tdei_dataset_id_two: "ds-2",
+            register_dataset: "no", registered_tdei_dataset_id: ""
         });
         expect(workflow_input.parameters).toEqual(parameters);
 
@@ -232,7 +233,8 @@ describe("Workflow config", () => {
         expect(request).toEqual({ service: "union_dataset", user_id: "u1", parameters });
 
         // On failure: the backend's own message appended, or none when there was no reply
-        const failure = (orchestratorConfig.workflows.find((w: any) => w.name === "osw_union_dataset") as any).exception_task[0];
+        const failure = (orchestratorConfig.workflows.find((w: any) => w.name === "osw_union_dataset") as any).exception_task
+            .find((t: any) => t.task_reference_name === "job_failure_db");
         const reason = "config.snap.proximity: must be at least 0 and at most 5 (got 9)";
         const failed = OrchestratorUtility.map_props(failure.input_params, {
             workflow_input, tasks: { osw_union: { output: { success: false, message: reason } } }
@@ -247,5 +249,53 @@ describe("Workflow config", () => {
             workflow_input, tasks: { osw_union: { output: { success: true, message: "Dataset uploaded successfully!" } } }
         });
         expect(laterTaskFailed.data.message).toBe("Union between datasets ds-1 and ds-2 failed");
+    });
+
+    it("keeps download-only spatial workflows on the else branch and registers through shared ingest", () => {
+        const oc = new OrchestratorWorkflowConfig(orchestratorConfig as any);
+        const ingest = oc.getWorkflowByName("osw_ingest_osw_dataset")!;
+        expect(ingest.tasks.map((t) => t.task_reference_name)).toEqual([
+            "osw_validation",
+            "get_blob_folder_path_wo_ext",
+            "osw_compression",
+            "update_osw_db",
+            "osw_extract_load",
+            "osw_osm_formatting",
+            "update_formatted_url_db",
+            "osm_compression",
+            "update_osm_db",
+            "osw_pre_release_db",
+        ]);
+        expect(ingest.tasks.some((t) => t.task_reference_name === "osm_upload_job_update_db")).toBe(false);
+        expect(ingest.workflow_input.upload_file_size_mb).toBe("<%=upload_file_size_mb%>");
+        const ingestValidation = ingest.tasks.find((t) => t.task_reference_name === "osw_validation")!;
+        expect(ingestValidation.message_application_properties).toEqual({
+            file_size_mb: "<%=workflow_input.upload_file_size_mb%>",
+        });
+
+        for (const name of ["osw_union_dataset", "osw_spatial_join", "osw_dataset_bbox", "osw_self_merge_dataset"]) {
+            const workflow = oc.getWorkflowByName(name)!;
+            const decision = workflow.tasks.find((t) => t.type === "Decision")!;
+            expect(decision.task_reference_name).toBe("register_or_download");
+            expect(decision.else_tasks!.map((t) => t.type)).toEqual(["Utility", "Utility"]);
+            expect(decision.then_tasks!.map((t) => t.task_reference_name)).toEqual([
+                "require_output_file",
+                "create_registered_dataset",
+                "ingest_registered_dataset",
+                "register_job_complete",
+            ]);
+            const createRegistered = decision.then_tasks!.find((t) => t.task_reference_name === "create_registered_dataset")!;
+            expect(createRegistered.output_params.upload_file_size_mb).toBe("<%=upload_file_size_mb%>");
+            const ingestRegistered = decision.then_tasks!.find((t) => t.task_reference_name === "ingest_registered_dataset")!;
+            expect(ingestRegistered.input_params.upload_file_size_mb).toBe("<%=tasks.create_registered_dataset.output.upload_file_size_mb%>");
+            expect(workflow.validateInput({
+                ...Object.fromEntries(Object.keys(workflow.workflow_input).map((key) => [key, ""])),
+                register_dataset: "no",
+            })).toBe(true);
+        }
+
+        const upload = oc.getWorkflowByName("osw_upload_v2")!;
+        expect(upload.tasks.every((t) => t.type === "Event" || t.type === "Utility")).toBe(true);
+        expect(upload.tasks[upload.tasks.length - 1].task_reference_name).toBe("osm_upload_job_update_db");
     });
 });
