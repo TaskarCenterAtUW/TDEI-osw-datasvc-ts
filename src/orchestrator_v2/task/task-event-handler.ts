@@ -22,8 +22,9 @@ export class EventHandler extends workflowBase_v2 {
             });
 
             const inputParams = task.input_params;
+            const mappingContext = this.mappingContext(workflow, task, workflow_context);
             //Compose the input parameters
-            let messageInput: any = OrchestratorUtility.map_props(inputParams, workflow_context);
+            let messageInput: any = OrchestratorUtility.map_props(inputParams, mappingContext);
             if (messageInput == null) {
                 const message = `Unresolved input parameter for task : ${task.name}`;
                 console.error(message);
@@ -51,7 +52,7 @@ export class EventHandler extends workflowBase_v2 {
             // Resolve message application properties from workflow context if defined
             let applicationProperties: Record<string, number | boolean | string | Date | null> | undefined;
             if (task.message_application_properties && Object.keys(task.message_application_properties).length > 0) {
-                const resolved = OrchestratorUtility.map_props(task.message_application_properties, workflow_context);
+                const resolved = OrchestratorUtility.map_props(task.message_application_properties, mappingContext);
                 if (resolved && typeof resolved === 'object' && !(resolved instanceof Error)) {
                     applicationProperties = resolved as Record<string, number | boolean | string | Date | null>;
                 }

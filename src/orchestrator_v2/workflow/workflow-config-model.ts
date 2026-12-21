@@ -62,6 +62,14 @@ export interface TaskConfig {
     output_params: any;
     function?: string
     message_application_properties?: Record<string, string>;
+    /** Decision: template evaluated against the workflow context. */
+    condition?: string;
+    /** Decision: run then_tasks when the condition equals this value. */
+    equals?: string;
+    then_tasks?: TaskConfig[];
+    else_tasks?: TaskConfig[];
+    /** SubWorkflow: name of the workflow whose tasks run inside the parent execution. */
+    workflow_name?: string;
 }
 
 export interface Subscription {

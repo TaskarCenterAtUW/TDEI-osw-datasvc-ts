@@ -22,8 +22,9 @@ export class UtilityHandler extends workflowBase_v2 {
         });
         try {
             const inputParams = task.input_params;
+            const mappingContext = this.mappingContext(workflow, task, workflow_context);
 
-            const messageInput: any = OrchestratorUtility.map_props(inputParams, workflow_context);
+            const messageInput: any = OrchestratorUtility.map_props(inputParams, mappingContext);
             if (messageInput == null) {
                 const message = `Unresolved input parameter for task : ${task.name}`;
                 console.error(message);

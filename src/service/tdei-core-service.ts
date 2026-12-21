@@ -686,6 +686,24 @@ class TdeiCoreService implements ITdeiCoreService {
     }
 
     /**
+     * Loads a project group by id, including the name.
+     * @throws HttpException 404 when the project group does not exist.
+     */
+    async getProjectGroupById(id: string): Promise<{ project_group_id: string; name: string }> {
+        const query = {
+            text: `SELECT project_group_id, name FROM public.project_group WHERE project_group_id = $1`,
+            values: [id],
+        };
+        const result = await dbClient.query(query);
+        if (result.rowCount == 0)
+            throw new HttpException(404, `Project Group with id: ${id} not found`);
+        return {
+            project_group_id: result.rows[0].project_group_id,
+            name: result.rows[0].name,
+        };
+    }
+
+    /**
      * Deletes a draft dataset with the specified ID from the content.dataset table.
      * 
      * @param tdei_dataset_id - The ID of the draft dataset to delete.

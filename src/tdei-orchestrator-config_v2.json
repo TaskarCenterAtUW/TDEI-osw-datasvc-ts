@@ -606,6 +606,206 @@
             ]
         },
         {
+            "name": "osw_ingest_osw_dataset",
+            "description": "Validate, package, extract, and mark a draft OSW dataset Pre-Release",
+            "workflow_input": {
+                "user_id": "<%=user_id%>",
+                "tdei_project_group_id": "<%=tdei_project_group_id%>",
+                "tdei_dataset_id": "<%=tdei_dataset_id%>",
+                "dataset_url": "<%=dataset_url%>",
+                "metadata_url": "<%=metadata_url%>",
+                "changeset_url": "<%=changeset_url%>",
+                "upload_file_size_mb": "<%=upload_file_size_mb%>"
+            },
+            "tasks": [
+                {
+                    "name": "osw_validation",
+                    "task_reference_name": "osw_validation",
+                    "description": "Validating the spatial operation output as an OSW dataset",
+                    "type": "Event",
+                    "topic": "osw-validation-request",
+                    "input_params": {
+                        "user_id": "<%=workflow_input.user_id%>",
+                        "tdei_project_group_id": "<%=workflow_input.tdei_project_group_id%>",
+                        "file_upload_path": "<%=workflow_input.dataset_url%>"
+                    },
+                    "message_application_properties": {
+                        "file_size_mb": "<%=workflow_input.upload_file_size_mb%>"
+                    },
+                    "output_params": {
+                        "success": "<%=data.success%>",
+                        "message": "<%=data.message%>"
+                    }
+                },
+                {
+                    "name": "get_blob_folder_path_wo_ext",
+                    "task_reference_name": "get_blob_folder_path_wo_ext",
+                    "description": "Getting the blob folder path for zip upload",
+                    "type": "Utility",
+                    "input_params": {
+                        "blobUrl": "<%=workflow_input.dataset_url%>",
+                        "identifier": "<%=workflow_input.tdei_dataset_id%>"
+                    },
+                    "output_params": {
+                        "success": "<%=success%>",
+                        "message": "<%=message%>",
+                        "folder_path": "<%=folder_path%>"
+                    },
+                    "function": "get_blob_folder_path_wo_ext"
+                },
+                {
+                    "name": "osw_compression",
+                    "task_reference_name": "osw_compression",
+                    "description": "Compressing the osw, metadata and changeset files",
+                    "type": "Event",
+                    "topic": "dataset-zip-request",
+                    "input_params": {
+                        "isOsm": false,
+                        "input_urls": "<%= JSON.stringify([workflow_input.dataset_url, workflow_input.metadata_url, workflow_input.changeset_url]) %>",
+                        "output_path": "<%=tasks.get_blob_folder_path_wo_ext.output.folder_path%>.osw.zip"
+                    },
+                    "output_params": {
+                        "success": "<%=data.success%>",
+                        "message": "<%=data.message%>",
+                        "output_path": "<%=data.output_path%>"
+                    }
+                },
+                {
+                    "name": "update_osw_db",
+                    "task_reference_name": "update_osw_db",
+                    "description": "Updating the dataset download url",
+                    "type": "Utility",
+                    "input_params": {
+                        "table": "content.dataset",
+                        "where": {
+                            "tdei_dataset_id": "<%=workflow_input.tdei_dataset_id%>"
+                        },
+                        "data": {
+                            "dataset_download_url": "<%=tasks.osw_compression.output.output_path%>"
+                        }
+                    },
+                    "output_params": {
+                        "success": "<%=success%>",
+                        "message": "<%=message%>"
+                    },
+                    "function": "update_table"
+                },
+                {
+                    "name": "osw_extract_load",
+                    "task_reference_name": "osw_extract_load",
+                    "description": "Unpacking the osw dataset elements to the database",
+                    "type": "Event",
+                    "topic": "extract-load-request",
+                    "input_params": {
+                        "tdei_dataset_id": "<%=workflow_input.tdei_dataset_id%>",
+                        "file_upload_path": "<%=workflow_input.dataset_url%>",
+                        "data_type": "osw"
+                    },
+                    "output_params": {
+                        "success": "<%=data.success%>",
+                        "message": "<%=data.message%>"
+                    }
+                },
+                {
+                    "name": "osw_osm_formatting",
+                    "task_reference_name": "osw_osm_formatting",
+                    "description": "Formating the validated osw file",
+                    "type": "Event",
+                    "topic": "backend-request",
+                    "input_params": {
+                        "service": "osw_osm_query",
+                        "user_id": "<%=workflow_input.user_id%>",
+                        "parameters": "<%= JSON.stringify({'tdei_dataset_id' : workflow_input.tdei_dataset_id}) %>"
+                    },
+                    "output_params": {
+                        "success": "<%=data.success%>",
+                        "message": "<%=data.message%>",
+                        "file_upload_path": "<%=data.file_upload_path%>"
+                    }
+                },
+                {
+                    "name": "update_formatted_url_db",
+                    "task_reference_name": "update_formatted_url_db",
+                    "description": "Updating the dataset osw url",
+                    "type": "Utility",
+                    "input_params": {
+                        "table": "content.dataset",
+                        "where": {
+                            "tdei_dataset_id": "<%=workflow_input.tdei_dataset_id%>"
+                        },
+                        "data": {
+                            "osm_url": "<%= decodeURIComponent(tasks.osw_osm_formatting.output.file_upload_path) %>",
+                            "latest_osm_url": "<%= decodeURIComponent(tasks.osw_osm_formatting.output.file_upload_path) %>"
+                        }
+                    },
+                    "output_params": {
+                        "success": "<%=success%>",
+                        "message": "<%=message%>"
+                    },
+                    "function": "update_table"
+                },
+                {
+                    "name": "osm_compression",
+                    "task_reference_name": "osm_compression",
+                    "description": "Compressing the osm, metadata and changeset files",
+                    "type": "Event",
+                    "topic": "dataset-zip-request",
+                    "input_params": {
+                        "isOsm": true,
+                        "input_urls": "<%= JSON.stringify([decodeURIComponent(tasks.osw_osm_formatting.output.file_upload_path), workflow_input.metadata_url, workflow_input.changeset_url]) %>",
+                        "output_path": "<%=tasks.get_blob_folder_path_wo_ext.output.folder_path%>.osm.zip"
+                    },
+                    "output_params": {
+                        "success": "<%=data.success%>",
+                        "message": "<%=data.message%>",
+                        "output_path": "<%=data.output_path%>"
+                    }
+                },
+                {
+                    "name": "update_osm_db",
+                    "task_reference_name": "update_osm_db",
+                    "description": "Updating the dataset osm download url",
+                    "type": "Utility",
+                    "input_params": {
+                        "table": "content.dataset",
+                        "where": {
+                            "tdei_dataset_id": "<%=workflow_input.tdei_dataset_id%>"
+                        },
+                        "data": {
+                            "dataset_osm_download_url": "<%=tasks.osm_compression.output.output_path%>"
+                        }
+                    },
+                    "output_params": {
+                        "success": "<%=success%>",
+                        "message": "<%=message%>"
+                    },
+                    "function": "update_table"
+                },
+                {
+                    "name": "osw_pre_release_db",
+                    "task_reference_name": "osw_pre_release_db",
+                    "description": "Updating the status of the dataset to Pre-Release",
+                    "type": "Utility",
+                    "input_params": {
+                        "table": "content.dataset",
+                        "where": {
+                            "tdei_dataset_id": "<%=workflow_input.tdei_dataset_id%>"
+                        },
+                        "data": {
+                            "status": "Pre-Release",
+                            "latest_dataset_url": "<%=workflow_input.dataset_url%>"
+                        }
+                    },
+                    "output_params": {
+                        "success": "<%=success%>",
+                        "message": "<%=message%>"
+                    },
+                    "function": "update_table"
+                }
+            ],
+            "exception_task": []
+        },
+        {
             "name": "osw_publish",
             "description": "Workflow for publishing osw files",
             "workflow_input": {
@@ -2113,7 +2313,9 @@
                 "user_id": "<%=user_id%>",
                 "parameters": "<%= JSON.stringify(parameters) %>",
                 "job_id": "<%=job_id%>",
-                "tdei_dataset_id": "<%=tdei_dataset_id%>"
+                "tdei_dataset_id": "<%=tdei_dataset_id%>",
+                "register_dataset": "<%=register_dataset%>",
+                "registered_tdei_dataset_id": "<%=registered_tdei_dataset_id%>"
             },
             "tasks": [
                 {
@@ -2134,48 +2336,157 @@
                     }
                 },
                 {
-                    "name": "osw_bbox_response_validation",
-                    "task_reference_name": "osw_bbox_response_validation",
-                    "description": "Validating the bbox response",
-                    "type": "Utility",
-                    "input_params": {
-                        "service": "bbox",
-                        "job_id": "<%=workflow_input.job_id%>",
-                        "success": "<%=tasks.osw_dataset_bbox.output.success%>",
-                        "message": "<%=tasks.osw_dataset_bbox.output.message%>",
-                        "file_upload_path": "<%=tasks.osw_dataset_bbox.output.file_upload_path%>"
-                    },
-                    "output_params": {
-                        "success": "<%=success%>",
-                        "message": "<%=message%>"
-                    },
-                    "function": "backed_service_response_validation"
-                },
-                {
-                    "name": "osm_bbox_job_db",
-                    "task_reference_name": "osm_bbox_job_db",
-                    "description": "Updating the job details",
-                    "type": "Utility",
-                    "input_params": {
-                        "table": "content.job",
-                        "where": {
-                            "job_id": "<%=workflow_input.job_id%>"
+                    "name": "register_or_download",
+                    "task_reference_name": "register_or_download",
+                    "description": "Register the spatial output, or finish with a download link",
+                    "type": "Decision",
+                    "condition": "<%=workflow_input.register_dataset%>",
+                    "equals": "yes",
+                    "then_tasks": [
+                        {
+                            "name": "require_output_file",
+                            "task_reference_name": "require_output_file",
+                            "description": "Requiring the spatial operation output file",
+                            "type": "Utility",
+                            "input_params": {
+                                "service": "bbox",
+                                "job_id": "<%=workflow_input.job_id%>",
+                                "success": "<%=tasks.osw_dataset_bbox.output.success%>",
+                                "message": "<%=tasks.osw_dataset_bbox.output.message%>",
+                                "file_upload_path": "<%=tasks.osw_dataset_bbox.output.file_upload_path%>"
+                            },
+                            "output_params": {
+                                "success": "<%=success%>",
+                                "message": "<%=message%>",
+                                "file_upload_path": "<%=file_upload_path%>"
+                            },
+                            "function": "require_output_file"
                         },
-                        "data": {
-                            "download_url": "<%=decodeURIComponent(tasks.osw_dataset_bbox.output.file_upload_path)%>",
-                            "status": "COMPLETED",
-                            "message": "Extraction of elements in the given bbox completed successfully for the dataset <%=workflow_input.tdei_dataset_id%>",
-                            "updated_at": "CURRENT_TIMESTAMP"
+                        {
+                            "name": "create_registered_dataset",
+                            "task_reference_name": "create_registered_dataset",
+                            "description": "Creating the registered draft dataset",
+                            "type": "Utility",
+                            "input_params": {
+                                "tdei_dataset_id": "<%=workflow_input.registered_tdei_dataset_id%>",
+                                "tdei_project_group_id": "<%=workflow_input.tdei_project_group_id%>",
+                                "tdei_service_id": "<%=workflow_input.tdei_service_id%>",
+                                "user_id": "<%=workflow_input.user_id%>",
+                                "file_upload_path": "<%=tasks.require_output_file.output.file_upload_path%>",
+                                "metadata_url": "<%=workflow_input.metadata_url%>",
+                                "metadata_json": "<%= JSON.stringify(workflow_input.metadata_json) %>"
+                            },
+                            "output_params": {
+                                "success": "<%=success%>",
+                                "message": "<%=message%>",
+                                "tdei_dataset_id": "<%=tdei_dataset_id%>",
+                                "dataset_url": "<%=dataset_url%>",
+                                "upload_file_size_mb": "<%=upload_file_size_mb%>"
+                            },
+                            "function": "create_registered_dataset"
+                        },
+                        {
+                            "name": "ingest_registered_dataset",
+                            "task_reference_name": "ingest_registered_dataset",
+                            "description": "Ingesting the registered dataset",
+                            "type": "SubWorkflow",
+                            "workflow_name": "osw_ingest_osw_dataset",
+                            "input_params": {
+                                "user_id": "<%=workflow_input.user_id%>",
+                                "tdei_project_group_id": "<%=workflow_input.tdei_project_group_id%>",
+                                "tdei_dataset_id": "<%=workflow_input.registered_tdei_dataset_id%>",
+                                "dataset_url": "<%=tasks.create_registered_dataset.output.dataset_url%>",
+                                "metadata_url": "<%=workflow_input.metadata_url%>",
+                                "changeset_url": "<%=workflow_input.changeset_url%>",
+                                "upload_file_size_mb": "<%=tasks.create_registered_dataset.output.upload_file_size_mb%>"
+                            },
+                            "output_params": {}
+                        },
+                        {
+                            "name": "register_job_complete",
+                            "task_reference_name": "register_job_complete",
+                            "description": "Job success. Updating the job details",
+                            "type": "Utility",
+                            "input_params": {
+                                "table": "content.job",
+                                "where": {
+                                    "job_id": "<%=workflow_input.job_id%>"
+                                },
+                                "data": {
+                                    "download_url": "<%=tasks.osw_compression.output.output_path%>",
+                                    "status": "COMPLETED",
+                                    "message": "Extraction of elements in the given bbox completed and registered as dataset <%=workflow_input.registered_tdei_dataset_id%> for the dataset <%=workflow_input.tdei_dataset_id%>",
+                                    "response_props": "<%=JSON.stringify({tdei_dataset_id: workflow_input.registered_tdei_dataset_id})%>",
+                                    "updated_at": "CURRENT_TIMESTAMP"
+                                }
+                            },
+                            "output_params": {
+                                "success": "<%=success%>",
+                                "message": "<%=message%>"
+                            },
+                            "function": "update_table"
                         }
-                    },
-                    "output_params": {
-                        "success": "<%=success%>",
-                        "message": "<%=message%>"
-                    },
-                    "function": "update_table"
+                    ],
+                    "else_tasks": [
+                        {
+                            "name": "osw_bbox_response_validation",
+                            "task_reference_name": "osw_bbox_response_validation",
+                            "description": "Validating the bbox response",
+                            "type": "Utility",
+                            "input_params": {
+                                "service": "bbox",
+                                "job_id": "<%=workflow_input.job_id%>",
+                                "success": "<%=tasks.osw_dataset_bbox.output.success%>",
+                                "message": "<%=tasks.osw_dataset_bbox.output.message%>",
+                                "file_upload_path": "<%=tasks.osw_dataset_bbox.output.file_upload_path%>"
+                            },
+                            "output_params": {
+                                "success": "<%=success%>",
+                                "message": "<%=message%>"
+                            },
+                            "function": "backed_service_response_validation"
+                        },
+                        {
+                            "name": "osm_bbox_job_db",
+                            "task_reference_name": "osm_bbox_job_db",
+                            "description": "Updating the job details",
+                            "type": "Utility",
+                            "input_params": {
+                                "table": "content.job",
+                                "where": {
+                                    "job_id": "<%=workflow_input.job_id%>"
+                                },
+                                "data": {
+                                    "download_url": "<%=decodeURIComponent(tasks.osw_dataset_bbox.output.file_upload_path)%>",
+                                    "status": "COMPLETED",
+                                    "message": "Extraction of elements in the given bbox completed successfully for the dataset <%=workflow_input.tdei_dataset_id%>",
+                                    "updated_at": "CURRENT_TIMESTAMP"
+                                }
+                            },
+                            "output_params": {
+                                "success": "<%=success%>",
+                                "message": "<%=message%>"
+                            },
+                            "function": "update_table"
+                        }
+                    ]
                 }
             ],
             "exception_task": [
+                {
+                    "name": "delete_registered_draft",
+                    "task_reference_name": "delete_registered_draft",
+                    "description": "Deleting the registered draft dataset on failure",
+                    "type": "Exception",
+                    "input_params": {
+                        "tdei_dataset_id": "<%=workflow_input.registered_tdei_dataset_id%>"
+                    },
+                    "output_params": {
+                        "success": "<%=success%>",
+                        "message": "<%=message%>"
+                    },
+                    "function": "delete_registered_draft_if_any"
+                },
                 {
                     "name": "job_failure_db",
                     "task_reference_name": "job_failure_db",
@@ -2209,7 +2520,9 @@
                 "parameters": "<%= JSON.stringify(parameters) %>",
                 "job_id": "<%=job_id%>",
                 "source_dataset_id": "<%=source_dataset_id%>",
-                "target_dataset_id": "<%=target_dataset_id%>"
+                "target_dataset_id": "<%=target_dataset_id%>",
+                "register_dataset": "<%=register_dataset%>",
+                "registered_tdei_dataset_id": "<%=registered_tdei_dataset_id%>"
             },
             "tasks": [
                 {
@@ -2230,48 +2543,157 @@
                     }
                 },
                 {
-                    "name": "osw_spatial_join_response_validation",
-                    "task_reference_name": "osw_spatial_join_response_validation",
-                    "description": "Validating the spatial_join response",
-                    "type": "Utility",
-                    "input_params": {
-                        "service": "spatial_join",
-                        "job_id": "<%=workflow_input.job_id%>",
-                        "success": "<%=tasks.osw_spatial_join.output.success%>",
-                        "message": "<%=tasks.osw_spatial_join.output.message%>",
-                        "file_upload_path": "<%=tasks.osw_spatial_join.output.file_upload_path%>"
-                    },
-                    "output_params": {
-                        "success": "<%=success%>",
-                        "message": "<%=message%>"
-                    },
-                    "function": "backed_service_response_validation"
-                },
-                {
-                    "name": "osm_spatial_join_job_db",
-                    "task_reference_name": "osm_spatial_join_job_db",
-                    "description": "Updating the job details",
-                    "type": "Utility",
-                    "input_params": {
-                        "table": "content.job",
-                        "where": {
-                            "job_id": "<%=workflow_input.job_id%>"
+                    "name": "register_or_download",
+                    "task_reference_name": "register_or_download",
+                    "description": "Register the spatial output, or finish with a download link",
+                    "type": "Decision",
+                    "condition": "<%=workflow_input.register_dataset%>",
+                    "equals": "yes",
+                    "then_tasks": [
+                        {
+                            "name": "require_output_file",
+                            "task_reference_name": "require_output_file",
+                            "description": "Requiring the spatial operation output file",
+                            "type": "Utility",
+                            "input_params": {
+                                "service": "spatial_join",
+                                "job_id": "<%=workflow_input.job_id%>",
+                                "success": "<%=tasks.osw_spatial_join.output.success%>",
+                                "message": "<%=tasks.osw_spatial_join.output.message%>",
+                                "file_upload_path": "<%=tasks.osw_spatial_join.output.file_upload_path%>"
+                            },
+                            "output_params": {
+                                "success": "<%=success%>",
+                                "message": "<%=message%>",
+                                "file_upload_path": "<%=file_upload_path%>"
+                            },
+                            "function": "require_output_file"
                         },
-                        "data": {
-                            "download_url": "<%=decodeURIComponent(tasks.osw_spatial_join.output.file_upload_path)%>",
-                            "status": "COMPLETED",
-                            "message": "Spatial join between datasets <%=workflow_input.source_dataset_id%> and <%=workflow_input.target_dataset_id%> completed successfully",
-                            "updated_at": "CURRENT_TIMESTAMP"
+                        {
+                            "name": "create_registered_dataset",
+                            "task_reference_name": "create_registered_dataset",
+                            "description": "Creating the registered draft dataset",
+                            "type": "Utility",
+                            "input_params": {
+                                "tdei_dataset_id": "<%=workflow_input.registered_tdei_dataset_id%>",
+                                "tdei_project_group_id": "<%=workflow_input.tdei_project_group_id%>",
+                                "tdei_service_id": "<%=workflow_input.tdei_service_id%>",
+                                "user_id": "<%=workflow_input.user_id%>",
+                                "file_upload_path": "<%=tasks.require_output_file.output.file_upload_path%>",
+                                "metadata_url": "<%=workflow_input.metadata_url%>",
+                                "metadata_json": "<%= JSON.stringify(workflow_input.metadata_json) %>"
+                            },
+                            "output_params": {
+                                "success": "<%=success%>",
+                                "message": "<%=message%>",
+                                "tdei_dataset_id": "<%=tdei_dataset_id%>",
+                                "dataset_url": "<%=dataset_url%>",
+                                "upload_file_size_mb": "<%=upload_file_size_mb%>"
+                            },
+                            "function": "create_registered_dataset"
+                        },
+                        {
+                            "name": "ingest_registered_dataset",
+                            "task_reference_name": "ingest_registered_dataset",
+                            "description": "Ingesting the registered dataset",
+                            "type": "SubWorkflow",
+                            "workflow_name": "osw_ingest_osw_dataset",
+                            "input_params": {
+                                "user_id": "<%=workflow_input.user_id%>",
+                                "tdei_project_group_id": "<%=workflow_input.tdei_project_group_id%>",
+                                "tdei_dataset_id": "<%=workflow_input.registered_tdei_dataset_id%>",
+                                "dataset_url": "<%=tasks.create_registered_dataset.output.dataset_url%>",
+                                "metadata_url": "<%=workflow_input.metadata_url%>",
+                                "changeset_url": "<%=workflow_input.changeset_url%>",
+                                "upload_file_size_mb": "<%=tasks.create_registered_dataset.output.upload_file_size_mb%>"
+                            },
+                            "output_params": {}
+                        },
+                        {
+                            "name": "register_job_complete",
+                            "task_reference_name": "register_job_complete",
+                            "description": "Job success. Updating the job details",
+                            "type": "Utility",
+                            "input_params": {
+                                "table": "content.job",
+                                "where": {
+                                    "job_id": "<%=workflow_input.job_id%>"
+                                },
+                                "data": {
+                                    "download_url": "<%=tasks.osw_compression.output.output_path%>",
+                                    "status": "COMPLETED",
+                                    "message": "Spatial join between datasets <%=workflow_input.source_dataset_id%> and <%=workflow_input.target_dataset_id%> completed and registered as dataset <%=workflow_input.registered_tdei_dataset_id%>",
+                                    "response_props": "<%=JSON.stringify({tdei_dataset_id: workflow_input.registered_tdei_dataset_id})%>",
+                                    "updated_at": "CURRENT_TIMESTAMP"
+                                }
+                            },
+                            "output_params": {
+                                "success": "<%=success%>",
+                                "message": "<%=message%>"
+                            },
+                            "function": "update_table"
                         }
-                    },
-                    "output_params": {
-                        "success": "<%=success%>",
-                        "message": "<%=message%>"
-                    },
-                    "function": "update_table"
+                    ],
+                    "else_tasks": [
+                        {
+                            "name": "osw_spatial_join_response_validation",
+                            "task_reference_name": "osw_spatial_join_response_validation",
+                            "description": "Validating the spatial_join response",
+                            "type": "Utility",
+                            "input_params": {
+                                "service": "spatial_join",
+                                "job_id": "<%=workflow_input.job_id%>",
+                                "success": "<%=tasks.osw_spatial_join.output.success%>",
+                                "message": "<%=tasks.osw_spatial_join.output.message%>",
+                                "file_upload_path": "<%=tasks.osw_spatial_join.output.file_upload_path%>"
+                            },
+                            "output_params": {
+                                "success": "<%=success%>",
+                                "message": "<%=message%>"
+                            },
+                            "function": "backed_service_response_validation"
+                        },
+                        {
+                            "name": "osm_spatial_join_job_db",
+                            "task_reference_name": "osm_spatial_join_job_db",
+                            "description": "Updating the job details",
+                            "type": "Utility",
+                            "input_params": {
+                                "table": "content.job",
+                                "where": {
+                                    "job_id": "<%=workflow_input.job_id%>"
+                                },
+                                "data": {
+                                    "download_url": "<%=decodeURIComponent(tasks.osw_spatial_join.output.file_upload_path)%>",
+                                    "status": "COMPLETED",
+                                    "message": "Spatial join between datasets <%=workflow_input.source_dataset_id%> and <%=workflow_input.target_dataset_id%> completed successfully",
+                                    "updated_at": "CURRENT_TIMESTAMP"
+                                }
+                            },
+                            "output_params": {
+                                "success": "<%=success%>",
+                                "message": "<%=message%>"
+                            },
+                            "function": "update_table"
+                        }
+                    ]
                 }
             ],
             "exception_task": [
+                {
+                    "name": "delete_registered_draft",
+                    "task_reference_name": "delete_registered_draft",
+                    "description": "Deleting the registered draft dataset on failure",
+                    "type": "Exception",
+                    "input_params": {
+                        "tdei_dataset_id": "<%=workflow_input.registered_tdei_dataset_id%>"
+                    },
+                    "output_params": {
+                        "success": "<%=success%>",
+                        "message": "<%=message%>"
+                    },
+                    "function": "delete_registered_draft_if_any"
+                },
                 {
                     "name": "job_failure_db",
                     "task_reference_name": "job_failure_db",
@@ -3469,7 +3891,9 @@
                 "parameters": "<%= JSON.stringify(parameters) %>",
                 "job_id": "<%=job_id%>",
                 "tdei_dataset_id_one": "<%=tdei_dataset_id_one%>",
-                "tdei_dataset_id_two": "<%=tdei_dataset_id_two%>"
+                "tdei_dataset_id_two": "<%=tdei_dataset_id_two%>",
+                "register_dataset": "<%=register_dataset%>",
+                "registered_tdei_dataset_id": "<%=registered_tdei_dataset_id%>"
             },
             "tasks": [
                 {
@@ -3490,48 +3914,157 @@
                     }
                 },
                 {
-                    "name": "osw_union_response_validation",
-                    "task_reference_name": "osw_union_response_validation",
-                    "description": "Validating the union response",
-                    "type": "Utility",
-                    "input_params": {
-                        "service": "union",
-                        "job_id": "<%=workflow_input.job_id%>",
-                        "success": "<%=tasks.osw_union.output.success%>",
-                        "message": "<%=tasks.osw_union.output.message%>",
-                        "file_upload_path": "<%=tasks.osw_union.output.file_upload_path%>"
-                    },
-                    "output_params": {
-                        "success": "<%=success%>",
-                        "message": "<%=message%>"
-                    },
-                    "function": "backed_service_response_validation"
-                },
-                {
-                    "name": "osm_union_join_job_db",
-                    "task_reference_name": "osm_union_join_job_db",
-                    "description": "Job success. Updating the job details",
-                    "type": "Utility",
-                    "input_params": {
-                        "table": "content.job",
-                        "where": {
-                            "job_id": "<%=workflow_input.job_id%>"
+                    "name": "register_or_download",
+                    "task_reference_name": "register_or_download",
+                    "description": "Register the spatial output, or finish with a download link",
+                    "type": "Decision",
+                    "condition": "<%=workflow_input.register_dataset%>",
+                    "equals": "yes",
+                    "then_tasks": [
+                        {
+                            "name": "require_output_file",
+                            "task_reference_name": "require_output_file",
+                            "description": "Requiring the spatial operation output file",
+                            "type": "Utility",
+                            "input_params": {
+                                "service": "union",
+                                "job_id": "<%=workflow_input.job_id%>",
+                                "success": "<%=tasks.osw_union.output.success%>",
+                                "message": "<%=tasks.osw_union.output.message%>",
+                                "file_upload_path": "<%=tasks.osw_union.output.file_upload_path%>"
+                            },
+                            "output_params": {
+                                "success": "<%=success%>",
+                                "message": "<%=message%>",
+                                "file_upload_path": "<%=file_upload_path%>"
+                            },
+                            "function": "require_output_file"
                         },
-                        "data": {
-                            "download_url": "<%=decodeURIComponent(tasks.osw_union.output.file_upload_path)%>",
-                            "status": "COMPLETED",
-                            "message": "Union between datasets <%=workflow_input.tdei_dataset_id_one%> and <%=workflow_input.tdei_dataset_id_two%> completed successfully",
-                            "updated_at": "CURRENT_TIMESTAMP"
+                        {
+                            "name": "create_registered_dataset",
+                            "task_reference_name": "create_registered_dataset",
+                            "description": "Creating the registered draft dataset",
+                            "type": "Utility",
+                            "input_params": {
+                                "tdei_dataset_id": "<%=workflow_input.registered_tdei_dataset_id%>",
+                                "tdei_project_group_id": "<%=workflow_input.tdei_project_group_id%>",
+                                "tdei_service_id": "<%=workflow_input.tdei_service_id%>",
+                                "user_id": "<%=workflow_input.user_id%>",
+                                "file_upload_path": "<%=tasks.require_output_file.output.file_upload_path%>",
+                                "metadata_url": "<%=workflow_input.metadata_url%>",
+                                "metadata_json": "<%= JSON.stringify(workflow_input.metadata_json) %>"
+                            },
+                            "output_params": {
+                                "success": "<%=success%>",
+                                "message": "<%=message%>",
+                                "tdei_dataset_id": "<%=tdei_dataset_id%>",
+                                "dataset_url": "<%=dataset_url%>",
+                                "upload_file_size_mb": "<%=upload_file_size_mb%>"
+                            },
+                            "function": "create_registered_dataset"
+                        },
+                        {
+                            "name": "ingest_registered_dataset",
+                            "task_reference_name": "ingest_registered_dataset",
+                            "description": "Ingesting the registered dataset",
+                            "type": "SubWorkflow",
+                            "workflow_name": "osw_ingest_osw_dataset",
+                            "input_params": {
+                                "user_id": "<%=workflow_input.user_id%>",
+                                "tdei_project_group_id": "<%=workflow_input.tdei_project_group_id%>",
+                                "tdei_dataset_id": "<%=workflow_input.registered_tdei_dataset_id%>",
+                                "dataset_url": "<%=tasks.create_registered_dataset.output.dataset_url%>",
+                                "metadata_url": "<%=workflow_input.metadata_url%>",
+                                "changeset_url": "<%=workflow_input.changeset_url%>",
+                                "upload_file_size_mb": "<%=tasks.create_registered_dataset.output.upload_file_size_mb%>"
+                            },
+                            "output_params": {}
+                        },
+                        {
+                            "name": "register_job_complete",
+                            "task_reference_name": "register_job_complete",
+                            "description": "Job success. Updating the job details",
+                            "type": "Utility",
+                            "input_params": {
+                                "table": "content.job",
+                                "where": {
+                                    "job_id": "<%=workflow_input.job_id%>"
+                                },
+                                "data": {
+                                    "download_url": "<%=tasks.osw_compression.output.output_path%>",
+                                    "status": "COMPLETED",
+                                    "message": "Union between datasets <%=workflow_input.tdei_dataset_id_one%> and <%=workflow_input.tdei_dataset_id_two%> completed and registered as dataset <%=workflow_input.registered_tdei_dataset_id%>",
+                                    "response_props": "<%=JSON.stringify({tdei_dataset_id: workflow_input.registered_tdei_dataset_id})%>",
+                                    "updated_at": "CURRENT_TIMESTAMP"
+                                }
+                            },
+                            "output_params": {
+                                "success": "<%=success%>",
+                                "message": "<%=message%>"
+                            },
+                            "function": "update_table"
                         }
-                    },
-                    "output_params": {
-                        "success": "<%=success%>",
-                        "message": "<%=message%>"
-                    },
-                    "function": "update_table"
+                    ],
+                    "else_tasks": [
+                        {
+                            "name": "osw_union_response_validation",
+                            "task_reference_name": "osw_union_response_validation",
+                            "description": "Validating the union response",
+                            "type": "Utility",
+                            "input_params": {
+                                "service": "union",
+                                "job_id": "<%=workflow_input.job_id%>",
+                                "success": "<%=tasks.osw_union.output.success%>",
+                                "message": "<%=tasks.osw_union.output.message%>",
+                                "file_upload_path": "<%=tasks.osw_union.output.file_upload_path%>"
+                            },
+                            "output_params": {
+                                "success": "<%=success%>",
+                                "message": "<%=message%>"
+                            },
+                            "function": "backed_service_response_validation"
+                        },
+                        {
+                            "name": "osm_union_join_job_db",
+                            "task_reference_name": "osm_union_join_job_db",
+                            "description": "Job success. Updating the job details",
+                            "type": "Utility",
+                            "input_params": {
+                                "table": "content.job",
+                                "where": {
+                                    "job_id": "<%=workflow_input.job_id%>"
+                                },
+                                "data": {
+                                    "download_url": "<%=decodeURIComponent(tasks.osw_union.output.file_upload_path)%>",
+                                    "status": "COMPLETED",
+                                    "message": "Union between datasets <%=workflow_input.tdei_dataset_id_one%> and <%=workflow_input.tdei_dataset_id_two%> completed successfully",
+                                    "updated_at": "CURRENT_TIMESTAMP"
+                                }
+                            },
+                            "output_params": {
+                                "success": "<%=success%>",
+                                "message": "<%=message%>"
+                            },
+                            "function": "update_table"
+                        }
+                    ]
                 }
             ],
             "exception_task": [
+                {
+                    "name": "delete_registered_draft",
+                    "task_reference_name": "delete_registered_draft",
+                    "description": "Deleting the registered draft dataset on failure",
+                    "type": "Exception",
+                    "input_params": {
+                        "tdei_dataset_id": "<%=workflow_input.registered_tdei_dataset_id%>"
+                    },
+                    "output_params": {
+                        "success": "<%=success%>",
+                        "message": "<%=message%>"
+                    },
+                    "function": "delete_registered_draft_if_any"
+                },
                 {
                     "name": "job_failure_db",
                     "task_reference_name": "job_failure_db",
@@ -3564,7 +4097,9 @@
                 "user_id": "<%=user_id%>",
                 "parameters": "<%= JSON.stringify(parameters) %>",
                 "job_id": "<%=job_id%>",
-                "tdei_dataset_id": "<%=tdei_dataset_id%>"
+                "tdei_dataset_id": "<%=tdei_dataset_id%>",
+                "register_dataset": "<%=register_dataset%>",
+                "registered_tdei_dataset_id": "<%=registered_tdei_dataset_id%>"
             },
             "tasks": [
                 {
@@ -3585,48 +4120,157 @@
                     }
                 },
                 {
-                    "name": "osw_self_merge_response_validation",
-                    "task_reference_name": "osw_self_merge_response_validation",
-                    "description": "Validating the self merge response",
-                    "type": "Utility",
-                    "input_params": {
-                        "service": "self_merge_dataset",
-                        "job_id": "<%=workflow_input.job_id%>",
-                        "success": "<%=tasks.osw_self_merge.output.success%>",
-                        "message": "<%=tasks.osw_self_merge.output.message%>",
-                        "file_upload_path": "<%=tasks.osw_self_merge.output.file_upload_path%>"
-                    },
-                    "output_params": {
-                        "success": "<%=success%>",
-                        "message": "<%=message%>"
-                    },
-                    "function": "backed_service_response_validation"
-                },
-                {
-                    "name": "osm_self_merge_join_job_db",
-                    "task_reference_name": "osm_self_merge_join_job_db",
-                    "description": "Job success. Updating the job details",
-                    "type": "Utility",
-                    "input_params": {
-                        "table": "content.job",
-                        "where": {
-                            "job_id": "<%=workflow_input.job_id%>"
+                    "name": "register_or_download",
+                    "task_reference_name": "register_or_download",
+                    "description": "Register the spatial output, or finish with a download link",
+                    "type": "Decision",
+                    "condition": "<%=workflow_input.register_dataset%>",
+                    "equals": "yes",
+                    "then_tasks": [
+                        {
+                            "name": "require_output_file",
+                            "task_reference_name": "require_output_file",
+                            "description": "Requiring the spatial operation output file",
+                            "type": "Utility",
+                            "input_params": {
+                                "service": "self_merge_dataset",
+                                "job_id": "<%=workflow_input.job_id%>",
+                                "success": "<%=tasks.osw_self_merge.output.success%>",
+                                "message": "<%=tasks.osw_self_merge.output.message%>",
+                                "file_upload_path": "<%=tasks.osw_self_merge.output.file_upload_path%>"
+                            },
+                            "output_params": {
+                                "success": "<%=success%>",
+                                "message": "<%=message%>",
+                                "file_upload_path": "<%=file_upload_path%>"
+                            },
+                            "function": "require_output_file"
                         },
-                        "data": {
-                            "download_url": "<%=decodeURIComponent(tasks.osw_self_merge.output.file_upload_path)%>",
-                            "status": "COMPLETED",
-                            "message": "Self merge dataset <%=workflow_input.tdei_dataset_id%> completed successfully",
-                            "updated_at": "CURRENT_TIMESTAMP"
+                        {
+                            "name": "create_registered_dataset",
+                            "task_reference_name": "create_registered_dataset",
+                            "description": "Creating the registered draft dataset",
+                            "type": "Utility",
+                            "input_params": {
+                                "tdei_dataset_id": "<%=workflow_input.registered_tdei_dataset_id%>",
+                                "tdei_project_group_id": "<%=workflow_input.tdei_project_group_id%>",
+                                "tdei_service_id": "<%=workflow_input.tdei_service_id%>",
+                                "user_id": "<%=workflow_input.user_id%>",
+                                "file_upload_path": "<%=tasks.require_output_file.output.file_upload_path%>",
+                                "metadata_url": "<%=workflow_input.metadata_url%>",
+                                "metadata_json": "<%= JSON.stringify(workflow_input.metadata_json) %>"
+                            },
+                            "output_params": {
+                                "success": "<%=success%>",
+                                "message": "<%=message%>",
+                                "tdei_dataset_id": "<%=tdei_dataset_id%>",
+                                "dataset_url": "<%=dataset_url%>",
+                                "upload_file_size_mb": "<%=upload_file_size_mb%>"
+                            },
+                            "function": "create_registered_dataset"
+                        },
+                        {
+                            "name": "ingest_registered_dataset",
+                            "task_reference_name": "ingest_registered_dataset",
+                            "description": "Ingesting the registered dataset",
+                            "type": "SubWorkflow",
+                            "workflow_name": "osw_ingest_osw_dataset",
+                            "input_params": {
+                                "user_id": "<%=workflow_input.user_id%>",
+                                "tdei_project_group_id": "<%=workflow_input.tdei_project_group_id%>",
+                                "tdei_dataset_id": "<%=workflow_input.registered_tdei_dataset_id%>",
+                                "dataset_url": "<%=tasks.create_registered_dataset.output.dataset_url%>",
+                                "metadata_url": "<%=workflow_input.metadata_url%>",
+                                "changeset_url": "<%=workflow_input.changeset_url%>",
+                                "upload_file_size_mb": "<%=tasks.create_registered_dataset.output.upload_file_size_mb%>"
+                            },
+                            "output_params": {}
+                        },
+                        {
+                            "name": "register_job_complete",
+                            "task_reference_name": "register_job_complete",
+                            "description": "Job success. Updating the job details",
+                            "type": "Utility",
+                            "input_params": {
+                                "table": "content.job",
+                                "where": {
+                                    "job_id": "<%=workflow_input.job_id%>"
+                                },
+                                "data": {
+                                    "download_url": "<%=tasks.osw_compression.output.output_path%>",
+                                    "status": "COMPLETED",
+                                    "message": "Self merge dataset <%=workflow_input.tdei_dataset_id%> completed and registered as dataset <%=workflow_input.registered_tdei_dataset_id%>",
+                                    "response_props": "<%=JSON.stringify({tdei_dataset_id: workflow_input.registered_tdei_dataset_id})%>",
+                                    "updated_at": "CURRENT_TIMESTAMP"
+                                }
+                            },
+                            "output_params": {
+                                "success": "<%=success%>",
+                                "message": "<%=message%>"
+                            },
+                            "function": "update_table"
                         }
-                    },
-                    "output_params": {
-                        "success": "<%=success%>",
-                        "message": "<%=message%>"
-                    },
-                    "function": "update_table"
+                    ],
+                    "else_tasks": [
+                        {
+                            "name": "osw_self_merge_response_validation",
+                            "task_reference_name": "osw_self_merge_response_validation",
+                            "description": "Validating the self merge response",
+                            "type": "Utility",
+                            "input_params": {
+                                "service": "self_merge_dataset",
+                                "job_id": "<%=workflow_input.job_id%>",
+                                "success": "<%=tasks.osw_self_merge.output.success%>",
+                                "message": "<%=tasks.osw_self_merge.output.message%>",
+                                "file_upload_path": "<%=tasks.osw_self_merge.output.file_upload_path%>"
+                            },
+                            "output_params": {
+                                "success": "<%=success%>",
+                                "message": "<%=message%>"
+                            },
+                            "function": "backed_service_response_validation"
+                        },
+                        {
+                            "name": "osm_self_merge_join_job_db",
+                            "task_reference_name": "osm_self_merge_join_job_db",
+                            "description": "Job success. Updating the job details",
+                            "type": "Utility",
+                            "input_params": {
+                                "table": "content.job",
+                                "where": {
+                                    "job_id": "<%=workflow_input.job_id%>"
+                                },
+                                "data": {
+                                    "download_url": "<%=decodeURIComponent(tasks.osw_self_merge.output.file_upload_path)%>",
+                                    "status": "COMPLETED",
+                                    "message": "Self merge dataset <%=workflow_input.tdei_dataset_id%> completed successfully",
+                                    "updated_at": "CURRENT_TIMESTAMP"
+                                }
+                            },
+                            "output_params": {
+                                "success": "<%=success%>",
+                                "message": "<%=message%>"
+                            },
+                            "function": "update_table"
+                        }
+                    ]
                 }
             ],
             "exception_task": [
+                {
+                    "name": "delete_registered_draft",
+                    "task_reference_name": "delete_registered_draft",
+                    "description": "Deleting the registered draft dataset on failure",
+                    "type": "Exception",
+                    "input_params": {
+                        "tdei_dataset_id": "<%=workflow_input.registered_tdei_dataset_id%>"
+                    },
+                    "output_params": {
+                        "success": "<%=success%>",
+                        "message": "<%=message%>"
+                    },
+                    "function": "delete_registered_draft_if_any"
+                },
                 {
                     "name": "job_failure_db",
                     "task_reference_name": "job_failure_db",

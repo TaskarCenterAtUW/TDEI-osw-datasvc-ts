@@ -5,6 +5,7 @@ import { WorkflowConfig, TaskConfig } from "./workflow-config-model";
 import { WorkflowContext } from "./workflow-context.model";
 import { QueueMessage } from "nodets-ms-core/lib/core/queue";
 import { ApplicationProperties, IOrchestratorService_v2 } from "../orchestrator-service-v2";
+import { contextForTask } from "./workflow-navigation";
 
 export class workflowBase_v2 {
 
@@ -35,6 +36,19 @@ export class workflowBase_v2 {
 
     async saveWorkflowContext(workflow_context: WorkflowContext) {
         await WorkflowDetailsEntity.saveWorkflowContext(workflow_context.execution_id, workflow_context);
+    }
+
+    /**
+     * Child SubWorkflow tasks read the mapped child input. Parent tasks keep
+     * the stored workflow_input unchanged.
+     */
+    mappingContext(workflow: WorkflowConfig, task: TaskConfig, workflow_context: WorkflowContext): WorkflowContext {
+        return contextForTask(
+            workflow,
+            task,
+            workflow_context,
+            (name) => this.orchestratorServiceInstance.getWorkflowByName(name)
+        );
     }
 
 
