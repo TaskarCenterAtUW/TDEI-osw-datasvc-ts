@@ -288,6 +288,10 @@ describe("Workflow config", () => {
             expect(createRegistered.output_params.upload_file_size_mb).toBe("<%=upload_file_size_mb%>");
             const ingestRegistered = decision.then_tasks!.find((t) => t.task_reference_name === "ingest_registered_dataset")!;
             expect(ingestRegistered.input_params.upload_file_size_mb).toBe("<%=tasks.create_registered_dataset.output.upload_file_size_mb%>");
+            const registerComplete = decision.then_tasks!.find((t) => t.task_reference_name === "register_job_complete")!;
+            const downloadComplete = decision.else_tasks!.find((t) => t.input_params?.data?.download_url)!;
+            expect(registerComplete.input_params.data.download_url).toBe(downloadComplete.input_params.data.download_url);
+            expect(registerComplete.input_params.data.download_url).not.toContain("osw_compression");
             expect(workflow.validateInput({
                 ...Object.fromEntries(Object.keys(workflow.workflow_input).map((key) => [key, ""])),
                 register_dataset: "no",

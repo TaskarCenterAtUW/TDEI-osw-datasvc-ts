@@ -2413,7 +2413,7 @@
                                     "job_id": "<%=workflow_input.job_id%>"
                                 },
                                 "data": {
-                                    "download_url": "<%=tasks.osw_compression.output.output_path%>",
+                                    "download_url": "<%=decodeURIComponent(tasks.osw_dataset_bbox.output.file_upload_path)%>",
                                     "status": "COMPLETED",
                                     "message": "Extraction of elements in the given bbox completed and registered as dataset <%=workflow_input.registered_tdei_dataset_id%> for the dataset <%=workflow_input.tdei_dataset_id%>",
                                     "response_props": "<%=JSON.stringify({tdei_dataset_id: workflow_input.registered_tdei_dataset_id})%>",
@@ -2620,7 +2620,7 @@
                                     "job_id": "<%=workflow_input.job_id%>"
                                 },
                                 "data": {
-                                    "download_url": "<%=tasks.osw_compression.output.output_path%>",
+                                    "download_url": "<%=decodeURIComponent(tasks.osw_spatial_join.output.file_upload_path)%>",
                                     "status": "COMPLETED",
                                     "message": "Spatial join between datasets <%=workflow_input.source_dataset_id%> and <%=workflow_input.target_dataset_id%> completed and registered as dataset <%=workflow_input.registered_tdei_dataset_id%>",
                                     "response_props": "<%=JSON.stringify({tdei_dataset_id: workflow_input.registered_tdei_dataset_id})%>",
@@ -3991,7 +3991,7 @@
                                     "job_id": "<%=workflow_input.job_id%>"
                                 },
                                 "data": {
-                                    "download_url": "<%=tasks.osw_compression.output.output_path%>",
+                                    "download_url": "<%=decodeURIComponent(tasks.osw_union.output.file_upload_path)%>",
                                     "status": "COMPLETED",
                                     "message": "Union between datasets <%=workflow_input.tdei_dataset_id_one%> and <%=workflow_input.tdei_dataset_id_two%> completed and registered as dataset <%=workflow_input.registered_tdei_dataset_id%>",
                                     "response_props": "<%=JSON.stringify({tdei_dataset_id: workflow_input.registered_tdei_dataset_id})%>",
@@ -4197,7 +4197,7 @@
                                     "job_id": "<%=workflow_input.job_id%>"
                                 },
                                 "data": {
-                                    "download_url": "<%=tasks.osw_compression.output.output_path%>",
+                                    "download_url": "<%=decodeURIComponent(tasks.osw_self_merge.output.file_upload_path)%>",
                                     "status": "COMPLETED",
                                     "message": "Self merge dataset <%=workflow_input.tdei_dataset_id%> completed and registered as dataset <%=workflow_input.registered_tdei_dataset_id%>",
                                     "response_props": "<%=JSON.stringify({tdei_dataset_id: workflow_input.registered_tdei_dataset_id})%>",
