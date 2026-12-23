@@ -636,11 +636,6 @@ class OSWController implements IController {
             {
                 documentation: environment.schemaDocumentationUrl as string ?? '',
                 specification: environment.schemaUrl as string ?? '',
-                version: "0.3"
-            },
-            {
-                documentation: environment.schemaDocumentationUrl as string ?? '',
-                specification: environment.schemaUrl as string ?? '',
                 version: "0.4"
             }
         ]);

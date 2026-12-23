@@ -134,15 +134,13 @@
   "PublicTransportShelterPoint": {
     "entity_type": "extension_point",
     "identifying_key_val": {
-      "amenity": "shelter",
-      "shelter_type": "public_transport"
+      "public_transport": "shelter"
     }
   },
   "PublicTransportShelterPolygon": {
     "entity_type": "extension_polygon",
     "identifying_key_val": {
-      "amenity": "shelter",
-      "shelter_type": "public_transport"
+      "public_transport": "shelter"
     }
   },
   "RaisedCurb": {
