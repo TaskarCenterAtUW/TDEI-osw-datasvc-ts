@@ -170,5 +170,6 @@ tsconfig.nx-tmp
 package-lock.json
 test-report.html
 test_results
+test/schema-0.4/
 .idea/
 .nvmrc

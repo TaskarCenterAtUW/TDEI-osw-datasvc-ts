@@ -648,7 +648,8 @@ class OswService implements IOswService {
                 throw new InputException(`Entity type ${tagItem.entity_type} has no identifying fields and cannot be scored`);
         }
 
-        // Function to build CTE
+        // Function to build CTE. Read tags from feature JSON so new OSW fields
+        // do not require generated columns or a table rewrite.
         const buildCTE = (tagItem: any, identifying_fields: any) => {
             let cte = ` ${tagItem.entity_type} AS (SELECT`;
 
@@ -658,7 +659,7 @@ class OswService implements IOswService {
                     cte += ` (CASE WHEN feature::JSONB->'properties' ? '${key}' is not null THEN 1 ELSE 0 END) AS has_${key_str},`;
                 }
                 else {
-                    cte += ` (CASE WHEN "${key}" is not null THEN 1 ELSE 0 END) AS has_${key_str},`;
+                    cte += ` (CASE WHEN feature->'properties'->>'${key}' IS NOT NULL THEN 1 ELSE 0 END) AS has_${key_str},`;
                 }
             });
 
@@ -666,7 +667,7 @@ class OswService implements IOswService {
             cte += ` FROM content.${identifying_fields.entity_type} WHERE  tdei_dataset_id = '${tdei_dataset_id}' AND `;
 
             Object.keys(identifying_fields.identifying_key_val).forEach((key: any) => {
-                cte += `  ${key} = '${identifying_fields.identifying_key_val[key as keyof typeof identifying_fields]}' AND`;
+                cte += `  feature->'properties'->>'${key}' = '${identifying_fields.identifying_key_val[key as keyof typeof identifying_fields]}' AND`;
             });
 
             cte = cte.slice(0, -3);
