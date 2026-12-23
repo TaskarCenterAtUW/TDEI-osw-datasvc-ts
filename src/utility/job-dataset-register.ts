@@ -84,7 +84,7 @@ export interface RegisteredDatasetMetadata {
  * so the name is <dataset>_<api>_<job id>. The job id keeps name+version unique.
  *
  * data_source and schema_version are not in the registration table, but the
- * metadata schema requires them. Generated output is TDEITools / OSW v0.3.
+ * metadata schema requires them. Generated output is TDEITools / OSW v0.4.
  */
 export function buildRegisteredDatasetMetadata(input: {
     datasetNameA: string;
@@ -109,7 +109,7 @@ export function buildRegisteredDatasetMetadata(input: {
             collected_by: input.projectGroupName,
             collection_method: "generated",
             data_source: "TDEITools",
-            schema_version: "v0.3",
+            schema_version: "v0.4",
         },
     };
     assertRegisteredMetadataSchema(metadata);

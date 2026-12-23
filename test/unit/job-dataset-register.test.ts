@@ -52,7 +52,7 @@ describe("spatial operation dataset registration", () => {
             collected_by: "Seattle",
             collection_method: "generated",
             data_source: "TDEITools",
-            schema_version: "v0.3",
+            schema_version: "v0.4",
         });
         expect(metadata.data_provenance.full_dataset_name).toBe("Alpha_union_Beta_42_1.0");
     });
@@ -137,7 +137,7 @@ describe("spatial operation dataset registration", () => {
             collected_by: "Seattle",
             collection_method: "generated",
             data_source: "TDEITools",
-            schema_version: "v0.3",
+            schema_version: "v0.4",
             full_dataset_name: "Alpha_union_Beta_42_1.0",
         };
 

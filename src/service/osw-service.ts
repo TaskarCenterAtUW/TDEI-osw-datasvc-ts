@@ -24,7 +24,7 @@ import { TdeiDate } from "../utility/tdei-date";
 import { WorkflowName } from "../constants/app-constants";
 import { SpatialJoinRequest, UnionRequest, SelfMergeRequest, QualityReportRequest } from "../model/request-interfaces";
 import { TagQualityMetricResponse, TagQualityMetricRequest } from "../model/tag-quality-metric";
-import oswSchema from "../assets/opensidewalks_0.2.schema.json";
+import oswSchema from "../assets/opensidewalks_0.4.schema.json";
 import osw_identifying_fields from "../assets/opensidewalks_0.2.identifying.fields.json";
 import { Utility } from "../utility/utility";
 import AdmZip from "adm-zip";
@@ -642,6 +642,10 @@ class OswService implements IOswService {
                 if (!tag.startsWith('ext:') && !entitySchema[tag])
                     throw new InputException(`Tag ${tag} not found in the schema for ${tagItem.entity_type}`);
             }
+
+            const identifyingFields = osw_identifying_fields[tagItem.entity_type as keyof typeof osw_identifying_fields];
+            if (!identifyingFields || Object.keys(identifyingFields.identifying_key_val).length === 0)
+                throw new InputException(`Entity type ${tagItem.entity_type} has no identifying fields and cannot be scored`);
         }
 
         // Function to build CTE

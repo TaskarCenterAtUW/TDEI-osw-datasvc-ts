@@ -417,6 +417,8 @@ describe("OSW Controller Test", () => {
                 await oswController.getVersions(req, res, next);
                 //Assert
                 expect(res.status).toHaveBeenCalledWith(200);
+                const body = (res.send as jest.Mock).mock.calls[0][0];
+                expect(body.versions.map((version: { version: string }) => version.version)).toEqual(["0.3", "0.4"]);
             });
         });
     });
