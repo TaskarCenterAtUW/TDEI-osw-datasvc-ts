@@ -185,9 +185,9 @@ describe("OSW Service Test", () => {
 
             const sql = dbSpy.mock.calls[0][0] as string;
             expect(sql).toContain("content.extension_point");
-            expect(sql).toContain("natural = 'tree'");
-            expect(sql).toContain('"leaf_cycle"');
-            expect(sql).toContain('"leaf_type"');
+            expect(sql).toContain("feature->'properties'->>'natural' = 'tree'");
+            expect(sql).toContain("feature->'properties'->>'leaf_cycle'");
+            expect(sql).toContain("feature->'properties'->>'leaf_type'");
         });
 
         test("When called with an OSW 0.4 cycle path, Expect to score edge tags", async () => {
@@ -216,9 +216,9 @@ describe("OSW Service Test", () => {
 
             const sql = dbSpy.mock.calls[0][0] as string;
             expect(sql).toContain("content.edge");
-            expect(sql).toContain("highway = 'cycleway'");
-            expect(sql).toContain('"surface"');
-            expect(sql).toContain('"width"');
+            expect(sql).toContain("feature->'properties'->>'highway' = 'cycleway'");
+            expect(sql).toContain("feature->'properties'->>'surface'");
+            expect(sql).toContain("feature->'properties'->>'width'");
         });
 
         test("When called with a custom entity that has no identifying fields, Expect to throw an InputException", async () => {
