@@ -183,18 +183,18 @@
                 "bike_lane:left:separation": {
                     "description": "Primary separation type on the inner edge of a roadside feature.",
                     "enum": [
-                        "barrier",
+                        "yes",
                         "bollard",
                         "fence",
                         "flex_post",
                         "guard_rail",
                         "jersey_barrier",
                         "kerb",
-                        "none",
                         "painted_line",
                         "parking_lane",
-                        "unknown",
-                        "upright_reflector"
+                        "upright_reflector",
+                        "none",
+                        "unknown"
                     ],
                     "type": "string"
                 },
@@ -267,18 +267,18 @@
                 "bike_lane:right:separation": {
                     "description": "Primary separation type on the inner edge of a roadside feature.",
                     "enum": [
-                        "barrier",
+                        "yes",
                         "bollard",
                         "fence",
                         "flex_post",
                         "guard_rail",
                         "jersey_barrier",
                         "kerb",
-                        "none",
                         "painted_line",
                         "parking_lane",
-                        "unknown",
-                        "upright_reflector"
+                        "upright_reflector",
+                        "none",
+                        "unknown"
                     ],
                     "type": "string"
                 },
@@ -314,18 +314,18 @@
                 "bike_lane:separation": {
                     "description": "Primary separation type on the inner edge of a roadside feature.",
                     "enum": [
-                        "barrier",
+                        "yes",
                         "bollard",
                         "fence",
                         "flex_post",
                         "guard_rail",
                         "jersey_barrier",
                         "kerb",
-                        "none",
                         "painted_line",
                         "parking_lane",
-                        "unknown",
-                        "upright_reflector"
+                        "upright_reflector",
+                        "none",
+                        "unknown"
                     ],
                     "type": "string"
                 },
@@ -473,18 +473,18 @@
                 "paved_shoulder:left:separation": {
                     "description": "Primary separation type on the inner edge of a roadside feature.",
                     "enum": [
-                        "barrier",
+                        "yes",
                         "bollard",
                         "fence",
                         "flex_post",
                         "guard_rail",
                         "jersey_barrier",
                         "kerb",
-                        "none",
                         "painted_line",
                         "parking_lane",
-                        "unknown",
-                        "upright_reflector"
+                        "upright_reflector",
+                        "none",
+                        "unknown"
                     ],
                     "type": "string"
                 },
@@ -557,18 +557,18 @@
                 "paved_shoulder:right:separation": {
                     "description": "Primary separation type on the inner edge of a roadside feature.",
                     "enum": [
-                        "barrier",
+                        "yes",
                         "bollard",
                         "fence",
                         "flex_post",
                         "guard_rail",
                         "jersey_barrier",
                         "kerb",
-                        "none",
                         "painted_line",
                         "parking_lane",
-                        "unknown",
-                        "upright_reflector"
+                        "upright_reflector",
+                        "none",
+                        "unknown"
                     ],
                     "type": "string"
                 },
@@ -604,18 +604,18 @@
                 "paved_shoulder:separation": {
                     "description": "Primary separation type on the inner edge of a roadside feature.",
                     "enum": [
-                        "barrier",
+                        "yes",
                         "bollard",
                         "fence",
                         "flex_post",
                         "guard_rail",
                         "jersey_barrier",
                         "kerb",
-                        "none",
                         "painted_line",
                         "parking_lane",
-                        "unknown",
-                        "upright_reflector"
+                        "upright_reflector",
+                        "none",
+                        "unknown"
                     ],
                     "type": "string"
                 },
@@ -786,18 +786,18 @@
                 "sideslope:left:separation": {
                     "description": "Primary separation type on the inner edge of a roadside feature.",
                     "enum": [
-                        "barrier",
+                        "yes",
                         "bollard",
                         "fence",
                         "flex_post",
                         "guard_rail",
                         "jersey_barrier",
                         "kerb",
-                        "none",
                         "painted_line",
                         "parking_lane",
-                        "unknown",
-                        "upright_reflector"
+                        "upright_reflector",
+                        "none",
+                        "unknown"
                     ],
                     "type": "string"
                 },
@@ -870,18 +870,18 @@
                 "sideslope:right:separation": {
                     "description": "Primary separation type on the inner edge of a roadside feature.",
                     "enum": [
-                        "barrier",
+                        "yes",
                         "bollard",
                         "fence",
                         "flex_post",
                         "guard_rail",
                         "jersey_barrier",
                         "kerb",
-                        "none",
                         "painted_line",
                         "parking_lane",
-                        "unknown",
-                        "upright_reflector"
+                        "upright_reflector",
+                        "none",
+                        "unknown"
                     ],
                     "type": "string"
                 },
@@ -917,18 +917,18 @@
                 "sideslope:separation": {
                     "description": "Primary separation type on the inner edge of a roadside feature.",
                     "enum": [
-                        "barrier",
+                        "yes",
                         "bollard",
                         "fence",
                         "flex_post",
                         "guard_rail",
                         "jersey_barrier",
                         "kerb",
-                        "none",
                         "painted_line",
                         "parking_lane",
-                        "unknown",
-                        "upright_reflector"
+                        "upright_reflector",
+                        "none",
+                        "unknown"
                     ],
                     "type": "string"
                 },
@@ -1071,18 +1071,18 @@
                 "unpaved_shoulder:left:separation": {
                     "description": "Primary separation type on the inner edge of a roadside feature.",
                     "enum": [
-                        "barrier",
+                        "yes",
                         "bollard",
                         "fence",
                         "flex_post",
                         "guard_rail",
                         "jersey_barrier",
                         "kerb",
-                        "none",
                         "painted_line",
                         "parking_lane",
-                        "unknown",
-                        "upright_reflector"
+                        "upright_reflector",
+                        "none",
+                        "unknown"
                     ],
                     "type": "string"
                 },
@@ -1155,18 +1155,18 @@
                 "unpaved_shoulder:right:separation": {
                     "description": "Primary separation type on the inner edge of a roadside feature.",
                     "enum": [
-                        "barrier",
+                        "yes",
                         "bollard",
                         "fence",
                         "flex_post",
                         "guard_rail",
                         "jersey_barrier",
                         "kerb",
-                        "none",
                         "painted_line",
                         "parking_lane",
-                        "unknown",
-                        "upright_reflector"
+                        "upright_reflector",
+                        "none",
+                        "unknown"
                     ],
                     "type": "string"
                 },
@@ -1202,18 +1202,18 @@
                 "unpaved_shoulder:separation": {
                     "description": "Primary separation type on the inner edge of a roadside feature.",
                     "enum": [
-                        "barrier",
+                        "yes",
                         "bollard",
                         "fence",
                         "flex_post",
                         "guard_rail",
                         "jersey_barrier",
                         "kerb",
-                        "none",
                         "painted_line",
                         "parking_lane",
-                        "unknown",
-                        "upright_reflector"
+                        "upright_reflector",
+                        "none",
+                        "unknown"
                     ],
                     "type": "string"
                 },
@@ -3249,18 +3249,18 @@
                 "bike_lane:left:separation": {
                     "description": "Primary separation type on the inner edge of a roadside feature.",
                     "enum": [
-                        "barrier",
+                        "yes",
                         "bollard",
                         "fence",
                         "flex_post",
                         "guard_rail",
                         "jersey_barrier",
                         "kerb",
-                        "none",
                         "painted_line",
                         "parking_lane",
-                        "unknown",
-                        "upright_reflector"
+                        "upright_reflector",
+                        "none",
+                        "unknown"
                     ],
                     "type": "string"
                 },
@@ -3333,18 +3333,18 @@
                 "bike_lane:right:separation": {
                     "description": "Primary separation type on the inner edge of a roadside feature.",
                     "enum": [
-                        "barrier",
+                        "yes",
                         "bollard",
                         "fence",
                         "flex_post",
                         "guard_rail",
                         "jersey_barrier",
                         "kerb",
-                        "none",
                         "painted_line",
                         "parking_lane",
-                        "unknown",
-                        "upright_reflector"
+                        "upright_reflector",
+                        "none",
+                        "unknown"
                     ],
                     "type": "string"
                 },
@@ -3380,18 +3380,18 @@
                 "bike_lane:separation": {
                     "description": "Primary separation type on the inner edge of a roadside feature.",
                     "enum": [
-                        "barrier",
+                        "yes",
                         "bollard",
                         "fence",
                         "flex_post",
                         "guard_rail",
                         "jersey_barrier",
                         "kerb",
-                        "none",
                         "painted_line",
                         "parking_lane",
-                        "unknown",
-                        "upright_reflector"
+                        "upright_reflector",
+                        "none",
+                        "unknown"
                     ],
                     "type": "string"
                 },
@@ -3539,18 +3539,18 @@
                 "paved_shoulder:left:separation": {
                     "description": "Primary separation type on the inner edge of a roadside feature.",
                     "enum": [
-                        "barrier",
+                        "yes",
                         "bollard",
                         "fence",
                         "flex_post",
                         "guard_rail",
                         "jersey_barrier",
                         "kerb",
-                        "none",
                         "painted_line",
                         "parking_lane",
-                        "unknown",
-                        "upright_reflector"
+                        "upright_reflector",
+                        "none",
+                        "unknown"
                     ],
                     "type": "string"
                 },
@@ -3623,18 +3623,18 @@
                 "paved_shoulder:right:separation": {
                     "description": "Primary separation type on the inner edge of a roadside feature.",
                     "enum": [
-                        "barrier",
+                        "yes",
                         "bollard",
                         "fence",
                         "flex_post",
                         "guard_rail",
                         "jersey_barrier",
                         "kerb",
-                        "none",
                         "painted_line",
                         "parking_lane",
-                        "unknown",
-                        "upright_reflector"
+                        "upright_reflector",
+                        "none",
+                        "unknown"
                     ],
                     "type": "string"
                 },
@@ -3670,18 +3670,18 @@
                 "paved_shoulder:separation": {
                     "description": "Primary separation type on the inner edge of a roadside feature.",
                     "enum": [
-                        "barrier",
+                        "yes",
                         "bollard",
                         "fence",
                         "flex_post",
                         "guard_rail",
                         "jersey_barrier",
                         "kerb",
-                        "none",
                         "painted_line",
                         "parking_lane",
-                        "unknown",
-                        "upright_reflector"
+                        "upright_reflector",
+                        "none",
+                        "unknown"
                     ],
                     "type": "string"
                 },
@@ -3852,18 +3852,18 @@
                 "sideslope:left:separation": {
                     "description": "Primary separation type on the inner edge of a roadside feature.",
                     "enum": [
-                        "barrier",
+                        "yes",
                         "bollard",
                         "fence",
                         "flex_post",
                         "guard_rail",
                         "jersey_barrier",
                         "kerb",
-                        "none",
                         "painted_line",
                         "parking_lane",
-                        "unknown",
-                        "upright_reflector"
+                        "upright_reflector",
+                        "none",
+                        "unknown"
                     ],
                     "type": "string"
                 },
@@ -3936,18 +3936,18 @@
                 "sideslope:right:separation": {
                     "description": "Primary separation type on the inner edge of a roadside feature.",
                     "enum": [
-                        "barrier",
+                        "yes",
                         "bollard",
                         "fence",
                         "flex_post",
                         "guard_rail",
                         "jersey_barrier",
                         "kerb",
-                        "none",
                         "painted_line",
                         "parking_lane",
-                        "unknown",
-                        "upright_reflector"
+                        "upright_reflector",
+                        "none",
+                        "unknown"
                     ],
                     "type": "string"
                 },
@@ -3983,18 +3983,18 @@
                 "sideslope:separation": {
                     "description": "Primary separation type on the inner edge of a roadside feature.",
                     "enum": [
-                        "barrier",
+                        "yes",
                         "bollard",
                         "fence",
                         "flex_post",
                         "guard_rail",
                         "jersey_barrier",
                         "kerb",
-                        "none",
                         "painted_line",
                         "parking_lane",
-                        "unknown",
-                        "upright_reflector"
+                        "upright_reflector",
+                        "none",
+                        "unknown"
                     ],
                     "type": "string"
                 },
@@ -4137,18 +4137,18 @@
                 "unpaved_shoulder:left:separation": {
                     "description": "Primary separation type on the inner edge of a roadside feature.",
                     "enum": [
-                        "barrier",
+                        "yes",
                         "bollard",
                         "fence",
                         "flex_post",
                         "guard_rail",
                         "jersey_barrier",
                         "kerb",
-                        "none",
                         "painted_line",
                         "parking_lane",
-                        "unknown",
-                        "upright_reflector"
+                        "upright_reflector",
+                        "none",
+                        "unknown"
                     ],
                     "type": "string"
                 },
@@ -4221,18 +4221,18 @@
                 "unpaved_shoulder:right:separation": {
                     "description": "Primary separation type on the inner edge of a roadside feature.",
                     "enum": [
-                        "barrier",
+                        "yes",
                         "bollard",
                         "fence",
                         "flex_post",
                         "guard_rail",
                         "jersey_barrier",
                         "kerb",
-                        "none",
                         "painted_line",
                         "parking_lane",
-                        "unknown",
-                        "upright_reflector"
+                        "upright_reflector",
+                        "none",
+                        "unknown"
                     ],
                     "type": "string"
                 },
@@ -4268,18 +4268,18 @@
                 "unpaved_shoulder:separation": {
                     "description": "Primary separation type on the inner edge of a roadside feature.",
                     "enum": [
-                        "barrier",
+                        "yes",
                         "bollard",
                         "fence",
                         "flex_post",
                         "guard_rail",
                         "jersey_barrier",
                         "kerb",
-                        "none",
                         "painted_line",
                         "parking_lane",
-                        "unknown",
-                        "upright_reflector"
+                        "upright_reflector",
+                        "none",
+                        "unknown"
                     ],
                     "type": "string"
                 },
@@ -5459,18 +5459,18 @@
                 "bike_lane:left:separation": {
                     "description": "Primary separation type on the inner edge of a roadside feature.",
                     "enum": [
-                        "barrier",
+                        "yes",
                         "bollard",
                         "fence",
                         "flex_post",
                         "guard_rail",
                         "jersey_barrier",
                         "kerb",
-                        "none",
                         "painted_line",
                         "parking_lane",
-                        "unknown",
-                        "upright_reflector"
+                        "upright_reflector",
+                        "none",
+                        "unknown"
                     ],
                     "type": "string"
                 },
@@ -5543,18 +5543,18 @@
                 "bike_lane:right:separation": {
                     "description": "Primary separation type on the inner edge of a roadside feature.",
                     "enum": [
-                        "barrier",
+                        "yes",
                         "bollard",
                         "fence",
                         "flex_post",
                         "guard_rail",
                         "jersey_barrier",
                         "kerb",
-                        "none",
                         "painted_line",
                         "parking_lane",
-                        "unknown",
-                        "upright_reflector"
+                        "upright_reflector",
+                        "none",
+                        "unknown"
                     ],
                     "type": "string"
                 },
@@ -5590,18 +5590,18 @@
                 "bike_lane:separation": {
                     "description": "Primary separation type on the inner edge of a roadside feature.",
                     "enum": [
-                        "barrier",
+                        "yes",
                         "bollard",
                         "fence",
                         "flex_post",
                         "guard_rail",
                         "jersey_barrier",
                         "kerb",
-                        "none",
                         "painted_line",
                         "parking_lane",
-                        "unknown",
-                        "upright_reflector"
+                        "upright_reflector",
+                        "none",
+                        "unknown"
                     ],
                     "type": "string"
                 },
@@ -5749,18 +5749,18 @@
                 "paved_shoulder:left:separation": {
                     "description": "Primary separation type on the inner edge of a roadside feature.",
                     "enum": [
-                        "barrier",
+                        "yes",
                         "bollard",
                         "fence",
                         "flex_post",
                         "guard_rail",
                         "jersey_barrier",
                         "kerb",
-                        "none",
                         "painted_line",
                         "parking_lane",
-                        "unknown",
-                        "upright_reflector"
+                        "upright_reflector",
+                        "none",
+                        "unknown"
                     ],
                     "type": "string"
                 },
@@ -5833,18 +5833,18 @@
                 "paved_shoulder:right:separation": {
                     "description": "Primary separation type on the inner edge of a roadside feature.",
                     "enum": [
-                        "barrier",
+                        "yes",
                         "bollard",
                         "fence",
                         "flex_post",
                         "guard_rail",
                         "jersey_barrier",
                         "kerb",
-                        "none",
                         "painted_line",
                         "parking_lane",
-                        "unknown",
-                        "upright_reflector"
+                        "upright_reflector",
+                        "none",
+                        "unknown"
                     ],
                     "type": "string"
                 },
@@ -5880,18 +5880,18 @@
                 "paved_shoulder:separation": {
                     "description": "Primary separation type on the inner edge of a roadside feature.",
                     "enum": [
-                        "barrier",
+                        "yes",
                         "bollard",
                         "fence",
                         "flex_post",
                         "guard_rail",
                         "jersey_barrier",
                         "kerb",
-                        "none",
                         "painted_line",
                         "parking_lane",
-                        "unknown",
-                        "upright_reflector"
+                        "upright_reflector",
+                        "none",
+                        "unknown"
                     ],
                     "type": "string"
                 },
@@ -6056,18 +6056,18 @@
                 "sideslope:left:separation": {
                     "description": "Primary separation type on the inner edge of a roadside feature.",
                     "enum": [
-                        "barrier",
+                        "yes",
                         "bollard",
                         "fence",
                         "flex_post",
                         "guard_rail",
                         "jersey_barrier",
                         "kerb",
-                        "none",
                         "painted_line",
                         "parking_lane",
-                        "unknown",
-                        "upright_reflector"
+                        "upright_reflector",
+                        "none",
+                        "unknown"
                     ],
                     "type": "string"
                 },
@@ -6140,18 +6140,18 @@
                 "sideslope:right:separation": {
                     "description": "Primary separation type on the inner edge of a roadside feature.",
                     "enum": [
-                        "barrier",
+                        "yes",
                         "bollard",
                         "fence",
                         "flex_post",
                         "guard_rail",
                         "jersey_barrier",
                         "kerb",
-                        "none",
                         "painted_line",
                         "parking_lane",
-                        "unknown",
-                        "upright_reflector"
+                        "upright_reflector",
+                        "none",
+                        "unknown"
                     ],
                     "type": "string"
                 },
@@ -6187,18 +6187,18 @@
                 "sideslope:separation": {
                     "description": "Primary separation type on the inner edge of a roadside feature.",
                     "enum": [
-                        "barrier",
+                        "yes",
                         "bollard",
                         "fence",
                         "flex_post",
                         "guard_rail",
                         "jersey_barrier",
                         "kerb",
-                        "none",
                         "painted_line",
                         "parking_lane",
-                        "unknown",
-                        "upright_reflector"
+                        "upright_reflector",
+                        "none",
+                        "unknown"
                     ],
                     "type": "string"
                 },
@@ -6341,18 +6341,18 @@
                 "unpaved_shoulder:left:separation": {
                     "description": "Primary separation type on the inner edge of a roadside feature.",
                     "enum": [
-                        "barrier",
+                        "yes",
                         "bollard",
                         "fence",
                         "flex_post",
                         "guard_rail",
                         "jersey_barrier",
                         "kerb",
-                        "none",
                         "painted_line",
                         "parking_lane",
-                        "unknown",
-                        "upright_reflector"
+                        "upright_reflector",
+                        "none",
+                        "unknown"
                     ],
                     "type": "string"
                 },
@@ -6425,18 +6425,18 @@
                 "unpaved_shoulder:right:separation": {
                     "description": "Primary separation type on the inner edge of a roadside feature.",
                     "enum": [
-                        "barrier",
+                        "yes",
                         "bollard",
                         "fence",
                         "flex_post",
                         "guard_rail",
                         "jersey_barrier",
                         "kerb",
-                        "none",
                         "painted_line",
                         "parking_lane",
-                        "unknown",
-                        "upright_reflector"
+                        "upright_reflector",
+                        "none",
+                        "unknown"
                     ],
                     "type": "string"
                 },
@@ -6472,18 +6472,18 @@
                 "unpaved_shoulder:separation": {
                     "description": "Primary separation type on the inner edge of a roadside feature.",
                     "enum": [
-                        "barrier",
+                        "yes",
                         "bollard",
                         "fence",
                         "flex_post",
                         "guard_rail",
                         "jersey_barrier",
                         "kerb",
-                        "none",
                         "painted_line",
                         "parking_lane",
-                        "unknown",
-                        "upright_reflector"
+                        "upright_reflector",
+                        "none",
+                        "unknown"
                     ],
                     "type": "string"
                 },
@@ -6819,18 +6819,18 @@
                 "bike_lane:left:separation": {
                     "description": "Primary separation type on the inner edge of a roadside feature.",
                     "enum": [
-                        "barrier",
+                        "yes",
                         "bollard",
                         "fence",
                         "flex_post",
                         "guard_rail",
                         "jersey_barrier",
                         "kerb",
-                        "none",
                         "painted_line",
                         "parking_lane",
-                        "unknown",
-                        "upright_reflector"
+                        "upright_reflector",
+                        "none",
+                        "unknown"
                     ],
                     "type": "string"
                 },
@@ -6903,18 +6903,18 @@
                 "bike_lane:right:separation": {
                     "description": "Primary separation type on the inner edge of a roadside feature.",
                     "enum": [
-                        "barrier",
+                        "yes",
                         "bollard",
                         "fence",
                         "flex_post",
                         "guard_rail",
                         "jersey_barrier",
                         "kerb",
-                        "none",
                         "painted_line",
                         "parking_lane",
-                        "unknown",
-                        "upright_reflector"
+                        "upright_reflector",
+                        "none",
+                        "unknown"
                     ],
                     "type": "string"
                 },
@@ -6950,18 +6950,18 @@
                 "bike_lane:separation": {
                     "description": "Primary separation type on the inner edge of a roadside feature.",
                     "enum": [
-                        "barrier",
+                        "yes",
                         "bollard",
                         "fence",
                         "flex_post",
                         "guard_rail",
                         "jersey_barrier",
                         "kerb",
-                        "none",
                         "painted_line",
                         "parking_lane",
-                        "unknown",
-                        "upright_reflector"
+                        "upright_reflector",
+                        "none",
+                        "unknown"
                     ],
                     "type": "string"
                 },
@@ -7109,18 +7109,18 @@
                 "paved_shoulder:left:separation": {
                     "description": "Primary separation type on the inner edge of a roadside feature.",
                     "enum": [
-                        "barrier",
+                        "yes",
                         "bollard",
                         "fence",
                         "flex_post",
                         "guard_rail",
                         "jersey_barrier",
                         "kerb",
-                        "none",
                         "painted_line",
                         "parking_lane",
-                        "unknown",
-                        "upright_reflector"
+                        "upright_reflector",
+                        "none",
+                        "unknown"
                     ],
                     "type": "string"
                 },
@@ -7193,18 +7193,18 @@
                 "paved_shoulder:right:separation": {
                     "description": "Primary separation type on the inner edge of a roadside feature.",
                     "enum": [
-                        "barrier",
+                        "yes",
                         "bollard",
                         "fence",
                         "flex_post",
                         "guard_rail",
                         "jersey_barrier",
                         "kerb",
-                        "none",
                         "painted_line",
                         "parking_lane",
-                        "unknown",
-                        "upright_reflector"
+                        "upright_reflector",
+                        "none",
+                        "unknown"
                     ],
                     "type": "string"
                 },
@@ -7240,18 +7240,18 @@
                 "paved_shoulder:separation": {
                     "description": "Primary separation type on the inner edge of a roadside feature.",
                     "enum": [
-                        "barrier",
+                        "yes",
                         "bollard",
                         "fence",
                         "flex_post",
                         "guard_rail",
                         "jersey_barrier",
                         "kerb",
-                        "none",
                         "painted_line",
                         "parking_lane",
-                        "unknown",
-                        "upright_reflector"
+                        "upright_reflector",
+                        "none",
+                        "unknown"
                     ],
                     "type": "string"
                 },
@@ -7422,18 +7422,18 @@
                 "sideslope:left:separation": {
                     "description": "Primary separation type on the inner edge of a roadside feature.",
                     "enum": [
-                        "barrier",
+                        "yes",
                         "bollard",
                         "fence",
                         "flex_post",
                         "guard_rail",
                         "jersey_barrier",
                         "kerb",
-                        "none",
                         "painted_line",
                         "parking_lane",
-                        "unknown",
-                        "upright_reflector"
+                        "upright_reflector",
+                        "none",
+                        "unknown"
                     ],
                     "type": "string"
                 },
@@ -7506,18 +7506,18 @@
                 "sideslope:right:separation": {
                     "description": "Primary separation type on the inner edge of a roadside feature.",
                     "enum": [
-                        "barrier",
+                        "yes",
                         "bollard",
                         "fence",
                         "flex_post",
                         "guard_rail",
                         "jersey_barrier",
                         "kerb",
-                        "none",
                         "painted_line",
                         "parking_lane",
-                        "unknown",
-                        "upright_reflector"
+                        "upright_reflector",
+                        "none",
+                        "unknown"
                     ],
                     "type": "string"
                 },
@@ -7553,18 +7553,18 @@
                 "sideslope:separation": {
                     "description": "Primary separation type on the inner edge of a roadside feature.",
                     "enum": [
-                        "barrier",
+                        "yes",
                         "bollard",
                         "fence",
                         "flex_post",
                         "guard_rail",
                         "jersey_barrier",
                         "kerb",
-                        "none",
                         "painted_line",
                         "parking_lane",
-                        "unknown",
-                        "upright_reflector"
+                        "upright_reflector",
+                        "none",
+                        "unknown"
                     ],
                     "type": "string"
                 },
@@ -7707,18 +7707,18 @@
                 "unpaved_shoulder:left:separation": {
                     "description": "Primary separation type on the inner edge of a roadside feature.",
                     "enum": [
-                        "barrier",
+                        "yes",
                         "bollard",
                         "fence",
                         "flex_post",
                         "guard_rail",
                         "jersey_barrier",
                         "kerb",
-                        "none",
                         "painted_line",
                         "parking_lane",
-                        "unknown",
-                        "upright_reflector"
+                        "upright_reflector",
+                        "none",
+                        "unknown"
                     ],
                     "type": "string"
                 },
@@ -7791,18 +7791,18 @@
                 "unpaved_shoulder:right:separation": {
                     "description": "Primary separation type on the inner edge of a roadside feature.",
                     "enum": [
-                        "barrier",
+                        "yes",
                         "bollard",
                         "fence",
                         "flex_post",
                         "guard_rail",
                         "jersey_barrier",
                         "kerb",
-                        "none",
                         "painted_line",
                         "parking_lane",
-                        "unknown",
-                        "upright_reflector"
+                        "upright_reflector",
+                        "none",
+                        "unknown"
                     ],
                     "type": "string"
                 },
@@ -7838,18 +7838,18 @@
                 "unpaved_shoulder:separation": {
                     "description": "Primary separation type on the inner edge of a roadside feature.",
                     "enum": [
-                        "barrier",
+                        "yes",
                         "bollard",
                         "fence",
                         "flex_post",
                         "guard_rail",
                         "jersey_barrier",
                         "kerb",
-                        "none",
                         "painted_line",
                         "parking_lane",
-                        "unknown",
-                        "upright_reflector"
+                        "upright_reflector",
+                        "none",
+                        "unknown"
                     ],
                     "type": "string"
                 },
@@ -8078,18 +8078,18 @@
                 "bike_lane:left:separation": {
                     "description": "Primary separation type on the inner edge of a roadside feature.",
                     "enum": [
-                        "barrier",
+                        "yes",
                         "bollard",
                         "fence",
                         "flex_post",
                         "guard_rail",
                         "jersey_barrier",
                         "kerb",
-                        "none",
                         "painted_line",
                         "parking_lane",
-                        "unknown",
-                        "upright_reflector"
+                        "upright_reflector",
+                        "none",
+                        "unknown"
                     ],
                     "type": "string"
                 },
@@ -8162,18 +8162,18 @@
                 "bike_lane:right:separation": {
                     "description": "Primary separation type on the inner edge of a roadside feature.",
                     "enum": [
-                        "barrier",
+                        "yes",
                         "bollard",
                         "fence",
                         "flex_post",
                         "guard_rail",
                         "jersey_barrier",
                         "kerb",
-                        "none",
                         "painted_line",
                         "parking_lane",
-                        "unknown",
-                        "upright_reflector"
+                        "upright_reflector",
+                        "none",
+                        "unknown"
                     ],
                     "type": "string"
                 },
@@ -8209,18 +8209,18 @@
                 "bike_lane:separation": {
                     "description": "Primary separation type on the inner edge of a roadside feature.",
                     "enum": [
-                        "barrier",
+                        "yes",
                         "bollard",
                         "fence",
                         "flex_post",
                         "guard_rail",
                         "jersey_barrier",
                         "kerb",
-                        "none",
                         "painted_line",
                         "parking_lane",
-                        "unknown",
-                        "upright_reflector"
+                        "upright_reflector",
+                        "none",
+                        "unknown"
                     ],
                     "type": "string"
                 },
@@ -8368,18 +8368,18 @@
                 "paved_shoulder:left:separation": {
                     "description": "Primary separation type on the inner edge of a roadside feature.",
                     "enum": [
-                        "barrier",
+                        "yes",
                         "bollard",
                         "fence",
                         "flex_post",
                         "guard_rail",
                         "jersey_barrier",
                         "kerb",
-                        "none",
                         "painted_line",
                         "parking_lane",
-                        "unknown",
-                        "upright_reflector"
+                        "upright_reflector",
+                        "none",
+                        "unknown"
                     ],
                     "type": "string"
                 },
@@ -8452,18 +8452,18 @@
                 "paved_shoulder:right:separation": {
                     "description": "Primary separation type on the inner edge of a roadside feature.",
                     "enum": [
-                        "barrier",
+                        "yes",
                         "bollard",
                         "fence",
                         "flex_post",
                         "guard_rail",
                         "jersey_barrier",
                         "kerb",
-                        "none",
                         "painted_line",
                         "parking_lane",
-                        "unknown",
-                        "upright_reflector"
+                        "upright_reflector",
+                        "none",
+                        "unknown"
                     ],
                     "type": "string"
                 },
@@ -8499,18 +8499,18 @@
                 "paved_shoulder:separation": {
                     "description": "Primary separation type on the inner edge of a roadside feature.",
                     "enum": [
-                        "barrier",
+                        "yes",
                         "bollard",
                         "fence",
                         "flex_post",
                         "guard_rail",
                         "jersey_barrier",
                         "kerb",
-                        "none",
                         "painted_line",
                         "parking_lane",
-                        "unknown",
-                        "upright_reflector"
+                        "upright_reflector",
+                        "none",
+                        "unknown"
                     ],
                     "type": "string"
                 },
@@ -8675,18 +8675,18 @@
                 "sideslope:left:separation": {
                     "description": "Primary separation type on the inner edge of a roadside feature.",
                     "enum": [
-                        "barrier",
+                        "yes",
                         "bollard",
                         "fence",
                         "flex_post",
                         "guard_rail",
                         "jersey_barrier",
                         "kerb",
-                        "none",
                         "painted_line",
                         "parking_lane",
-                        "unknown",
-                        "upright_reflector"
+                        "upright_reflector",
+                        "none",
+                        "unknown"
                     ],
                     "type": "string"
                 },
@@ -8759,18 +8759,18 @@
                 "sideslope:right:separation": {
                     "description": "Primary separation type on the inner edge of a roadside feature.",
                     "enum": [
-                        "barrier",
+                        "yes",
                         "bollard",
                         "fence",
                         "flex_post",
                         "guard_rail",
                         "jersey_barrier",
                         "kerb",
-                        "none",
                         "painted_line",
                         "parking_lane",
-                        "unknown",
-                        "upright_reflector"
+                        "upright_reflector",
+                        "none",
+                        "unknown"
                     ],
                     "type": "string"
                 },
@@ -8806,18 +8806,18 @@
                 "sideslope:separation": {
                     "description": "Primary separation type on the inner edge of a roadside feature.",
                     "enum": [
-                        "barrier",
+                        "yes",
                         "bollard",
                         "fence",
                         "flex_post",
                         "guard_rail",
                         "jersey_barrier",
                         "kerb",
-                        "none",
                         "painted_line",
                         "parking_lane",
-                        "unknown",
-                        "upright_reflector"
+                        "upright_reflector",
+                        "none",
+                        "unknown"
                     ],
                     "type": "string"
                 },
@@ -8960,18 +8960,18 @@
                 "unpaved_shoulder:left:separation": {
                     "description": "Primary separation type on the inner edge of a roadside feature.",
                     "enum": [
-                        "barrier",
+                        "yes",
                         "bollard",
                         "fence",
                         "flex_post",
                         "guard_rail",
                         "jersey_barrier",
                         "kerb",
-                        "none",
                         "painted_line",
                         "parking_lane",
-                        "unknown",
-                        "upright_reflector"
+                        "upright_reflector",
+                        "none",
+                        "unknown"
                     ],
                     "type": "string"
                 },
@@ -9044,18 +9044,18 @@
                 "unpaved_shoulder:right:separation": {
                     "description": "Primary separation type on the inner edge of a roadside feature.",
                     "enum": [
-                        "barrier",
+                        "yes",
                         "bollard",
                         "fence",
                         "flex_post",
                         "guard_rail",
                         "jersey_barrier",
                         "kerb",
-                        "none",
                         "painted_line",
                         "parking_lane",
-                        "unknown",
-                        "upright_reflector"
+                        "upright_reflector",
+                        "none",
+                        "unknown"
                     ],
                     "type": "string"
                 },
@@ -9091,18 +9091,18 @@
                 "unpaved_shoulder:separation": {
                     "description": "Primary separation type on the inner edge of a roadside feature.",
                     "enum": [
-                        "barrier",
+                        "yes",
                         "bollard",
                         "fence",
                         "flex_post",
                         "guard_rail",
                         "jersey_barrier",
                         "kerb",
-                        "none",
                         "painted_line",
                         "parking_lane",
-                        "unknown",
-                        "upright_reflector"
+                        "upright_reflector",
+                        "none",
+                        "unknown"
                     ],
                     "type": "string"
                 },
@@ -9591,18 +9591,18 @@
                 "bike_lane:left:separation": {
                     "description": "Primary separation type on the inner edge of a roadside feature.",
                     "enum": [
-                        "barrier",
+                        "yes",
                         "bollard",
                         "fence",
                         "flex_post",
                         "guard_rail",
                         "jersey_barrier",
                         "kerb",
-                        "none",
                         "painted_line",
                         "parking_lane",
-                        "unknown",
-                        "upright_reflector"
+                        "upright_reflector",
+                        "none",
+                        "unknown"
                     ],
                     "type": "string"
                 },
@@ -9675,18 +9675,18 @@
                 "bike_lane:right:separation": {
                     "description": "Primary separation type on the inner edge of a roadside feature.",
                     "enum": [
-                        "barrier",
+                        "yes",
                         "bollard",
                         "fence",
                         "flex_post",
                         "guard_rail",
                         "jersey_barrier",
                         "kerb",
-                        "none",
                         "painted_line",
                         "parking_lane",
-                        "unknown",
-                        "upright_reflector"
+                        "upright_reflector",
+                        "none",
+                        "unknown"
                     ],
                     "type": "string"
                 },
@@ -9722,18 +9722,18 @@
                 "bike_lane:separation": {
                     "description": "Primary separation type on the inner edge of a roadside feature.",
                     "enum": [
-                        "barrier",
+                        "yes",
                         "bollard",
                         "fence",
                         "flex_post",
                         "guard_rail",
                         "jersey_barrier",
                         "kerb",
-                        "none",
                         "painted_line",
                         "parking_lane",
-                        "unknown",
-                        "upright_reflector"
+                        "upright_reflector",
+                        "none",
+                        "unknown"
                     ],
                     "type": "string"
                 },
@@ -9881,18 +9881,18 @@
                 "paved_shoulder:left:separation": {
                     "description": "Primary separation type on the inner edge of a roadside feature.",
                     "enum": [
-                        "barrier",
+                        "yes",
                         "bollard",
                         "fence",
                         "flex_post",
                         "guard_rail",
                         "jersey_barrier",
                         "kerb",
-                        "none",
                         "painted_line",
                         "parking_lane",
-                        "unknown",
-                        "upright_reflector"
+                        "upright_reflector",
+                        "none",
+                        "unknown"
                     ],
                     "type": "string"
                 },
@@ -9965,18 +9965,18 @@
                 "paved_shoulder:right:separation": {
                     "description": "Primary separation type on the inner edge of a roadside feature.",
                     "enum": [
-                        "barrier",
+                        "yes",
                         "bollard",
                         "fence",
                         "flex_post",
                         "guard_rail",
                         "jersey_barrier",
                         "kerb",
-                        "none",
                         "painted_line",
                         "parking_lane",
-                        "unknown",
-                        "upright_reflector"
+                        "upright_reflector",
+                        "none",
+                        "unknown"
                     ],
                     "type": "string"
                 },
@@ -10012,18 +10012,18 @@
                 "paved_shoulder:separation": {
                     "description": "Primary separation type on the inner edge of a roadside feature.",
                     "enum": [
-                        "barrier",
+                        "yes",
                         "bollard",
                         "fence",
                         "flex_post",
                         "guard_rail",
                         "jersey_barrier",
                         "kerb",
-                        "none",
                         "painted_line",
                         "parking_lane",
-                        "unknown",
-                        "upright_reflector"
+                        "upright_reflector",
+                        "none",
+                        "unknown"
                     ],
                     "type": "string"
                 },
@@ -10188,18 +10188,18 @@
                 "sideslope:left:separation": {
                     "description": "Primary separation type on the inner edge of a roadside feature.",
                     "enum": [
-                        "barrier",
+                        "yes",
                         "bollard",
                         "fence",
                         "flex_post",
                         "guard_rail",
                         "jersey_barrier",
                         "kerb",
-                        "none",
                         "painted_line",
                         "parking_lane",
-                        "unknown",
-                        "upright_reflector"
+                        "upright_reflector",
+                        "none",
+                        "unknown"
                     ],
                     "type": "string"
                 },
@@ -10272,18 +10272,18 @@
                 "sideslope:right:separation": {
                     "description": "Primary separation type on the inner edge of a roadside feature.",
                     "enum": [
-                        "barrier",
+                        "yes",
                         "bollard",
                         "fence",
                         "flex_post",
                         "guard_rail",
                         "jersey_barrier",
                         "kerb",
-                        "none",
                         "painted_line",
                         "parking_lane",
-                        "unknown",
-                        "upright_reflector"
+                        "upright_reflector",
+                        "none",
+                        "unknown"
                     ],
                     "type": "string"
                 },
@@ -10319,18 +10319,18 @@
                 "sideslope:separation": {
                     "description": "Primary separation type on the inner edge of a roadside feature.",
                     "enum": [
-                        "barrier",
+                        "yes",
                         "bollard",
                         "fence",
                         "flex_post",
                         "guard_rail",
                         "jersey_barrier",
                         "kerb",
-                        "none",
                         "painted_line",
                         "parking_lane",
-                        "unknown",
-                        "upright_reflector"
+                        "upright_reflector",
+                        "none",
+                        "unknown"
                     ],
                     "type": "string"
                 },
@@ -10473,18 +10473,18 @@
                 "unpaved_shoulder:left:separation": {
                     "description": "Primary separation type on the inner edge of a roadside feature.",
                     "enum": [
-                        "barrier",
+                        "yes",
                         "bollard",
                         "fence",
                         "flex_post",
                         "guard_rail",
                         "jersey_barrier",
                         "kerb",
-                        "none",
                         "painted_line",
                         "parking_lane",
-                        "unknown",
-                        "upright_reflector"
+                        "upright_reflector",
+                        "none",
+                        "unknown"
                     ],
                     "type": "string"
                 },
@@ -10557,18 +10557,18 @@
                 "unpaved_shoulder:right:separation": {
                     "description": "Primary separation type on the inner edge of a roadside feature.",
                     "enum": [
-                        "barrier",
+                        "yes",
                         "bollard",
                         "fence",
                         "flex_post",
                         "guard_rail",
                         "jersey_barrier",
                         "kerb",
-                        "none",
                         "painted_line",
                         "parking_lane",
-                        "unknown",
-                        "upright_reflector"
+                        "upright_reflector",
+                        "none",
+                        "unknown"
                     ],
                     "type": "string"
                 },
@@ -10604,18 +10604,18 @@
                 "unpaved_shoulder:separation": {
                     "description": "Primary separation type on the inner edge of a roadside feature.",
                     "enum": [
-                        "barrier",
+                        "yes",
                         "bollard",
                         "fence",
                         "flex_post",
                         "guard_rail",
                         "jersey_barrier",
                         "kerb",
-                        "none",
                         "painted_line",
                         "parking_lane",
-                        "unknown",
-                        "upright_reflector"
+                        "upright_reflector",
+                        "none",
+                        "unknown"
                     ],
                     "type": "string"
                 },
@@ -11289,18 +11289,18 @@
                 "bike_lane:left:separation": {
                     "description": "Primary separation type on the inner edge of a roadside feature.",
                     "enum": [
-                        "barrier",
+                        "yes",
                         "bollard",
                         "fence",
                         "flex_post",
                         "guard_rail",
                         "jersey_barrier",
                         "kerb",
-                        "none",
                         "painted_line",
                         "parking_lane",
-                        "unknown",
-                        "upright_reflector"
+                        "upright_reflector",
+                        "none",
+                        "unknown"
                     ],
                     "type": "string"
                 },
@@ -11373,18 +11373,18 @@
                 "bike_lane:right:separation": {
                     "description": "Primary separation type on the inner edge of a roadside feature.",
                     "enum": [
-                        "barrier",
+                        "yes",
                         "bollard",
                         "fence",
                         "flex_post",
                         "guard_rail",
                         "jersey_barrier",
                         "kerb",
-                        "none",
                         "painted_line",
                         "parking_lane",
-                        "unknown",
-                        "upright_reflector"
+                        "upright_reflector",
+                        "none",
+                        "unknown"
                     ],
                     "type": "string"
                 },
@@ -11420,18 +11420,18 @@
                 "bike_lane:separation": {
                     "description": "Primary separation type on the inner edge of a roadside feature.",
                     "enum": [
-                        "barrier",
+                        "yes",
                         "bollard",
                         "fence",
                         "flex_post",
                         "guard_rail",
                         "jersey_barrier",
                         "kerb",
-                        "none",
                         "painted_line",
                         "parking_lane",
-                        "unknown",
-                        "upright_reflector"
+                        "upright_reflector",
+                        "none",
+                        "unknown"
                     ],
                     "type": "string"
                 },
@@ -11579,18 +11579,18 @@
                 "paved_shoulder:left:separation": {
                     "description": "Primary separation type on the inner edge of a roadside feature.",
                     "enum": [
-                        "barrier",
+                        "yes",
                         "bollard",
                         "fence",
                         "flex_post",
                         "guard_rail",
                         "jersey_barrier",
                         "kerb",
-                        "none",
                         "painted_line",
                         "parking_lane",
-                        "unknown",
-                        "upright_reflector"
+                        "upright_reflector",
+                        "none",
+                        "unknown"
                     ],
                     "type": "string"
                 },
@@ -11663,18 +11663,18 @@
                 "paved_shoulder:right:separation": {
                     "description": "Primary separation type on the inner edge of a roadside feature.",
                     "enum": [
-                        "barrier",
+                        "yes",
                         "bollard",
                         "fence",
                         "flex_post",
                         "guard_rail",
                         "jersey_barrier",
                         "kerb",
-                        "none",
                         "painted_line",
                         "parking_lane",
-                        "unknown",
-                        "upright_reflector"
+                        "upright_reflector",
+                        "none",
+                        "unknown"
                     ],
                     "type": "string"
                 },
@@ -11710,18 +11710,18 @@
                 "paved_shoulder:separation": {
                     "description": "Primary separation type on the inner edge of a roadside feature.",
                     "enum": [
-                        "barrier",
+                        "yes",
                         "bollard",
                         "fence",
                         "flex_post",
                         "guard_rail",
                         "jersey_barrier",
                         "kerb",
-                        "none",
                         "painted_line",
                         "parking_lane",
-                        "unknown",
-                        "upright_reflector"
+                        "upright_reflector",
+                        "none",
+                        "unknown"
                     ],
                     "type": "string"
                 },
@@ -11886,18 +11886,18 @@
                 "sideslope:left:separation": {
                     "description": "Primary separation type on the inner edge of a roadside feature.",
                     "enum": [
-                        "barrier",
+                        "yes",
                         "bollard",
                         "fence",
                         "flex_post",
                         "guard_rail",
                         "jersey_barrier",
                         "kerb",
-                        "none",
                         "painted_line",
                         "parking_lane",
-                        "unknown",
-                        "upright_reflector"
+                        "upright_reflector",
+                        "none",
+                        "unknown"
                     ],
                     "type": "string"
                 },
@@ -11970,18 +11970,18 @@
                 "sideslope:right:separation": {
                     "description": "Primary separation type on the inner edge of a roadside feature.",
                     "enum": [
-                        "barrier",
+                        "yes",
                         "bollard",
                         "fence",
                         "flex_post",
                         "guard_rail",
                         "jersey_barrier",
                         "kerb",
-                        "none",
                         "painted_line",
                         "parking_lane",
-                        "unknown",
-                        "upright_reflector"
+                        "upright_reflector",
+                        "none",
+                        "unknown"
                     ],
                     "type": "string"
                 },
@@ -12017,18 +12017,18 @@
                 "sideslope:separation": {
                     "description": "Primary separation type on the inner edge of a roadside feature.",
                     "enum": [
-                        "barrier",
+                        "yes",
                         "bollard",
                         "fence",
                         "flex_post",
                         "guard_rail",
                         "jersey_barrier",
                         "kerb",
-                        "none",
                         "painted_line",
                         "parking_lane",
-                        "unknown",
-                        "upright_reflector"
+                        "upright_reflector",
+                        "none",
+                        "unknown"
                     ],
                     "type": "string"
                 },
@@ -12171,18 +12171,18 @@
                 "unpaved_shoulder:left:separation": {
                     "description": "Primary separation type on the inner edge of a roadside feature.",
                     "enum": [
-                        "barrier",
+                        "yes",
                         "bollard",
                         "fence",
                         "flex_post",
                         "guard_rail",
                         "jersey_barrier",
                         "kerb",
-                        "none",
                         "painted_line",
                         "parking_lane",
-                        "unknown",
-                        "upright_reflector"
+                        "upright_reflector",
+                        "none",
+                        "unknown"
                     ],
                     "type": "string"
                 },
@@ -12255,18 +12255,18 @@
                 "unpaved_shoulder:right:separation": {
                     "description": "Primary separation type on the inner edge of a roadside feature.",
                     "enum": [
-                        "barrier",
+                        "yes",
                         "bollard",
                         "fence",
                         "flex_post",
                         "guard_rail",
                         "jersey_barrier",
                         "kerb",
-                        "none",
                         "painted_line",
                         "parking_lane",
-                        "unknown",
-                        "upright_reflector"
+                        "upright_reflector",
+                        "none",
+                        "unknown"
                     ],
                     "type": "string"
                 },
@@ -12302,18 +12302,18 @@
                 "unpaved_shoulder:separation": {
                     "description": "Primary separation type on the inner edge of a roadside feature.",
                     "enum": [
-                        "barrier",
+                        "yes",
                         "bollard",
                         "fence",
                         "flex_post",
                         "guard_rail",
                         "jersey_barrier",
                         "kerb",
-                        "none",
                         "painted_line",
                         "parking_lane",
-                        "unknown",
-                        "upright_reflector"
+                        "upright_reflector",
+                        "none",
+                        "unknown"
                     ],
                     "type": "string"
                 },
@@ -12666,18 +12666,18 @@
                 "bike_lane:left:separation": {
                     "description": "Primary separation type on the inner edge of a roadside feature.",
                     "enum": [
-                        "barrier",
+                        "yes",
                         "bollard",
                         "fence",
                         "flex_post",
                         "guard_rail",
                         "jersey_barrier",
                         "kerb",
-                        "none",
                         "painted_line",
                         "parking_lane",
-                        "unknown",
-                        "upright_reflector"
+                        "upright_reflector",
+                        "none",
+                        "unknown"
                     ],
                     "type": "string"
                 },
@@ -12750,18 +12750,18 @@
                 "bike_lane:right:separation": {
                     "description": "Primary separation type on the inner edge of a roadside feature.",
                     "enum": [
-                        "barrier",
+                        "yes",
                         "bollard",
                         "fence",
                         "flex_post",
                         "guard_rail",
                         "jersey_barrier",
                         "kerb",
-                        "none",
                         "painted_line",
                         "parking_lane",
-                        "unknown",
-                        "upright_reflector"
+                        "upright_reflector",
+                        "none",
+                        "unknown"
                     ],
                     "type": "string"
                 },
@@ -12797,18 +12797,18 @@
                 "bike_lane:separation": {
                     "description": "Primary separation type on the inner edge of a roadside feature.",
                     "enum": [
-                        "barrier",
+                        "yes",
                         "bollard",
                         "fence",
                         "flex_post",
                         "guard_rail",
                         "jersey_barrier",
                         "kerb",
-                        "none",
                         "painted_line",
                         "parking_lane",
-                        "unknown",
-                        "upright_reflector"
+                        "upright_reflector",
+                        "none",
+                        "unknown"
                     ],
                     "type": "string"
                 },
@@ -12956,18 +12956,18 @@
                 "paved_shoulder:left:separation": {
                     "description": "Primary separation type on the inner edge of a roadside feature.",
                     "enum": [
-                        "barrier",
+                        "yes",
                         "bollard",
                         "fence",
                         "flex_post",
                         "guard_rail",
                         "jersey_barrier",
                         "kerb",
-                        "none",
                         "painted_line",
                         "parking_lane",
-                        "unknown",
-                        "upright_reflector"
+                        "upright_reflector",
+                        "none",
+                        "unknown"
                     ],
                     "type": "string"
                 },
@@ -13040,18 +13040,18 @@
                 "paved_shoulder:right:separation": {
                     "description": "Primary separation type on the inner edge of a roadside feature.",
                     "enum": [
-                        "barrier",
+                        "yes",
                         "bollard",
                         "fence",
                         "flex_post",
                         "guard_rail",
                         "jersey_barrier",
                         "kerb",
-                        "none",
                         "painted_line",
                         "parking_lane",
-                        "unknown",
-                        "upright_reflector"
+                        "upright_reflector",
+                        "none",
+                        "unknown"
                     ],
                     "type": "string"
                 },
@@ -13087,18 +13087,18 @@
                 "paved_shoulder:separation": {
                     "description": "Primary separation type on the inner edge of a roadside feature.",
                     "enum": [
-                        "barrier",
+                        "yes",
                         "bollard",
                         "fence",
                         "flex_post",
                         "guard_rail",
                         "jersey_barrier",
                         "kerb",
-                        "none",
                         "painted_line",
                         "parking_lane",
-                        "unknown",
-                        "upright_reflector"
+                        "upright_reflector",
+                        "none",
+                        "unknown"
                     ],
                     "type": "string"
                 },
@@ -13263,18 +13263,18 @@
                 "sideslope:left:separation": {
                     "description": "Primary separation type on the inner edge of a roadside feature.",
                     "enum": [
-                        "barrier",
+                        "yes",
                         "bollard",
                         "fence",
                         "flex_post",
                         "guard_rail",
                         "jersey_barrier",
                         "kerb",
-                        "none",
                         "painted_line",
                         "parking_lane",
-                        "unknown",
-                        "upright_reflector"
+                        "upright_reflector",
+                        "none",
+                        "unknown"
                     ],
                     "type": "string"
                 },
@@ -13347,18 +13347,18 @@
                 "sideslope:right:separation": {
                     "description": "Primary separation type on the inner edge of a roadside feature.",
                     "enum": [
-                        "barrier",
+                        "yes",
                         "bollard",
                         "fence",
                         "flex_post",
                         "guard_rail",
                         "jersey_barrier",
                         "kerb",
-                        "none",
                         "painted_line",
                         "parking_lane",
-                        "unknown",
-                        "upright_reflector"
+                        "upright_reflector",
+                        "none",
+                        "unknown"
                     ],
                     "type": "string"
                 },
@@ -13394,18 +13394,18 @@
                 "sideslope:separation": {
                     "description": "Primary separation type on the inner edge of a roadside feature.",
                     "enum": [
-                        "barrier",
+                        "yes",
                         "bollard",
                         "fence",
                         "flex_post",
                         "guard_rail",
                         "jersey_barrier",
                         "kerb",
-                        "none",
                         "painted_line",
                         "parking_lane",
-                        "unknown",
-                        "upright_reflector"
+                        "upright_reflector",
+                        "none",
+                        "unknown"
                     ],
                     "type": "string"
                 },
@@ -13548,18 +13548,18 @@
                 "unpaved_shoulder:left:separation": {
                     "description": "Primary separation type on the inner edge of a roadside feature.",
                     "enum": [
-                        "barrier",
+                        "yes",
                         "bollard",
                         "fence",
                         "flex_post",
                         "guard_rail",
                         "jersey_barrier",
                         "kerb",
-                        "none",
                         "painted_line",
                         "parking_lane",
-                        "unknown",
-                        "upright_reflector"
+                        "upright_reflector",
+                        "none",
+                        "unknown"
                     ],
                     "type": "string"
                 },
@@ -13632,18 +13632,18 @@
                 "unpaved_shoulder:right:separation": {
                     "description": "Primary separation type on the inner edge of a roadside feature.",
                     "enum": [
-                        "barrier",
+                        "yes",
                         "bollard",
                         "fence",
                         "flex_post",
                         "guard_rail",
                         "jersey_barrier",
                         "kerb",
-                        "none",
                         "painted_line",
                         "parking_lane",
-                        "unknown",
-                        "upright_reflector"
+                        "upright_reflector",
+                        "none",
+                        "unknown"
                     ],
                     "type": "string"
                 },
@@ -13679,18 +13679,18 @@
                 "unpaved_shoulder:separation": {
                     "description": "Primary separation type on the inner edge of a roadside feature.",
                     "enum": [
-                        "barrier",
+                        "yes",
                         "bollard",
                         "fence",
                         "flex_post",
                         "guard_rail",
                         "jersey_barrier",
                         "kerb",
-                        "none",
                         "painted_line",
                         "parking_lane",
-                        "unknown",
-                        "upright_reflector"
+                        "upright_reflector",
+                        "none",
+                        "unknown"
                     ],
                     "type": "string"
                 },
@@ -13918,18 +13918,18 @@
                 "bike_lane:left:separation": {
                     "description": "Primary separation type on the inner edge of a roadside feature.",
                     "enum": [
-                        "barrier",
+                        "yes",
                         "bollard",
                         "fence",
                         "flex_post",
                         "guard_rail",
                         "jersey_barrier",
                         "kerb",
-                        "none",
                         "painted_line",
                         "parking_lane",
-                        "unknown",
-                        "upright_reflector"
+                        "upright_reflector",
+                        "none",
+                        "unknown"
                     ],
                     "type": "string"
                 },
@@ -14002,18 +14002,18 @@
                 "bike_lane:right:separation": {
                     "description": "Primary separation type on the inner edge of a roadside feature.",
                     "enum": [
-                        "barrier",
+                        "yes",
                         "bollard",
                         "fence",
                         "flex_post",
                         "guard_rail",
                         "jersey_barrier",
                         "kerb",
-                        "none",
                         "painted_line",
                         "parking_lane",
-                        "unknown",
-                        "upright_reflector"
+                        "upright_reflector",
+                        "none",
+                        "unknown"
                     ],
                     "type": "string"
                 },
@@ -14049,18 +14049,18 @@
                 "bike_lane:separation": {
                     "description": "Primary separation type on the inner edge of a roadside feature.",
                     "enum": [
-                        "barrier",
+                        "yes",
                         "bollard",
                         "fence",
                         "flex_post",
                         "guard_rail",
                         "jersey_barrier",
                         "kerb",
-                        "none",
                         "painted_line",
                         "parking_lane",
-                        "unknown",
-                        "upright_reflector"
+                        "upright_reflector",
+                        "none",
+                        "unknown"
                     ],
                     "type": "string"
                 },
@@ -14208,18 +14208,18 @@
                 "paved_shoulder:left:separation": {
                     "description": "Primary separation type on the inner edge of a roadside feature.",
                     "enum": [
-                        "barrier",
+                        "yes",
                         "bollard",
                         "fence",
                         "flex_post",
                         "guard_rail",
                         "jersey_barrier",
                         "kerb",
-                        "none",
                         "painted_line",
                         "parking_lane",
-                        "unknown",
-                        "upright_reflector"
+                        "upright_reflector",
+                        "none",
+                        "unknown"
                     ],
                     "type": "string"
                 },
@@ -14292,18 +14292,18 @@
                 "paved_shoulder:right:separation": {
                     "description": "Primary separation type on the inner edge of a roadside feature.",
                     "enum": [
-                        "barrier",
+                        "yes",
                         "bollard",
                         "fence",
                         "flex_post",
                         "guard_rail",
                         "jersey_barrier",
                         "kerb",
-                        "none",
                         "painted_line",
                         "parking_lane",
-                        "unknown",
-                        "upright_reflector"
+                        "upright_reflector",
+                        "none",
+                        "unknown"
                     ],
                     "type": "string"
                 },
@@ -14339,18 +14339,18 @@
                 "paved_shoulder:separation": {
                     "description": "Primary separation type on the inner edge of a roadside feature.",
                     "enum": [
-                        "barrier",
+                        "yes",
                         "bollard",
                         "fence",
                         "flex_post",
                         "guard_rail",
                         "jersey_barrier",
                         "kerb",
-                        "none",
                         "painted_line",
                         "parking_lane",
-                        "unknown",
-                        "upright_reflector"
+                        "upright_reflector",
+                        "none",
+                        "unknown"
                     ],
                     "type": "string"
                 },
@@ -14515,18 +14515,18 @@
                 "sideslope:left:separation": {
                     "description": "Primary separation type on the inner edge of a roadside feature.",
                     "enum": [
-                        "barrier",
+                        "yes",
                         "bollard",
                         "fence",
                         "flex_post",
                         "guard_rail",
                         "jersey_barrier",
                         "kerb",
-                        "none",
                         "painted_line",
                         "parking_lane",
-                        "unknown",
-                        "upright_reflector"
+                        "upright_reflector",
+                        "none",
+                        "unknown"
                     ],
                     "type": "string"
                 },
@@ -14599,18 +14599,18 @@
                 "sideslope:right:separation": {
                     "description": "Primary separation type on the inner edge of a roadside feature.",
                     "enum": [
-                        "barrier",
+                        "yes",
                         "bollard",
                         "fence",
                         "flex_post",
                         "guard_rail",
                         "jersey_barrier",
                         "kerb",
-                        "none",
                         "painted_line",
                         "parking_lane",
-                        "unknown",
-                        "upright_reflector"
+                        "upright_reflector",
+                        "none",
+                        "unknown"
                     ],
                     "type": "string"
                 },
@@ -14646,18 +14646,18 @@
                 "sideslope:separation": {
                     "description": "Primary separation type on the inner edge of a roadside feature.",
                     "enum": [
-                        "barrier",
+                        "yes",
                         "bollard",
                         "fence",
                         "flex_post",
                         "guard_rail",
                         "jersey_barrier",
                         "kerb",
-                        "none",
                         "painted_line",
                         "parking_lane",
-                        "unknown",
-                        "upright_reflector"
+                        "upright_reflector",
+                        "none",
+                        "unknown"
                     ],
                     "type": "string"
                 },
@@ -14800,18 +14800,18 @@
                 "unpaved_shoulder:left:separation": {
                     "description": "Primary separation type on the inner edge of a roadside feature.",
                     "enum": [
-                        "barrier",
+                        "yes",
                         "bollard",
                         "fence",
                         "flex_post",
                         "guard_rail",
                         "jersey_barrier",
                         "kerb",
-                        "none",
                         "painted_line",
                         "parking_lane",
-                        "unknown",
-                        "upright_reflector"
+                        "upright_reflector",
+                        "none",
+                        "unknown"
                     ],
                     "type": "string"
                 },
@@ -14884,18 +14884,18 @@
                 "unpaved_shoulder:right:separation": {
                     "description": "Primary separation type on the inner edge of a roadside feature.",
                     "enum": [
-                        "barrier",
+                        "yes",
                         "bollard",
                         "fence",
                         "flex_post",
                         "guard_rail",
                         "jersey_barrier",
                         "kerb",
-                        "none",
                         "painted_line",
                         "parking_lane",
-                        "unknown",
-                        "upright_reflector"
+                        "upright_reflector",
+                        "none",
+                        "unknown"
                     ],
                     "type": "string"
                 },
@@ -14931,18 +14931,18 @@
                 "unpaved_shoulder:separation": {
                     "description": "Primary separation type on the inner edge of a roadside feature.",
                     "enum": [
-                        "barrier",
+                        "yes",
                         "bollard",
                         "fence",
                         "flex_post",
                         "guard_rail",
                         "jersey_barrier",
                         "kerb",
-                        "none",
                         "painted_line",
                         "parking_lane",
-                        "unknown",
-                        "upright_reflector"
+                        "upright_reflector",
+                        "none",
+                        "unknown"
                     ],
                     "type": "string"
                 },
@@ -15752,18 +15752,18 @@
                 "bike_lane:left:separation": {
                     "description": "Primary separation type on the inner edge of a roadside feature.",
                     "enum": [
-                        "barrier",
+                        "yes",
                         "bollard",
                         "fence",
                         "flex_post",
                         "guard_rail",
                         "jersey_barrier",
                         "kerb",
-                        "none",
                         "painted_line",
                         "parking_lane",
-                        "unknown",
-                        "upright_reflector"
+                        "upright_reflector",
+                        "none",
+                        "unknown"
                     ],
                     "type": "string"
                 },
@@ -15836,18 +15836,18 @@
                 "bike_lane:right:separation": {
                     "description": "Primary separation type on the inner edge of a roadside feature.",
                     "enum": [
-                        "barrier",
+                        "yes",
                         "bollard",
                         "fence",
                         "flex_post",
                         "guard_rail",
                         "jersey_barrier",
                         "kerb",
-                        "none",
                         "painted_line",
                         "parking_lane",
-                        "unknown",
-                        "upright_reflector"
+                        "upright_reflector",
+                        "none",
+                        "unknown"
                     ],
                     "type": "string"
                 },
@@ -15883,18 +15883,18 @@
                 "bike_lane:separation": {
                     "description": "Primary separation type on the inner edge of a roadside feature.",
                     "enum": [
-                        "barrier",
+                        "yes",
                         "bollard",
                         "fence",
                         "flex_post",
                         "guard_rail",
                         "jersey_barrier",
                         "kerb",
-                        "none",
                         "painted_line",
                         "parking_lane",
-                        "unknown",
-                        "upright_reflector"
+                        "upright_reflector",
+                        "none",
+                        "unknown"
                     ],
                     "type": "string"
                 },
@@ -16042,18 +16042,18 @@
                 "paved_shoulder:left:separation": {
                     "description": "Primary separation type on the inner edge of a roadside feature.",
                     "enum": [
-                        "barrier",
+                        "yes",
                         "bollard",
                         "fence",
                         "flex_post",
                         "guard_rail",
                         "jersey_barrier",
                         "kerb",
-                        "none",
                         "painted_line",
                         "parking_lane",
-                        "unknown",
-                        "upright_reflector"
+                        "upright_reflector",
+                        "none",
+                        "unknown"
                     ],
                     "type": "string"
                 },
@@ -16126,18 +16126,18 @@
                 "paved_shoulder:right:separation": {
                     "description": "Primary separation type on the inner edge of a roadside feature.",
                     "enum": [
-                        "barrier",
+                        "yes",
                         "bollard",
                         "fence",
                         "flex_post",
                         "guard_rail",
                         "jersey_barrier",
                         "kerb",
-                        "none",
                         "painted_line",
                         "parking_lane",
-                        "unknown",
-                        "upright_reflector"
+                        "upright_reflector",
+                        "none",
+                        "unknown"
                     ],
                     "type": "string"
                 },
@@ -16173,18 +16173,18 @@
                 "paved_shoulder:separation": {
                     "description": "Primary separation type on the inner edge of a roadside feature.",
                     "enum": [
-                        "barrier",
+                        "yes",
                         "bollard",
                         "fence",
                         "flex_post",
                         "guard_rail",
                         "jersey_barrier",
                         "kerb",
-                        "none",
                         "painted_line",
                         "parking_lane",
-                        "unknown",
-                        "upright_reflector"
+                        "upright_reflector",
+                        "none",
+                        "unknown"
                     ],
                     "type": "string"
                 },
@@ -16349,18 +16349,18 @@
                 "sideslope:left:separation": {
                     "description": "Primary separation type on the inner edge of a roadside feature.",
                     "enum": [
-                        "barrier",
+                        "yes",
                         "bollard",
                         "fence",
                         "flex_post",
                         "guard_rail",
                         "jersey_barrier",
                         "kerb",
-                        "none",
                         "painted_line",
                         "parking_lane",
-                        "unknown",
-                        "upright_reflector"
+                        "upright_reflector",
+                        "none",
+                        "unknown"
                     ],
                     "type": "string"
                 },
@@ -16433,18 +16433,18 @@
                 "sideslope:right:separation": {
                     "description": "Primary separation type on the inner edge of a roadside feature.",
                     "enum": [
-                        "barrier",
+                        "yes",
                         "bollard",
                         "fence",
                         "flex_post",
                         "guard_rail",
                         "jersey_barrier",
                         "kerb",
-                        "none",
                         "painted_line",
                         "parking_lane",
-                        "unknown",
-                        "upright_reflector"
+                        "upright_reflector",
+                        "none",
+                        "unknown"
                     ],
                     "type": "string"
                 },
@@ -16480,18 +16480,18 @@
                 "sideslope:separation": {
                     "description": "Primary separation type on the inner edge of a roadside feature.",
                     "enum": [
-                        "barrier",
+                        "yes",
                         "bollard",
                         "fence",
                         "flex_post",
                         "guard_rail",
                         "jersey_barrier",
                         "kerb",
-                        "none",
                         "painted_line",
                         "parking_lane",
-                        "unknown",
-                        "upright_reflector"
+                        "upright_reflector",
+                        "none",
+                        "unknown"
                     ],
                     "type": "string"
                 },
@@ -16634,18 +16634,18 @@
                 "unpaved_shoulder:left:separation": {
                     "description": "Primary separation type on the inner edge of a roadside feature.",
                     "enum": [
-                        "barrier",
+                        "yes",
                         "bollard",
                         "fence",
                         "flex_post",
                         "guard_rail",
                         "jersey_barrier",
                         "kerb",
-                        "none",
                         "painted_line",
                         "parking_lane",
-                        "unknown",
-                        "upright_reflector"
+                        "upright_reflector",
+                        "none",
+                        "unknown"
                     ],
                     "type": "string"
                 },
@@ -16718,18 +16718,18 @@
                 "unpaved_shoulder:right:separation": {
                     "description": "Primary separation type on the inner edge of a roadside feature.",
                     "enum": [
-                        "barrier",
+                        "yes",
                         "bollard",
                         "fence",
                         "flex_post",
                         "guard_rail",
                         "jersey_barrier",
                         "kerb",
-                        "none",
                         "painted_line",
                         "parking_lane",
-                        "unknown",
-                        "upright_reflector"
+                        "upright_reflector",
+                        "none",
+                        "unknown"
                     ],
                     "type": "string"
                 },
@@ -16765,18 +16765,18 @@
                 "unpaved_shoulder:separation": {
                     "description": "Primary separation type on the inner edge of a roadside feature.",
                     "enum": [
-                        "barrier",
+                        "yes",
                         "bollard",
                         "fence",
                         "flex_post",
                         "guard_rail",
                         "jersey_barrier",
                         "kerb",
-                        "none",
                         "painted_line",
                         "parking_lane",
-                        "unknown",
-                        "upright_reflector"
+                        "upright_reflector",
+                        "none",
+                        "unknown"
                     ],
                     "type": "string"
                 },
@@ -17003,18 +17003,18 @@
                 "bike_lane:left:separation": {
                     "description": "Primary separation type on the inner edge of a roadside feature.",
                     "enum": [
-                        "barrier",
+                        "yes",
                         "bollard",
                         "fence",
                         "flex_post",
                         "guard_rail",
                         "jersey_barrier",
                         "kerb",
-                        "none",
                         "painted_line",
                         "parking_lane",
-                        "unknown",
-                        "upright_reflector"
+                        "upright_reflector",
+                        "none",
+                        "unknown"
                     ],
                     "type": "string"
                 },
@@ -17087,18 +17087,18 @@
                 "bike_lane:right:separation": {
                     "description": "Primary separation type on the inner edge of a roadside feature.",
                     "enum": [
-                        "barrier",
+                        "yes",
                         "bollard",
                         "fence",
                         "flex_post",
                         "guard_rail",
                         "jersey_barrier",
                         "kerb",
-                        "none",
                         "painted_line",
                         "parking_lane",
-                        "unknown",
-                        "upright_reflector"
+                        "upright_reflector",
+                        "none",
+                        "unknown"
                     ],
                     "type": "string"
                 },
@@ -17134,18 +17134,18 @@
                 "bike_lane:separation": {
                     "description": "Primary separation type on the inner edge of a roadside feature.",
                     "enum": [
-                        "barrier",
+                        "yes",
                         "bollard",
                         "fence",
                         "flex_post",
                         "guard_rail",
                         "jersey_barrier",
                         "kerb",
-                        "none",
                         "painted_line",
                         "parking_lane",
-                        "unknown",
-                        "upright_reflector"
+                        "upright_reflector",
+                        "none",
+                        "unknown"
                     ],
                     "type": "string"
                 },
@@ -17293,18 +17293,18 @@
                 "paved_shoulder:left:separation": {
                     "description": "Primary separation type on the inner edge of a roadside feature.",
                     "enum": [
-                        "barrier",
+                        "yes",
                         "bollard",
                         "fence",
                         "flex_post",
                         "guard_rail",
                         "jersey_barrier",
                         "kerb",
-                        "none",
                         "painted_line",
                         "parking_lane",
-                        "unknown",
-                        "upright_reflector"
+                        "upright_reflector",
+                        "none",
+                        "unknown"
                     ],
                     "type": "string"
                 },
@@ -17377,18 +17377,18 @@
                 "paved_shoulder:right:separation": {
                     "description": "Primary separation type on the inner edge of a roadside feature.",
                     "enum": [
-                        "barrier",
+                        "yes",
                         "bollard",
                         "fence",
                         "flex_post",
                         "guard_rail",
                         "jersey_barrier",
                         "kerb",
-                        "none",
                         "painted_line",
                         "parking_lane",
-                        "unknown",
-                        "upright_reflector"
+                        "upright_reflector",
+                        "none",
+                        "unknown"
                     ],
                     "type": "string"
                 },
@@ -17424,18 +17424,18 @@
                 "paved_shoulder:separation": {
                     "description": "Primary separation type on the inner edge of a roadside feature.",
                     "enum": [
-                        "barrier",
+                        "yes",
                         "bollard",
                         "fence",
                         "flex_post",
                         "guard_rail",
                         "jersey_barrier",
                         "kerb",
-                        "none",
                         "painted_line",
                         "parking_lane",
-                        "unknown",
-                        "upright_reflector"
+                        "upright_reflector",
+                        "none",
+                        "unknown"
                     ],
                     "type": "string"
                 },
@@ -17600,18 +17600,18 @@
                 "sideslope:left:separation": {
                     "description": "Primary separation type on the inner edge of a roadside feature.",
                     "enum": [
-                        "barrier",
+                        "yes",
                         "bollard",
                         "fence",
                         "flex_post",
                         "guard_rail",
                         "jersey_barrier",
                         "kerb",
-                        "none",
                         "painted_line",
                         "parking_lane",
-                        "unknown",
-                        "upright_reflector"
+                        "upright_reflector",
+                        "none",
+                        "unknown"
                     ],
                     "type": "string"
                 },
@@ -17684,18 +17684,18 @@
                 "sideslope:right:separation": {
                     "description": "Primary separation type on the inner edge of a roadside feature.",
                     "enum": [
-                        "barrier",
+                        "yes",
                         "bollard",
                         "fence",
                         "flex_post",
                         "guard_rail",
                         "jersey_barrier",
                         "kerb",
-                        "none",
                         "painted_line",
                         "parking_lane",
-                        "unknown",
-                        "upright_reflector"
+                        "upright_reflector",
+                        "none",
+                        "unknown"
                     ],
                     "type": "string"
                 },
@@ -17731,18 +17731,18 @@
                 "sideslope:separation": {
                     "description": "Primary separation type on the inner edge of a roadside feature.",
                     "enum": [
-                        "barrier",
+                        "yes",
                         "bollard",
                         "fence",
                         "flex_post",
                         "guard_rail",
                         "jersey_barrier",
                         "kerb",
-                        "none",
                         "painted_line",
                         "parking_lane",
-                        "unknown",
-                        "upright_reflector"
+                        "upright_reflector",
+                        "none",
+                        "unknown"
                     ],
                     "type": "string"
                 },
@@ -17885,18 +17885,18 @@
                 "unpaved_shoulder:left:separation": {
                     "description": "Primary separation type on the inner edge of a roadside feature.",
                     "enum": [
-                        "barrier",
+                        "yes",
                         "bollard",
                         "fence",
                         "flex_post",
                         "guard_rail",
                         "jersey_barrier",
                         "kerb",
-                        "none",
                         "painted_line",
                         "parking_lane",
-                        "unknown",
-                        "upright_reflector"
+                        "upright_reflector",
+                        "none",
+                        "unknown"
                     ],
                     "type": "string"
                 },
@@ -17969,18 +17969,18 @@
                 "unpaved_shoulder:right:separation": {
                     "description": "Primary separation type on the inner edge of a roadside feature.",
                     "enum": [
-                        "barrier",
+                        "yes",
                         "bollard",
                         "fence",
                         "flex_post",
                         "guard_rail",
                         "jersey_barrier",
                         "kerb",
-                        "none",
                         "painted_line",
                         "parking_lane",
-                        "unknown",
-                        "upright_reflector"
+                        "upright_reflector",
+                        "none",
+                        "unknown"
                     ],
                     "type": "string"
                 },
@@ -18016,18 +18016,18 @@
                 "unpaved_shoulder:separation": {
                     "description": "Primary separation type on the inner edge of a roadside feature.",
                     "enum": [
-                        "barrier",
+                        "yes",
                         "bollard",
                         "fence",
                         "flex_post",
                         "guard_rail",
                         "jersey_barrier",
                         "kerb",
-                        "none",
                         "painted_line",
                         "parking_lane",
-                        "unknown",
-                        "upright_reflector"
+                        "upright_reflector",
+                        "none",
+                        "unknown"
                     ],
                     "type": "string"
                 },
@@ -18692,18 +18692,18 @@
                 "bike_lane:left:separation": {
                     "description": "Primary separation type on the inner edge of a roadside feature.",
                     "enum": [
-                        "barrier",
+                        "yes",
                         "bollard",
                         "fence",
                         "flex_post",
                         "guard_rail",
                         "jersey_barrier",
                         "kerb",
-                        "none",
                         "painted_line",
                         "parking_lane",
-                        "unknown",
-                        "upright_reflector"
+                        "upright_reflector",
+                        "none",
+                        "unknown"
                     ],
                     "type": "string"
                 },
@@ -18776,18 +18776,18 @@
                 "bike_lane:right:separation": {
                     "description": "Primary separation type on the inner edge of a roadside feature.",
                     "enum": [
-                        "barrier",
+                        "yes",
                         "bollard",
                         "fence",
                         "flex_post",
                         "guard_rail",
                         "jersey_barrier",
                         "kerb",
-                        "none",
                         "painted_line",
                         "parking_lane",
-                        "unknown",
-                        "upright_reflector"
+                        "upright_reflector",
+                        "none",
+                        "unknown"
                     ],
                     "type": "string"
                 },
@@ -18823,18 +18823,18 @@
                 "bike_lane:separation": {
                     "description": "Primary separation type on the inner edge of a roadside feature.",
                     "enum": [
-                        "barrier",
+                        "yes",
                         "bollard",
                         "fence",
                         "flex_post",
                         "guard_rail",
                         "jersey_barrier",
                         "kerb",
-                        "none",
                         "painted_line",
                         "parking_lane",
-                        "unknown",
-                        "upright_reflector"
+                        "upright_reflector",
+                        "none",
+                        "unknown"
                     ],
                     "type": "string"
                 },
@@ -18982,18 +18982,18 @@
                 "paved_shoulder:left:separation": {
                     "description": "Primary separation type on the inner edge of a roadside feature.",
                     "enum": [
-                        "barrier",
+                        "yes",
                         "bollard",
                         "fence",
                         "flex_post",
                         "guard_rail",
                         "jersey_barrier",
                         "kerb",
-                        "none",
                         "painted_line",
                         "parking_lane",
-                        "unknown",
-                        "upright_reflector"
+                        "upright_reflector",
+                        "none",
+                        "unknown"
                     ],
                     "type": "string"
                 },
@@ -19066,18 +19066,18 @@
                 "paved_shoulder:right:separation": {
                     "description": "Primary separation type on the inner edge of a roadside feature.",
                     "enum": [
-                        "barrier",
+                        "yes",
                         "bollard",
                         "fence",
                         "flex_post",
                         "guard_rail",
                         "jersey_barrier",
                         "kerb",
-                        "none",
                         "painted_line",
                         "parking_lane",
-                        "unknown",
-                        "upright_reflector"
+                        "upright_reflector",
+                        "none",
+                        "unknown"
                     ],
                     "type": "string"
                 },
@@ -19113,18 +19113,18 @@
                 "paved_shoulder:separation": {
                     "description": "Primary separation type on the inner edge of a roadside feature.",
                     "enum": [
-                        "barrier",
+                        "yes",
                         "bollard",
                         "fence",
                         "flex_post",
                         "guard_rail",
                         "jersey_barrier",
                         "kerb",
-                        "none",
                         "painted_line",
                         "parking_lane",
-                        "unknown",
-                        "upright_reflector"
+                        "upright_reflector",
+                        "none",
+                        "unknown"
                     ],
                     "type": "string"
                 },
@@ -19289,18 +19289,18 @@
                 "sideslope:left:separation": {
                     "description": "Primary separation type on the inner edge of a roadside feature.",
                     "enum": [
-                        "barrier",
+                        "yes",
                         "bollard",
                         "fence",
                         "flex_post",
                         "guard_rail",
                         "jersey_barrier",
                         "kerb",
-                        "none",
                         "painted_line",
                         "parking_lane",
-                        "unknown",
-                        "upright_reflector"
+                        "upright_reflector",
+                        "none",
+                        "unknown"
                     ],
                     "type": "string"
                 },
@@ -19373,18 +19373,18 @@
                 "sideslope:right:separation": {
                     "description": "Primary separation type on the inner edge of a roadside feature.",
                     "enum": [
-                        "barrier",
+                        "yes",
                         "bollard",
                         "fence",
                         "flex_post",
                         "guard_rail",
                         "jersey_barrier",
                         "kerb",
-                        "none",
                         "painted_line",
                         "parking_lane",
-                        "unknown",
-                        "upright_reflector"
+                        "upright_reflector",
+                        "none",
+                        "unknown"
                     ],
                     "type": "string"
                 },
@@ -19420,18 +19420,18 @@
                 "sideslope:separation": {
                     "description": "Primary separation type on the inner edge of a roadside feature.",
                     "enum": [
-                        "barrier",
+                        "yes",
                         "bollard",
                         "fence",
                         "flex_post",
                         "guard_rail",
                         "jersey_barrier",
                         "kerb",
-                        "none",
                         "painted_line",
                         "parking_lane",
-                        "unknown",
-                        "upright_reflector"
+                        "upright_reflector",
+                        "none",
+                        "unknown"
                     ],
                     "type": "string"
                 },
@@ -19574,18 +19574,18 @@
                 "unpaved_shoulder:left:separation": {
                     "description": "Primary separation type on the inner edge of a roadside feature.",
                     "enum": [
-                        "barrier",
+                        "yes",
                         "bollard",
                         "fence",
                         "flex_post",
                         "guard_rail",
                         "jersey_barrier",
                         "kerb",
-                        "none",
                         "painted_line",
                         "parking_lane",
-                        "unknown",
-                        "upright_reflector"
+                        "upright_reflector",
+                        "none",
+                        "unknown"
                     ],
                     "type": "string"
                 },
@@ -19658,18 +19658,18 @@
                 "unpaved_shoulder:right:separation": {
                     "description": "Primary separation type on the inner edge of a roadside feature.",
                     "enum": [
-                        "barrier",
+                        "yes",
                         "bollard",
                         "fence",
                         "flex_post",
                         "guard_rail",
                         "jersey_barrier",
                         "kerb",
-                        "none",
                         "painted_line",
                         "parking_lane",
-                        "unknown",
-                        "upright_reflector"
+                        "upright_reflector",
+                        "none",
+                        "unknown"
                     ],
                     "type": "string"
                 },
@@ -19705,18 +19705,18 @@
                 "unpaved_shoulder:separation": {
                     "description": "Primary separation type on the inner edge of a roadside feature.",
                     "enum": [
-                        "barrier",
+                        "yes",
                         "bollard",
                         "fence",
                         "flex_post",
                         "guard_rail",
                         "jersey_barrier",
                         "kerb",
-                        "none",
                         "painted_line",
                         "parking_lane",
-                        "unknown",
-                        "upright_reflector"
+                        "upright_reflector",
+                        "none",
+                        "unknown"
                     ],
                     "type": "string"
                 },
@@ -19944,18 +19944,18 @@
                 "bike_lane:left:separation": {
                     "description": "Primary separation type on the inner edge of a roadside feature.",
                     "enum": [
-                        "barrier",
+                        "yes",
                         "bollard",
                         "fence",
                         "flex_post",
                         "guard_rail",
                         "jersey_barrier",
                         "kerb",
-                        "none",
                         "painted_line",
                         "parking_lane",
-                        "unknown",
-                        "upright_reflector"
+                        "upright_reflector",
+                        "none",
+                        "unknown"
                     ],
                     "type": "string"
                 },
@@ -20028,18 +20028,18 @@
                 "bike_lane:right:separation": {
                     "description": "Primary separation type on the inner edge of a roadside feature.",
                     "enum": [
-                        "barrier",
+                        "yes",
                         "bollard",
                         "fence",
                         "flex_post",
                         "guard_rail",
                         "jersey_barrier",
                         "kerb",
-                        "none",
                         "painted_line",
                         "parking_lane",
-                        "unknown",
-                        "upright_reflector"
+                        "upright_reflector",
+                        "none",
+                        "unknown"
                     ],
                     "type": "string"
                 },
@@ -20075,18 +20075,18 @@
                 "bike_lane:separation": {
                     "description": "Primary separation type on the inner edge of a roadside feature.",
                     "enum": [
-                        "barrier",
+                        "yes",
                         "bollard",
                         "fence",
                         "flex_post",
                         "guard_rail",
                         "jersey_barrier",
                         "kerb",
-                        "none",
                         "painted_line",
                         "parking_lane",
-                        "unknown",
-                        "upright_reflector"
+                        "upright_reflector",
+                        "none",
+                        "unknown"
                     ],
                     "type": "string"
                 },
@@ -20234,18 +20234,18 @@
                 "paved_shoulder:left:separation": {
                     "description": "Primary separation type on the inner edge of a roadside feature.",
                     "enum": [
-                        "barrier",
+                        "yes",
                         "bollard",
                         "fence",
                         "flex_post",
                         "guard_rail",
                         "jersey_barrier",
                         "kerb",
-                        "none",
                         "painted_line",
                         "parking_lane",
-                        "unknown",
-                        "upright_reflector"
+                        "upright_reflector",
+                        "none",
+                        "unknown"
                     ],
                     "type": "string"
                 },
@@ -20318,18 +20318,18 @@
                 "paved_shoulder:right:separation": {
                     "description": "Primary separation type on the inner edge of a roadside feature.",
                     "enum": [
-                        "barrier",
+                        "yes",
                         "bollard",
                         "fence",
                         "flex_post",
                         "guard_rail",
                         "jersey_barrier",
                         "kerb",
-                        "none",
                         "painted_line",
                         "parking_lane",
-                        "unknown",
-                        "upright_reflector"
+                        "upright_reflector",
+                        "none",
+                        "unknown"
                     ],
                     "type": "string"
                 },
@@ -20365,18 +20365,18 @@
                 "paved_shoulder:separation": {
                     "description": "Primary separation type on the inner edge of a roadside feature.",
                     "enum": [
-                        "barrier",
+                        "yes",
                         "bollard",
                         "fence",
                         "flex_post",
                         "guard_rail",
                         "jersey_barrier",
                         "kerb",
-                        "none",
                         "painted_line",
                         "parking_lane",
-                        "unknown",
-                        "upright_reflector"
+                        "upright_reflector",
+                        "none",
+                        "unknown"
                     ],
                     "type": "string"
                 },
@@ -20541,18 +20541,18 @@
                 "sideslope:left:separation": {
                     "description": "Primary separation type on the inner edge of a roadside feature.",
                     "enum": [
-                        "barrier",
+                        "yes",
                         "bollard",
                         "fence",
                         "flex_post",
                         "guard_rail",
                         "jersey_barrier",
                         "kerb",
-                        "none",
                         "painted_line",
                         "parking_lane",
-                        "unknown",
-                        "upright_reflector"
+                        "upright_reflector",
+                        "none",
+                        "unknown"
                     ],
                     "type": "string"
                 },
@@ -20625,18 +20625,18 @@
                 "sideslope:right:separation": {
                     "description": "Primary separation type on the inner edge of a roadside feature.",
                     "enum": [
-                        "barrier",
+                        "yes",
                         "bollard",
                         "fence",
                         "flex_post",
                         "guard_rail",
                         "jersey_barrier",
                         "kerb",
-                        "none",
                         "painted_line",
                         "parking_lane",
-                        "unknown",
-                        "upright_reflector"
+                        "upright_reflector",
+                        "none",
+                        "unknown"
                     ],
                     "type": "string"
                 },
@@ -20672,18 +20672,18 @@
                 "sideslope:separation": {
                     "description": "Primary separation type on the inner edge of a roadside feature.",
                     "enum": [
-                        "barrier",
+                        "yes",
                         "bollard",
                         "fence",
                         "flex_post",
                         "guard_rail",
                         "jersey_barrier",
                         "kerb",
-                        "none",
                         "painted_line",
                         "parking_lane",
-                        "unknown",
-                        "upright_reflector"
+                        "upright_reflector",
+                        "none",
+                        "unknown"
                     ],
                     "type": "string"
                 },
@@ -20826,18 +20826,18 @@
                 "unpaved_shoulder:left:separation": {
                     "description": "Primary separation type on the inner edge of a roadside feature.",
                     "enum": [
-                        "barrier",
+                        "yes",
                         "bollard",
                         "fence",
                         "flex_post",
                         "guard_rail",
                         "jersey_barrier",
                         "kerb",
-                        "none",
                         "painted_line",
                         "parking_lane",
-                        "unknown",
-                        "upright_reflector"
+                        "upright_reflector",
+                        "none",
+                        "unknown"
                     ],
                     "type": "string"
                 },
@@ -20910,18 +20910,18 @@
                 "unpaved_shoulder:right:separation": {
                     "description": "Primary separation type on the inner edge of a roadside feature.",
                     "enum": [
-                        "barrier",
+                        "yes",
                         "bollard",
                         "fence",
                         "flex_post",
                         "guard_rail",
                         "jersey_barrier",
                         "kerb",
-                        "none",
                         "painted_line",
                         "parking_lane",
-                        "unknown",
-                        "upright_reflector"
+                        "upright_reflector",
+                        "none",
+                        "unknown"
                     ],
                     "type": "string"
                 },
@@ -20957,18 +20957,18 @@
                 "unpaved_shoulder:separation": {
                     "description": "Primary separation type on the inner edge of a roadside feature.",
                     "enum": [
-                        "barrier",
+                        "yes",
                         "bollard",
                         "fence",
                         "flex_post",
                         "guard_rail",
                         "jersey_barrier",
                         "kerb",
-                        "none",
                         "painted_line",
                         "parking_lane",
-                        "unknown",
-                        "upright_reflector"
+                        "upright_reflector",
+                        "none",
+                        "unknown"
                     ],
                     "type": "string"
                 },

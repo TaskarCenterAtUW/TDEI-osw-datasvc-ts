@@ -221,6 +221,166 @@ describe("OSW Service Test", () => {
             expect(sql).toContain("feature->'properties'->>'width'");
         });
 
+        test("When called with an OSW 0.4 track, Expect to score edge tags", async () => {
+            const tagFile = {
+                buffer: JSON.stringify([
+                    {
+                        entity_type: "Track",
+                        tags: ["surface", "width", "incline", "length"],
+                    },
+                ]),
+            };
+            jest.spyOn(tdeiCoreService, "getDatasetDetailsById")
+                .mockResolvedValue(Promise.resolve(<any>{ data_type: 'osw' }));
+            const dbSpy = jest.spyOn(dbClient, "query")
+                .mockResolvedValue(<any>{
+                    rows: [{
+                        entity_type: "Track",
+                        overall_quality_metric: 0,
+                        metric_details: { surface_percentage: 0, width_percentage: 0, incline_percentage: 0, length_percentage: 0 },
+                        total_entity_count: 0,
+                    }],
+                });
+
+            dbSpy.mockClear();
+            await oswService.calculateTagQualityMetric("mock-dataset-id", tagFile, "mock-user-id");
+
+            const sql = dbSpy.mock.calls[0][0] as string;
+            expect(sql).toContain("content.edge");
+            expect(sql).toContain("feature->'properties'->>'highway' = 'track'");
+            expect(sql).toContain("feature->'properties'->>'surface'");
+            expect(sql).toContain("feature->'properties'->>'width'");
+            expect(sql).toContain("feature->'properties'->>'incline'");
+            expect(sql).toContain("feature->'properties'->>'length'");
+        });
+
+        test("When called with an OSW 0.4 public transport shelter point, Expect to identify public_transport=shelter", async () => {
+            const tagFile = {
+                buffer: JSON.stringify([
+                    {
+                        entity_type: "PublicTransportShelterPoint",
+                        tags: ["public_transport"],
+                    },
+                ]),
+            };
+            jest.spyOn(tdeiCoreService, "getDatasetDetailsById")
+                .mockResolvedValue(Promise.resolve(<any>{ data_type: 'osw' }));
+            const dbSpy = jest.spyOn(dbClient, "query")
+                .mockResolvedValue(<any>{
+                    rows: [{
+                        entity_type: "PublicTransportShelterPoint",
+                        overall_quality_metric: 0,
+                        metric_details: { public_transport_percentage: 0 },
+                        total_entity_count: 0,
+                    }],
+                });
+
+            dbSpy.mockClear();
+            await oswService.calculateTagQualityMetric("mock-dataset-id", tagFile, "mock-user-id");
+
+            const sql = dbSpy.mock.calls[0][0] as string;
+            expect(sql).toContain("content.extension_point");
+            expect(sql).toContain("feature->'properties'->>'public_transport' = 'shelter'");
+            expect(sql).not.toContain("shelter_type");
+            expect(sql).not.toContain("'amenity' = 'shelter'");
+        });
+
+        test("When called with an OSW 0.4 public transport shelter polygon, Expect to identify public_transport=shelter", async () => {
+            const tagFile = {
+                buffer: JSON.stringify([
+                    {
+                        entity_type: "PublicTransportShelterPolygon",
+                        tags: ["public_transport"],
+                    },
+                ]),
+            };
+            jest.spyOn(tdeiCoreService, "getDatasetDetailsById")
+                .mockResolvedValue(Promise.resolve(<any>{ data_type: 'osw' }));
+            const dbSpy = jest.spyOn(dbClient, "query")
+                .mockResolvedValue(<any>{
+                    rows: [{
+                        entity_type: "PublicTransportShelterPolygon",
+                        overall_quality_metric: 0,
+                        metric_details: { public_transport_percentage: 0 },
+                        total_entity_count: 0,
+                    }],
+                });
+
+            dbSpy.mockClear();
+            await oswService.calculateTagQualityMetric("mock-dataset-id", tagFile, "mock-user-id");
+
+            const sql = dbSpy.mock.calls[0][0] as string;
+            expect(sql).toContain("content.extension_polygon");
+            expect(sql).toContain("feature->'properties'->>'public_transport' = 'shelter'");
+            expect(sql).not.toContain("shelter_type");
+        });
+
+        test("When called with OSW 0.4 adjacent point entities, Expect to use the official identifying tags", async () => {
+            const tagFile = {
+                buffer: JSON.stringify([
+                    { entity_type: "BicycleParking", tags: ["amenity"] },
+                    { entity_type: "StreetCabinet", tags: ["man_made"] },
+                    { entity_type: "PublicTransportPlatformPoint", tags: ["public_transport"] },
+                ]),
+            };
+            jest.spyOn(tdeiCoreService, "getDatasetDetailsById")
+                .mockResolvedValue(Promise.resolve(<any>{ data_type: 'osw' }));
+            const dbSpy = jest.spyOn(dbClient, "query")
+                .mockResolvedValue(<any>{
+                    rows: [
+                        { entity_type: "BicycleParking", overall_quality_metric: 0, metric_details: { amenity_percentage: 0 }, total_entity_count: 0 },
+                        { entity_type: "StreetCabinet", overall_quality_metric: 0, metric_details: { man_made_percentage: 0 }, total_entity_count: 0 },
+                        { entity_type: "PublicTransportPlatformPoint", overall_quality_metric: 0, metric_details: { public_transport_percentage: 0 }, total_entity_count: 0 },
+                    ],
+                });
+
+            dbSpy.mockClear();
+            await oswService.calculateTagQualityMetric("mock-dataset-id", tagFile, "mock-user-id");
+
+            const sql = dbSpy.mock.calls[0][0] as string;
+            expect(sql).toContain("feature->'properties'->>'amenity' = 'bicycle_parking'");
+            expect(sql).toContain("feature->'properties'->>'man_made' = 'street_cabinet'");
+            expect(sql).toContain("feature->'properties'->>'public_transport' = 'platform'");
+        });
+
+        test("When called with OSW 0.4 roadside separation tags, Expect to score nested colon fields", async () => {
+            const tagFile = {
+                buffer: JSON.stringify([
+                    {
+                        entity_type: "ResidentialStreet",
+                        tags: ["sidewalk:left", "roadside:left", "bike_lane:left:separation"],
+                    },
+                ]),
+            };
+            jest.spyOn(tdeiCoreService, "getDatasetDetailsById")
+                .mockResolvedValue(Promise.resolve(<any>{ data_type: 'osw' }));
+            const dbSpy = jest.spyOn(dbClient, "query")
+                .mockResolvedValue(<any>{
+                    rows: [{
+                        entity_type: "ResidentialStreet",
+                        overall_quality_metric: 0,
+                        metric_details: {
+                            "sidewalk:left_percentage": 0,
+                            "roadside:left_percentage": 0,
+                            "bike_lane:left:separation_percentage": 0,
+                        },
+                        total_entity_count: 0,
+                    }],
+                });
+
+            dbSpy.mockClear();
+            await oswService.calculateTagQualityMetric("mock-dataset-id", tagFile, "mock-user-id");
+
+            const sql = dbSpy.mock.calls[0][0] as string;
+            expect(sql).toContain("content.edge");
+            expect(sql).toContain("feature->'properties'->>'highway' = 'residential'");
+            expect(sql).toContain("feature->'properties'->>'sidewalk:left'");
+            expect(sql).toContain("feature->'properties'->>'roadside:left'");
+            expect(sql).toContain("feature->'properties'->>'bike_lane:left:separation'");
+            expect(sql).toContain("has_bike_lane_left_separation");
+            expect(sql).not.toContain("has_bike_lane_left:separation");
+        });
+
         test("When called with a custom entity that has no identifying fields, Expect to throw an InputException", async () => {
             const tagFile = {
                 buffer: JSON.stringify([
