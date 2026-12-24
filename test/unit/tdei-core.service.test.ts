@@ -521,7 +521,7 @@ describe("TDEI core Service Test", () => {
             // Arrange
             let metadata = new MetadataModel();
             metadata = JSON.parse(JSON.stringify(TdeiObjectFaker.getMetadataSample()));
-            metadata.dataset_detail.schema_version = "v0.2"; // Valid schema version
+            metadata.dataset_detail.schema_version = "v0.3";
 
             // Act & Assert
             await expect(tdeiCoreService.validateMetadata(metadata, "invalid-data-type" as any)).rejects.toThrow(InputException);
@@ -564,6 +564,24 @@ describe("TDEI core Service Test", () => {
             jest.spyOn(tdeiCoreService, "checkMetaNameAndVersionUnique").mockResolvedValue(false);
 
             await expect(tdeiCoreService.validateMetadata(metadata, TDEIDataType.osw, 'tdei_dataset_id')).resolves.toBeTruthy();
+        });
+
+        it('should reject OSW schema version v0.2', async () => {
+            let metadata = MetadataModel.from({});
+            metadata = JSON.parse(JSON.stringify(TdeiObjectFaker.getMetadataSample()));
+            metadata.dataset_detail.schema_version = "v0.2";
+
+            await expect(tdeiCoreService.validateMetadata(metadata, TDEIDataType.osw, 'tdei_dataset_id'))
+                .rejects.toThrow("Schema version is not supported. Please use v0.3 or v0.4 schema version.");
+        });
+
+        it('should reject OSW schema version v0.5', async () => {
+            let metadata = MetadataModel.from({});
+            metadata = JSON.parse(JSON.stringify(TdeiObjectFaker.getMetadataSample()));
+            metadata.dataset_detail.schema_version = "v0.5";
+
+            await expect(tdeiCoreService.validateMetadata(metadata, TDEIDataType.osw, 'tdei_dataset_id'))
+                .rejects.toThrow("Schema version is not supported. Please use v0.3 or v0.4 schema version.");
         });
     });
 

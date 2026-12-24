@@ -654,7 +654,7 @@ class OswService implements IOswService {
             let cte = ` ${tagItem.entity_type} AS (SELECT`;
 
             tagItem.tags.forEach((key: any) => {
-                const key_str = key.replace(":", "_");
+                const key_str = key.replace(/:/g, "_");
                 if (key.startsWith('ext:')) {
                     cte += ` (CASE WHEN feature::JSONB->'properties' ? '${key}' is not null THEN 1 ELSE 0 END) AS has_${key_str},`;
                 }
@@ -681,7 +681,7 @@ class OswService implements IOswService {
             let query = ` SELECT '${tagItem.entity_type}' AS entity_type,(ROUND(CASE WHEN COUNT(*) > 0 THEN (`;
 
             tagItem.tags.forEach((key: any) => {
-                const key_str = key.replace(":", "_");
+                const key_str = key.replace(/:/g, "_");
                 query += `SUM(has_${key_str}) + `;
             });
 
@@ -690,7 +690,7 @@ class OswService implements IOswService {
             JSON_BUILD_OBJECT(`;
 
             tagItem.tags.forEach((key: any) => {
-                const key_str = key.replace(":", "_");
+                const key_str = key.replace(/:/g, "_");
                 query += `'${key}_percentage', ROUND(CASE WHEN COUNT(*) > 0 THEN SUM(has_${key_str}) * 100.0 / COUNT(*) ELSE 0 END, 2),`;
             });
 
