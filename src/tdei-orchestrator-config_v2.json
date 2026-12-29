@@ -2007,7 +2007,7 @@
                     "input_params": {
                         "service": "osw_osm_query",
                         "user_id": "<%=workflow_input.user_id%>",
-                        "parameters": "<%= JSON.stringify({'tdei_dataset_id' : workflow_input.source_dataset_id}) %>"
+                        "parameters": "<%= JSON.stringify({'tdei_dataset_id' : workflow_input.tdei_dataset_id}) %>"
                     },
                     "output_params": {
                         "success": "<%=data.success%>",
