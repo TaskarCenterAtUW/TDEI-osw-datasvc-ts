@@ -2745,7 +2745,9 @@
                     },
                     "output_params": {
                         "success": "<%=data.success%>",
-                        "message": "<%=data.message%>"
+                        "message": "<%=data.message%>",
+                        "report_url": "<%=data.report_url%>",
+                        "report_summary": "<%=JSON.stringify(data.report_summary)%>"
                     }
                 },
                 {
@@ -2813,6 +2815,8 @@
                             "job_id": "<%=workflow_input.job_id%>"
                         },
                         "data": {
+                            "response_props": "<%=JSON.stringify({ tdei_dataset_id: workflow_input.tdei_dataset_id, report_summary: tasks.flex_upload_validation.output.report_summary })%>",
+                            "download_url": "<%=tasks.flex_upload_validation.output.report_url%>",
                             "status": "COMPLETED",
                             "message": "GTFS Flex file <%=workflow_input.dataset_file_upload_name%> successfully accepted by TDEI system",
                             "updated_at": "CURRENT_TIMESTAMP"
@@ -2851,6 +2855,8 @@
                             "job_id": "<%=workflow_input.job_id%>"
                         },
                         "data": {
+                            "response_props": "<%=JSON.stringify({ tdei_dataset_id: workflow_input.tdei_dataset_id, report_summary: ((tasks.flex_upload_validation && tasks.flex_upload_validation.output) || {}).report_summary })%>",
+                            "download_url": "<%=((tasks.flex_upload_validation && tasks.flex_upload_validation.output) || {}).report_url%>",
                             "status": "FAILED",
                             "updated_at": "CURRENT_TIMESTAMP",
                             "message": "GTFS Flex file <%=workflow_input.dataset_file_upload_name%> upload failed"
@@ -2888,7 +2894,9 @@
                     },
                     "output_params": {
                         "success": "<%=data.success%>",
-                        "message": "<%=data.message%>"
+                        "message": "<%=data.message%>",
+                        "report_url": "<%=data.report_url%>",
+                        "report_summary": "<%=JSON.stringify(data.report_summary)%>"
                     }
                 },
                 {
@@ -2922,6 +2930,8 @@
                             "job_id": "<%=workflow_input.job_id%>"
                         },
                         "data": {
+                            "response_props": "<%=JSON.stringify({ report_summary: tasks.flex_publish_validation.output.report_summary })%>",
+                            "download_url": "<%=tasks.flex_publish_validation.output.report_url%>",
                             "status": "COMPLETED",
                             "message": "Job Completed Successfully",
                             "updated_at": "CURRENT_TIMESTAMP"
@@ -2946,6 +2956,8 @@
                             "job_id": "<%=workflow_input.job_id%>"
                         },
                         "data": {
+                            "response_props": "<%=JSON.stringify({ report_summary: ((tasks.flex_publish_validation && tasks.flex_publish_validation.output) || {}).report_summary })%>",
+                            "download_url": "<%=((tasks.flex_publish_validation && tasks.flex_publish_validation.output) || {}).report_url%>",
                             "status": "FAILED",
                             "updated_at": "CURRENT_TIMESTAMP"
                         }
@@ -2980,7 +2992,9 @@
                     },
                     "output_params": {
                         "success": "<%=data.success%>",
-                        "message": "<%=data.message%>"
+                        "message": "<%=data.message%>",
+                        "report_url": "<%=data.report_url%>",
+                        "report_summary": "<%=JSON.stringify(data.report_summary)%>"
                     }
                 },
                 {
@@ -2994,6 +3008,8 @@
                             "job_id": "<%=workflow_input.job_id%>"
                         },
                         "data": {
+                            "response_props": "<%=JSON.stringify({ report_summary: tasks.flex_validation_only.output.report_summary })%>",
+                            "download_url": "<%=tasks.flex_validation_only.output.report_url%>",
                             "status": "COMPLETED",
                             "message": "Validation of GTFS Flex file <%=workflow_input.file_upload_name%> successful - no issues found",
                             "updated_at": "CURRENT_TIMESTAMP"
@@ -3018,6 +3034,8 @@
                             "job_id": "<%=workflow_input.job_id%>"
                         },
                         "data": {
+                            "response_props": "<%=JSON.stringify({ report_summary: ((tasks.flex_validation_only && tasks.flex_validation_only.output) || {}).report_summary })%>",
+                            "download_url": "<%=((tasks.flex_validation_only && tasks.flex_validation_only.output) || {}).report_url%>",
                             "status": "FAILED",
                             "updated_at": "CURRENT_TIMESTAMP"
                         }
