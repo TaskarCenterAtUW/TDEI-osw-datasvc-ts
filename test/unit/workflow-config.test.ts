@@ -302,4 +302,27 @@ describe("Workflow config", () => {
         expect(upload.tasks.every((t) => t.type === "Event" || t.type === "Utility")).toBe(true);
         expect(upload.tasks[upload.tasks.length - 1].task_reference_name).toBe("osm_upload_job_update_db");
     });
+
+    it("should format road-tag OSM from the updated target dataset", () => {
+        const oc = new OrchestratorWorkflowConfig(orchestratorConfig as any);
+        const workflow = oc.getWorkflowByName("osw_dataset_road_tag")!;
+        const formatting = workflow.tasks.find((t) => t.task_reference_name === "osw_road_tag_osm_formatting")!;
+        const download = workflow.tasks.find((t) => t.task_reference_name === "update_osm_download_url_db_road_tag")!;
+        const workflow_input = {
+            user_id: "u1",
+            tdei_dataset_id: "target-dataset",
+            source_dataset_id: "source-dataset",
+        };
+
+        const request = OrchestratorUtility.map_props(formatting.input_params, { workflow_input });
+        expect(request.service).toBe("osw_osm_query");
+        expect(request.parameters).toEqual({ tdei_dataset_id: "target-dataset" });
+
+        const updated = OrchestratorUtility.map_props(download.input_params, {
+            workflow_input,
+            tasks: { osm_compression_road_tag: { output: { output_path: "https://example.com/target.osm.zip" } } },
+        });
+        expect(updated.where).toEqual({ tdei_dataset_id: "target-dataset" });
+        expect(updated.data.dataset_osm_download_url).toBe("https://example.com/target.osm.zip");
+    });
 });
